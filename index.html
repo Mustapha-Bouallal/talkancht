@@ -3303,6 +3303,174 @@
       color: #ecfdf5;
     }
     body.dark-mode .pin-key:active { background: #1e3b30; }
+
+    /* إخفاء الشريط السفلي تلقائياً عند فتح لوحة المفاتيح أو الكتابة داخل حقل نصي */
+    body.keyboard-open .bottom-nav,
+    body.keyboard-open .fab-btn {
+      display: none !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.keyboard-open {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    /* نافذة الإشعارات (Inbox) - تنزل من الأعلى */
+    #inbox-modal {
+      align-items: flex-start !important;
+      justify-content: center;
+      padding: calc(14px + env(safe-area-inset-top)) 12px 16px !important;
+    }
+    #inbox-modal .modal-sheet {
+      margin-top: 0;
+      border-radius: 24px !important;
+      width: 100%;
+      max-width: 420px;
+      animation: inboxSlideDown 0.22s ease-out;
+    }
+    @keyframes inboxSlideDown {
+      from { transform: translateY(-24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+    .inbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .inbox-item.unread {
+      border-color: var(--emerald-500);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .inbox-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--emerald-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.dark-mode .inbox-ico {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald-300, #6ee7b7);
+    }
+    .inbox-ico svg {
+      width: 18px;
+      height: 18px;
+    }
+    .inbox-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .inbox-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .inbox-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .inbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .inbox-time {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .inbox-action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald-600, #059669);
+      color: #ffffff;
+    }
+    .inbox-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 8px;
+    }
+    .inbox-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+    .hub-tile-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: -2px;
+    }
+    /* مبدل اللغة (عربي / EN) */
+    .lang-seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-seg-btn.active {
+      background: var(--emerald-700, #047857);
+      color: #ffffff;
+    }
+    html[dir="ltr"] .top-bar,
+    html[dir="ltr"] .modal-sheet,
+    html[dir="ltr"] .bottom-nav {
+      direction: ltr;
+    }
+    html[dir="ltr"] .top-icon-btn svg {
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -3330,7 +3498,7 @@
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
         </button>
-        <button type="button" class="top-icon-btn" id="top-notif-btn" title="الإشعارات" aria-label="إعدادات التذكير اليومي">
+        <button type="button" class="top-icon-btn" id="top-notif-btn" title="الإشعارات" aria-label="الإشعارات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -3858,8 +4026,26 @@
           <span class="hub-tile-title">الوضع الداكن</span>
         </div>
 
+        <!-- اللغة -->
+        <div class="hub-tile" id="account-lang-tile" style="cursor:default;">
+          <div class="hub-tile-top">
+            <span class="hub-tile-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <div class="lang-seg" role="group" aria-label="Language">
+              <button type="button" class="lang-seg-btn active" id="lang-btn-ar" data-lang="ar">عربي</button>
+              <button type="button" class="lang-seg-btn" id="lang-btn-en" data-lang="en">EN</button>
+            </div>
+          </div>
+          <span class="hub-tile-title">اللغة</span>
+        </div>
+
         <!-- التذكير اليومي -->
-        <div class="hub-tile" style="cursor:default;">
+        <div class="hub-tile" id="account-open-reminder" role="button" tabindex="0" style="cursor:pointer;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3867,12 +4053,13 @@
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
               </svg>
             </span>
-            <label class="switch" aria-label="تذكير يومي">
+            <label class="switch" aria-label="تذكير يومي" onclick="event.stopPropagation();">
               <input type="checkbox" id="account-daily-reminder" />
               <span class="switch-slider"></span>
             </label>
           </div>
-          <span class="hub-tile-title">تذكير يومي</span>
+          <span class="hub-tile-title">التذكير اليومي</span>
+          <span class="hub-tile-sub" id="account-reminder-time-label">23:30</span>
         </div>
 
         <!-- تحميل التقرير -->
@@ -4467,6 +4654,20 @@
     </div>
   </div>
 
+  <!-- ============ نافذة مركز الإشعارات ============ -->
+  <div class="modal-backdrop hidden" id="inbox-modal" style="z-index:260;" role="dialog" aria-modal="true" aria-label="الإشعارات">
+    <div class="modal-sheet" style="max-width:420px; border-radius:24px;">
+      <div class="modal-head" style="margin-bottom:12px;">
+        <h3>الإشعارات</h3>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="close-pill hidden" id="inbox-clear-btn" style="background:var(--surface); color:var(--muted); border:1px solid var(--border);">مسح الكل</button>
+          <button type="button" class="close-pill" id="close-inbox-modal">إغلاق</button>
+        </div>
+      </div>
+      <div class="inbox-list" id="inbox-list"></div>
+    </div>
+  </div>
+
   <!-- ============ نافذة الإشعارات والتذكير اليومي ============ -->
   <div class="modal-backdrop hidden" id="notif-modal" style="z-index:260;" role="dialog" aria-modal="true" aria-label="الإشعارات والتذكير اليومي">
     <div class="modal-sheet" style="max-width:420px; border-radius:24px;">
@@ -4747,6 +4948,8 @@
         account: "الحساب الشخصي"
       };
       document.getElementById("top-title").textContent = titles[tab];
+      const topBarEl = document.querySelector(".top-bar");
+      if (topBarEl) topBarEl.classList.toggle("hidden", tab !== "home");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -7413,6 +7616,13 @@
     syncBodyScrollLock();
 
     // نظام الإشعارات والتذكير اليومي (افتراضياً 23:30)
+    const KEY_NOTIFS = "my_app_notifications_v1";
+    let notifInbox = loadJSON(KEY_NOTIFS, []);
+    if (!Array.isArray(notifInbox)) notifInbox = [];
+
+    const inboxModal = document.getElementById("inbox-modal");
+    const inboxListEl = document.getElementById("inbox-list");
+    const inboxClearBtn = document.getElementById("inbox-clear-btn");
     const notifModal = document.getElementById("notif-modal");
     const notifToggle = document.getElementById("notif-enabled-toggle");
     const notifTimeInput = document.getElementById("notif-time-input");
@@ -7420,14 +7630,183 @@
     const topNotifDot = document.getElementById("top-notif-dot");
     const reminderToast = document.getElementById("reminder-toast");
 
+    function hasExpensesToday() {
+      const todayKey = toDateStr(new Date());
+      return Array.isArray(transactions) && transactions.some((t) => t && t.date === todayKey);
+    }
+
+    function getPendingTasksTodayCount() {
+      const todayKey = toDateStr(new Date());
+      if (!Array.isArray(tasks)) return 0;
+      return tasks.filter((t) => {
+        if (!t || t.completed || t.done) return false;
+        if (t.date && t.date === todayKey) return true;
+        return false;
+      }).length;
+    }
+
+    function saveNotifInbox() {
+      saveJSON(KEY_NOTIFS, notifInbox);
+    }
+
+    function pushNotifItem(title, body, kind = "expense") {
+      const now = new Date();
+      const timeLabel = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      notifInbox.unshift({
+        id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        body,
+        kind,
+        time: `${toDateStr(now)} • ${timeLabel}`,
+        read: false
+      });
+      if (notifInbox.length > 30) notifInbox = notifInbox.slice(0, 30);
+      saveNotifInbox();
+      syncNotifUI();
+    }
+
+    function renderInbox() {
+      if (!inboxListEl) return;
+      inboxListEl.innerHTML = "";
+      const itemsToRender = [];
+
+      // تنبيه ذكي فوري إذا لم تُسجل مصاريف اليوم
+      if (!hasExpensesToday()) {
+        itemsToRender.push({
+          virtual: true,
+          kind: "expense",
+          title: "هل سجلت مصاريفك اليوم؟",
+          body: "لم تقم بتسجيل أي مصروف أو مدخول اليوم بعد.",
+          time: "اليوم",
+          actionLabel: "+ تسجيل",
+          onAction: () => {
+            inboxModal.classList.add("hidden");
+            openAddModal("expense");
+          }
+        });
+      }
+
+      // تنبيه ذكي للمهام غير المنجزة اليوم
+      const pendingToday = getPendingTasksTodayCount();
+      if (pendingToday > 0) {
+        itemsToRender.push({
+          virtual: true,
+          kind: "task",
+          title: `لديك ${pendingToday} مهمة متبقية اليوم`,
+          body: "تفقّد قائمة المهام لإنجازها قبل نهاية اليوم.",
+          time: "اليوم",
+          actionLabel: "عرض المهام",
+          onAction: () => {
+            inboxModal.classList.add("hidden");
+            if (typeof switchTab === "function") switchTab("tasks");
+          }
+        });
+      }
+
+      // الإشعارات المحفوظة (من التذكير اليومي)
+      notifInbox.forEach((n) => itemsToRender.push(n));
+
+      if (inboxClearBtn) {
+        inboxClearBtn.classList.toggle("hidden", notifInbox.length === 0);
+      }
+
+      if (itemsToRender.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "inbox-empty";
+        empty.textContent = "لا توجد إشعارات جديدة حالياً.";
+        inboxListEl.appendChild(empty);
+        return;
+      }
+
+      itemsToRender.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "inbox-item" + (item.read === false || item.virtual ? " unread" : "");
+
+        const ico = document.createElement("div");
+        ico.className = "inbox-ico";
+        ico.innerHTML = item.kind === "task"
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
+        const bodyWrap = document.createElement("div");
+        bodyWrap.className = "inbox-body";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "inbox-title";
+        titleEl.textContent = item.title;
+
+        const descEl = document.createElement("div");
+        descEl.className = "inbox-desc";
+        descEl.textContent = item.body;
+
+        const meta = document.createElement("div");
+        meta.className = "inbox-meta";
+
+        const timeEl = document.createElement("span");
+        timeEl.className = "inbox-time";
+        timeEl.textContent = item.time || "";
+        meta.appendChild(timeEl);
+
+        if (item.virtual && typeof item.onAction === "function") {
+          const actBtn = document.createElement("button");
+          actBtn.type = "button";
+          actBtn.className = "inbox-action-btn";
+          actBtn.textContent = item.actionLabel || "فتح";
+          actBtn.addEventListener("click", item.onAction);
+          meta.appendChild(actBtn);
+        } else if (!item.virtual) {
+          const actBtn = document.createElement("button");
+          actBtn.type = "button";
+          actBtn.className = "inbox-action-btn";
+          actBtn.textContent = "+ تسجيل";
+          actBtn.addEventListener("click", () => {
+            inboxModal.classList.add("hidden");
+            openAddModal("expense");
+          });
+          meta.appendChild(actBtn);
+        }
+
+        bodyWrap.appendChild(titleEl);
+        bodyWrap.appendChild(descEl);
+        bodyWrap.appendChild(meta);
+
+        row.appendChild(ico);
+        row.appendChild(bodyWrap);
+
+        if (!item.virtual) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "inbox-del-btn";
+          delBtn.setAttribute("aria-label", "حذف الإشعار");
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            notifInbox = notifInbox.filter((x) => x.id !== item.id);
+            saveNotifInbox();
+            renderInbox();
+            syncNotifUI();
+          });
+          row.appendChild(delBtn);
+        }
+
+        inboxListEl.appendChild(row);
+      });
+    }
+
     function syncNotifUI() {
       const enabled = Boolean(appPrefs.dailyReminder);
       const tVal = appPrefs.reminderTime || "23:30";
       if (notifToggle) notifToggle.checked = enabled;
       if (notifTimeInput) notifTimeInput.value = tVal;
-      if (topNotifDot) topNotifDot.classList.toggle("hidden", !enabled);
+
+      const unreadCount = notifInbox.filter((n) => !n.read).length;
+      const showDot = unreadCount > 0 || !hasExpensesToday();
+      if (topNotifDot) topNotifDot.classList.toggle("hidden", !showDot);
+
       const accRem = document.getElementById("account-daily-reminder");
       if (accRem) accRem.checked = enabled;
+      const accRemTimeLbl = document.getElementById("account-reminder-time-label");
+      if (accRemTimeLbl) accRemTimeLbl.textContent = enabled ? tVal : "متوقف";
+
       if (notifStatusMsg) {
         if (!enabled) {
           notifStatusMsg.textContent = "التذكير اليومي متوقف حالياً.";
@@ -7442,8 +7821,9 @@
     }
 
     function fireDailyReminder(isTest = false) {
-      const title = isTest ? "تجربة تذكير تلكنشت" : "تذكير تسجيل النفقات";
+      const title = isTest ? "هل سجلت مصاريفك اليوم؟ (تجربة)" : "هل سجلت مصاريفك اليوم؟";
       const body = "لا تنسَ تسجيل مصاريفك ومداخيلك لليوم.";
+      pushNotifItem(title, body, "expense");
       if (reminderToast) reminderToast.classList.remove("hidden");
       if (typeof Notification !== "undefined" && Notification.permission === "granted") {
         try {
@@ -7454,10 +7834,43 @@
       }
     }
 
+    // أيقونة الجرس بالأعلى تفتح مركز الإشعارات فقط
     document.getElementById("top-notif-btn").addEventListener("click", () => {
+      renderInbox();
+      notifInbox = notifInbox.map((n) => ({ ...n, read: true }));
+      saveNotifInbox();
       syncNotifUI();
-      notifModal.classList.remove("hidden");
+      inboxModal.classList.remove("hidden");
     });
+    document.getElementById("close-inbox-modal").addEventListener("click", () => inboxModal.classList.add("hidden"));
+    inboxModal.addEventListener("click", (e) => {
+      if (e.target === inboxModal) inboxModal.classList.add("hidden");
+    });
+    if (inboxClearBtn) {
+      inboxClearBtn.addEventListener("click", () => {
+        notifInbox = [];
+        saveNotifInbox();
+        renderInbox();
+        syncNotifUI();
+      });
+    }
+
+    // بطاقة "التذكير اليومي" في صفحة الحساب تفتح إعدادات التذكير وتحديد الوقت
+    const openReminderTile = document.getElementById("account-open-reminder");
+    if (openReminderTile) {
+      openReminderTile.addEventListener("click", () => {
+        syncNotifUI();
+        notifModal.classList.remove("hidden");
+      });
+      openReminderTile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          syncNotifUI();
+          notifModal.classList.remove("hidden");
+        }
+      });
+    }
+
     document.getElementById("close-notif-modal").addEventListener("click", () => notifModal.classList.add("hidden"));
     notifModal.addEventListener("click", (e) => {
       if (e.target === notifModal) notifModal.classList.add("hidden");
@@ -7760,11 +8173,20 @@
     renderAll();
     checkPinLockOnLoad();
 
-    // ضبط ارتفاع النوافذ تلقائياً عند فتح لوحة المفاتيح على Android و iPhone
+    // ضبط ارتفاع النوافذ وإخفاء الشريط السفلي تلقائياً عند فتح لوحة المفاتيح على Android و iPhone
     (function setupKeyboardViewportFix() {
       const vv = window.visualViewport;
+      const isTextInputEl = (el) => {
+        if (!el) return false;
+        if (el.tagName === "TEXTAREA") return true;
+        if (el.tagName !== "INPUT") return false;
+        const type = (el.getAttribute("type") || "text").toLowerCase();
+        return !["checkbox", "radio", "hidden", "file", "range", "button", "submit", "reset", "color"].includes(type);
+      };
       const syncModalsViewport = () => {
         const isKbOpen = vv ? (window.innerHeight - vv.height > 120) : false;
+        const typingActive = isTextInputEl(document.activeElement);
+        document.body.classList.toggle("keyboard-open", isKbOpen || typingActive);
         document.querySelectorAll(".modal-backdrop").forEach((bd) => {
           if (bd.classList.contains("hidden")) {
             bd.style.height = "";
@@ -7791,7 +8213,8 @@
       }
       document.addEventListener("focusin", (e) => {
         const el = e.target;
-        if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        if (isTextInputEl(el)) {
+          document.body.classList.add("keyboard-open");
           setTimeout(() => {
             syncModalsViewport();
             try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) {}
@@ -7799,7 +8222,9 @@
         }
       });
       document.addEventListener("focusout", () => {
-        setTimeout(syncModalsViewport, 160);
+        setTimeout(() => {
+          syncModalsViewport();
+        }, 120);
       });
     })();
 
@@ -7809,6 +8234,326 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       });
     }
+    // نظام الترجمة الثنائي (العربية / English)
+    const I18N_EXACT = {
+      "مرحبًا بك": "Welcome",
+      "صباح الخير": "Good morning",
+      "مساء الخير": "Good evening",
+      "تلكنشت": "Talkancht",
+      "مستخدم تلكنشت": "Talkancht User",
+      "حساب محلي على جهازك": "Local account on your device",
+      "إجمالي الرصيد الصافي": "Total Net Balance",
+      "اليوم": "Today",
+      "أمس": "Yesterday",
+      "الأمس": "Yesterday",
+      "الأسبوع": "Week",
+      "الأسبوع الحالي": "This Week",
+      "الأسبوع الماضي": "Last Week",
+      "الشهر": "Month",
+      "الشهر الحالي": "This Month",
+      "الشهر الماضي": "Last Month",
+      "سجل المصروف والمدخول": "Transactions",
+      "عرض الكل ←": "View all →",
+      "عرض الكل": "View all",
+      "الكل": "All",
+      "مدخول": "Income",
+      "المدخول": "Income",
+      "مصروف": "Expense",
+      "المصروف": "Expense",
+      "اضغط للتفاصيل": "Tap for details",
+      "معدل الصرف": "Spending Rate",
+      "من المدخول": "of income",
+      "سجّل مدخولك للمقارنة": "Add income to compare",
+      "لا توجد بيانات": "No data yet",
+      "أكثر يوم صرفاً": "Top Spending Day",
+      "مسار آخر 7 أيام": "Last 7 Days Trend",
+      "شرح مفصل": "Detailed info",
+      "صرفك حسب الأيام": "Spending by Day",
+      "توزيع المصاريف": "Expense Breakdown",
+      "الأكثر صرفاً وتكراراً": "Top & Frequent Expenses",
+      "التفاصيل": "Details",
+      "التحليلات والمقارنة": "Analytics & Comparison",
+      "الميزانية الشهرية": "Monthly Budget",
+      "تعديل ←": "Edit →",
+      "الميزانية الشهرية المحددة": "Set Monthly Budget",
+      "تعديل": "Edit",
+      "حفظ": "Save",
+      "توزيع مصروفات هذا الشهر": "This Month's Spending",
+      "أضف مصروفاتك لتظهر لك نسبة كل تصنيف ومقارنتها بميزانيتك الشهرية.": "Add expenses to see category percentages vs. your monthly budget.",
+      "المهام والانضباط": "Tasks & Discipline",
+      "المهام اليومية": "Daily Tasks",
+      "نسبة الإنجاز": "Completion Rate",
+      "منضبط عليها": "On Track",
+      "فائتة / تحتاج": "Missed / Needs Action",
+      "إضافة": "Add",
+      "مرة واحدة": "Once",
+      "يومي": "Daily",
+      "أسبوعي": "Weekly",
+      "المنجزة ✓": "Done ✓",
+      "الفائتة ✕": "Missed ✕",
+      "بانتظار التأكيد": "Pending",
+      "✓ أنجزتها": "✓ Done",
+      "✕ لم أقم بها": "✕ Missed",
+      "البطاقة الرئيسية": "Main Card",
+      "رصيد تطبيق تلكنشت": "Talkancht App Balance",
+      "التطبيق": "App",
+      "تعديل الرصيد": "Edit Balance",
+      "البطاقة البنكية": "Bank Card",
+      "بنكية": "Bank",
+      "إلغاء": "Cancel",
+      "تحويل بين البطاقات": "Transfer Between Cards",
+      "⇄ عكس": "⇄ Swap",
+      "من": "From",
+      "إلى": "To",
+      "تحويل": "Transfer",
+      "آخر التحويلات": "Recent Transfers",
+      "الميزانية ←": "Budget →",
+      "بيانات الحساب": "Account Info",
+      "إغلاق": "Close",
+      "الاسم": "Name",
+      "البريد الإلكتروني (اختياري)": "Email (optional)",
+      "الرقم السري (اختياري)": "PIN Code (optional)",
+      "تُحفظ البيانات محلياً على جهازك فقط.": "Data is saved locally on your device only.",
+      "حفظ بيانات الحساب": "Save Profile",
+      "الأقسام": "Categories",
+      "المعاملات المتكررة": "Recurring",
+      "الأهداف المالية": "Financial Goals",
+      "الديون": "Debts",
+      "إعدادات التطبيق": "App Settings",
+      "العملة": "Currency",
+      "الوضع الداكن": "Dark Mode",
+      "اللغة": "Language",
+      "التذكير اليومي": "Daily Reminder",
+      "متوقف": "Off",
+      "التقرير الدوري": "Periodic Report",
+      "قفل برمز سري": "PIN Lock",
+      "تصدير": "Export",
+      "نسخة احتياطية": "Backup",
+      "استيراد نسخة احتياطية": "Restore Backup",
+      "إعادة ضبط البيانات": "Reset Data",
+      "مسح": "Clear",
+      "تطبيق تلكنشت • البيانات محفوظة محلياً على جهازك": "Talkancht App • Data stored locally on your device",
+      "المهام": "Tasks",
+      "التصنيفات": "Categories",
+      "الرئيسية": "Home",
+      "التحليلات": "Analytics",
+      "البطاقات": "Cards",
+      "الحساب الشخصي": "Profile",
+      "حسابي": "Profile",
+      "إضافة مصروف جديد": "Add New Expense",
+      "إضافة مدخول جديد": "Add New Income",
+      "إضافة مهمة جديدة": "Add New Task",
+      "المبلغ": "Amount",
+      "التصنيف": "Category",
+      "+ تعديل": "+ Edit",
+      "ملاحظة": "Note",
+      "التاريخ": "Date",
+      "حفظ المصروف": "Save Expense",
+      "حفظ المدخول": "Save Income",
+      "المهمة الجديدة": "New Task",
+      "التكرار": "Repeat",
+      "إضافة المهمة": "Add Task",
+      "إضافة قسم رئيسي": "Add Main Category",
+      "أساسي": "Essential",
+      "عادي": "Normal",
+      "ترفيهي": "Leisure",
+      "إضافة قسم": "Add Category",
+      "الأقسام المحفوظة": "Saved Categories",
+      "اختر الأيقونة": "Choose Icon",
+      "تحميل التقرير": "Export Report",
+      "تقرير أسبوعي": "Weekly Report",
+      "تقرير شهري": "Monthly Report",
+      "الصافي": "Net",
+      "تحميل التقرير (Excel)": "Download Report (Excel)",
+      "طباعة / حفظ PDF": "Print / Save PDF",
+      "شهري": "Monthly",
+      "إضافة معاملة متكررة": "Add Recurring",
+      "إضافة هدف مالي": "Add Financial Goal",
+      "عليّ (دين أدفعُه)": "I owe",
+      "لي (دين أستلمه)": "Owed to me",
+      "إضافة دين": "Add Debt",
+      "الآلة الحاسبة": "Calculator",
+      "استخدام النتيجة": "Use Result",
+      "تفاصيل التحليل": "Analysis Details",
+      "تعديل الصورة": "Edit Photo",
+      "اسحب الصورة لتحريكها داخل الدائرة": "Drag photo to adjust inside circle",
+      "تكبير": "Zoom",
+      "↻ تدوير 90°": "↻ Rotate 90°",
+      "إعادة الضبط": "Reset",
+      "حفظ الصورة": "Save Photo",
+      "تذكير تسجيل النفقات": "Expense Reminder",
+      "حان وقت تسجيل مصاريف اليوم.": "It's time to log today's expenses.",
+      "+ تسجيل": "+ Add",
+      "الإشعارات": "Notifications",
+      "مسح الكل": "Clear All",
+      "هل سجلت مصاريفك اليوم؟": "Did you log today's expenses?",
+      "هل سجلت مصاريفك اليوم؟ (تجربة)": "Did you log today's expenses? (Test)",
+      "لم تقم بتسجيل أي مصروف أو مدخول اليوم بعد.": "You haven't logged any expense or income today yet.",
+      "لا تنسَ تسجيل مصاريفك ومداخيلك لليوم.": "Don't forget to log your expenses and income today.",
+      "لا توجد إشعارات جديدة حالياً.": "No new notifications right now.",
+      "عرض المهام": "View Tasks",
+      "تفقّد قائمة المهام لإنجازها قبل نهاية اليوم.": "Check your tasks list to finish them before the day ends.",
+      "تذكير بتسجيل النفقات يومياً": "Remind me daily to log expenses",
+      "وقت التذكير": "Reminder Time",
+      "يتم ضبط التذكير افتراضياً على الساعة 23:30 يومياً.": "Default reminder time is 23:30 daily.",
+      "التذكير اليومي متوقف حالياً.": "Daily reminder is currently off.",
+      "تفعيل إشعارات المتصفح": "Enable Browser Notifications",
+      "تجربة": "Test",
+      "ملاحظة: تصل إشعارات صفحة الويب عندما يكون التطبيق مفتوحاً في المتصفح.": "Note: Web notifications arrive while the app is open in the browser.",
+      "اختر خياراً": "Choose an option",
+      "تلكنشت مقفل": "Talkancht Locked",
+      "أدخل الرمز السري للمتابعة": "Enter PIN to continue",
+      "لا توجد معاملات بعد. اضغط على زر + بالأسفل لإضافة أول مصروف أو مدخول.": "No transactions yet. Tap + below to add your first expense or income.",
+      "لا توجد مهام بعد.": "No tasks yet.",
+      "حذف": "Delete",
+      "د.م.": "MAD"
+    };
+
+    const I18N_PLACEHOLDERS = {
+      "ابحث في المصروفات أو التصنيفات...": "Search expenses or categories...",
+      "الميزانية الجديدة": "New budget",
+      "اكتب مهمة جديدة...": "Write a new task...",
+      "المبلغ المراد تحويله": "Amount to transfer",
+      "مثال: أمين": "e.g. Alex",
+      "اختياري...": "Optional...",
+      "اكتب المهمة...": "Write task...",
+      "إسم القسم": "Category name",
+      "بحث...": "Search...",
+      "الاسم (مثال: الإيجار)": "Name (e.g. Rent)",
+      "المبلغ": "Amount",
+      "اسم الهدف (مثال: سفر أو هاتف)": "Goal name (e.g. Travel)",
+      "المبلغ المطلوب": "Target amount",
+      "المدخر حالياً": "Currently saved",
+      "اسم الشخص": "Person name",
+      "رقم الهاتف (اختياري)": "Phone (optional)"
+    };
+
+    const origTextMap = new WeakMap();
+    const origPlaceholderMap = new WeakMap();
+    let i18nObserver = null;
+    let i18nApplying = false;
+
+    function translateArabicString(raw) {
+      if (!raw || !/[؀-ۿ]/.test(raw)) return raw;
+      const trimmed = raw.trim();
+      if (!trimmed) return raw;
+      if (I18N_EXACT[trimmed]) {
+        return raw.replace(trimmed, I18N_EXACT[trimmed]);
+      }
+      let out = raw;
+      out = out.replace(/صافي اليوم:/g, "Today's Net:");
+      out = out.replace(/المصروف:/g, "Spent:");
+      out = out.replace(/المتبقي:/g, "Remaining:");
+      out = out.replace(/مقارنة بالأمس/g, "vs yesterday");
+      out = out.replace(/مقارنة بـ/g, "vs ");
+      out = out.replace(/(\d+)\s*معاملة/g, "$1 tx");
+      out = out.replace(/(\d+)\s*\/\s*(\d+)\s*مكتملة/g, "$1 / $2 done");
+      out = out.replace(/لديك\s*(\d+)\s*مهمة متبقية اليوم/g, "You have $1 task(s) left today");
+      out = out.replace(/مفعّل يومياً الساعة\s*([0-9:]+)\s*—\s*إشعارات المتصفح مسموحة\./g, "Active daily at $1 — browser notifications allowed.");
+      out = out.replace(/مفعّل داخل التطبيق الساعة\s*([0-9:]+)\s*\(إشعارات المتصفح مرفوضة في الإعدادات\)\./g, "Active in-app at $1 (browser notifications blocked).");
+      out = out.replace(/مفعّل يومياً الساعة\s*([0-9:]+)\.\s*اضغط "تفعيل إشعارات المتصفح" لتصلك كإشعار\./g, 'Active daily at $1. Tap "Enable Browser Notifications".');
+      out = out.replace(/من\s+([0-9.,]+)/g, "of $1");
+      out = out.replace(/د\.م\./g, "MAD");
+      return out;
+    }
+
+    function applyLangToTree(root, lang) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const pTag = node.parentElement ? node.parentElement.tagName : "";
+        if (pTag === "SCRIPT" || pTag === "STYLE") continue;
+        if (node.parentElement && node.parentElement.closest(".lang-seg")) continue;
+        if (!origTextMap.has(node)) {
+          if (/[؀-ۿ]/.test(node.nodeValue || "")) {
+            origTextMap.set(node, node.nodeValue);
+          } else {
+            continue;
+          }
+        }
+        const orig = origTextMap.get(node);
+        const target = lang === "en" ? translateArabicString(orig) : orig;
+        if (node.nodeValue !== target) {
+          node.nodeValue = target;
+        }
+      }
+
+      if (root.querySelectorAll) {
+        root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+          if (!origPlaceholderMap.has(el)) {
+            const ph = el.getAttribute("placeholder") || "";
+            if (/[؀-ۿ]/.test(ph)) origPlaceholderMap.set(el, ph);
+          }
+          if (origPlaceholderMap.has(el)) {
+            const origPh = origPlaceholderMap.get(el);
+            const targetPh = lang === "en" ? (I18N_PLACEHOLDERS[origPh] || translateArabicString(origPh)) : origPh;
+            if (el.getAttribute("placeholder") !== targetPh) {
+              el.setAttribute("placeholder", targetPh);
+            }
+          }
+        });
+      }
+    }
+
+    function getCurrentLang() {
+      return (typeof appPrefs !== "undefined" && appPrefs.lang === "en") ? "en" : "ar";
+    }
+
+    function syncLangButtons(lang) {
+      const btnAr = document.getElementById("lang-btn-ar");
+      const btnEn = document.getElementById("lang-btn-en");
+      if (btnAr) btnAr.classList.toggle("active", lang === "ar");
+      if (btnEn) btnEn.classList.toggle("active", lang === "en");
+    }
+
+    function applyAppLanguage(lang) {
+      const cleanLang = lang === "en" ? "en" : "ar";
+      if (typeof appPrefs !== "undefined") {
+        appPrefs.lang = cleanLang;
+        saveJSON(KEY_PREFS, appPrefs);
+      }
+      document.documentElement.lang = cleanLang;
+      document.documentElement.dir = cleanLang === "en" ? "ltr" : "rtl";
+      syncLangButtons(cleanLang);
+
+      i18nApplying = true;
+      try {
+        applyLangToTree(document.body, cleanLang);
+      } finally {
+        i18nApplying = false;
+      }
+    }
+
+    (function initLanguageSwitcher() {
+      const btnAr = document.getElementById("lang-btn-ar");
+      const btnEn = document.getElementById("lang-btn-en");
+      if (btnAr) btnAr.addEventListener("click", () => applyAppLanguage("ar"));
+      if (btnEn) btnEn.addEventListener("click", () => applyAppLanguage("en"));
+
+      let pendingRaf = false;
+      i18nObserver = new MutationObserver(() => {
+        if (i18nApplying || getCurrentLang() !== "en" || pendingRaf) return;
+        pendingRaf = true;
+        requestAnimationFrame(() => {
+          pendingRaf = false;
+          if (getCurrentLang() !== "en") return;
+          i18nApplying = true;
+          try {
+            applyLangToTree(document.body, "en");
+          } finally {
+            i18nApplying = false;
+          }
+        });
+      });
+      i18nObserver.observe(document.body, { childList: true, subtree: true });
+
+      const savedLang = getCurrentLang();
+      syncLangButtons(savedLang);
+      if (savedLang === "en") {
+        applyAppLanguage("en");
+      }
+    })();
   </script>
 
 </body>
