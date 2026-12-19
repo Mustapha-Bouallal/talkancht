@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#064e3b" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23064e3b'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 36C66 36 52 56 52 80c0 28 38 64 38 64s38-36 38-64c0-24-14-44-38-44z' fill='none' stroke='%23fff' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M90 66v28M76 80h28' stroke='%23fff' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%AA%D9%84%D9%83%D9%86%D8%B4%D8%AA%22%2C%22short_name%22%3A%22%D8%AA%D9%84%D9%83%D9%86%D8%B4%D8%AA%22%2C%22description%22%3A%22%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22background_color%22%3A%22%23f3f7f5%22%2C%22theme_color%22%3A%22%23064e3b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520180%2520180%2527%253E%253Cdefs%253E%253ClinearGradient%2520id%253D%2527g%2527%2520x1%253D%25270%2527%2520y1%253D%25270%2527%2520x2%253D%25271%2527%2520y2%253D%25271%2527%253E%253Cstop%2520offset%253D%25270%2527%2520stop-color%253D%2527%2523064e3b%2527%252F%253E%253Cstop%2520offset%253D%25271%2527%2520stop-color%253D%2527%252310b981%2527%252F%253E%253C%252FlinearGradient%253E%253C%252Fdefs%253E%253Crect%2520width%253D%2527180%2527%2520height%253D%2527180%2527%2520rx%253D%252740%2527%2520fill%253D%2527url%2528%2523g%2529%2527%252F%253E%253Cpath%2520d%253D%2527M90%252036C66%252036%252052%252056%252052%252080c0%252028%252038%252064%252038%252064s38-36%252038-64c0-24-14-44-38-44z%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523fff%2527%2520stroke-width%253D%252710%2527%2520stroke-linejoin%253D%2527round%2527%252F%253E%253Cpath%2520d%253D%2527M90%252066v28M76%252080h28%2527%2520stroke%253D%2527%2523fff%2527%2520stroke-width%253D%252710%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22180x180%20192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
   <title>index</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2620,6 +2621,638 @@
         font-size: 16px;
       }
     }
+
+    /* ============ قوائم اختيار مخصصة متناسقة مع التصميم ============ */
+    .cselect-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+      touch-action: manipulation;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+    .cselect-trigger:active {
+      transform: scale(0.985);
+      border-color: var(--emerald-500);
+    }
+    .cselect-trigger.is-compact {
+      width: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+      color: var(--emerald-800);
+      gap: 5px;
+    }
+    .cselect-trigger.is-cat-parent {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 0.96rem;
+    }
+    .cselect-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--emerald-700);
+      flex-shrink: 0;
+    }
+    .cselect-trigger.is-compact .cselect-chevron {
+      width: 13px;
+      height: 13px;
+    }
+    .cselect-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    body.dark-mode .cselect-trigger {
+      background: #16241f;
+      border-color: #264037;
+      color: #ecfdf5;
+    }
+    body.dark-mode .cselect-trigger.is-compact {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    body.dark-mode .cselect-trigger.is-cat-parent {
+      background: transparent;
+      border-color: transparent;
+    }
+    body.dark-mode .cselect-chevron { color: #34d399; }
+
+    #custom-select-modal .modal-sheet {
+      max-width: 460px;
+      max-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+    }
+    .cselect-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding: 2px 0 4px;
+    }
+    .cselect-option-row {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+      touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+    .cselect-option-row:active { transform: scale(0.985); }
+    .cselect-option-row.is-selected {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      color: var(--emerald-900);
+    }
+    .cselect-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .cselect-opt-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .cselect-opt-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-700);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    body.dark-mode .cselect-option-row {
+      background: #14251f;
+      border-color: #243d34;
+      color: #ecfdf5;
+    }
+    body.dark-mode .cselect-option-row.is-selected {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+    body.dark-mode .cselect-opt-ico {
+      background: #10201a;
+      border-color: #243d34;
+    }
+    body.dark-mode .cselect-opt-check {
+      background: #10b981;
+      color: #04281d;
+    }
+
+    /* ============ صفحة المهام الاحترافية (الانضباط + ✓ / ✕) ============ */
+    .tasks-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tasks-kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .tasks-kpi-card strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .tasks-kpi-card span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tasks-kpi-card.is-good {
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+    }
+    .tasks-kpi-card.is-good strong { color: var(--emerald-700); }
+    .tasks-kpi-card.is-bad {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.16);
+    }
+    .tasks-kpi-card.is-bad strong { color: var(--danger); }
+
+    .tasks-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tasks-filter-row::-webkit-scrollbar { display: none; }
+    .tasks-filter-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .tasks-filter-pill.active {
+      background: var(--emerald-800);
+      border-color: var(--emerald-800);
+      color: #ffffff;
+    }
+
+    .task-pro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .task-pro-card.status-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-50);
+    }
+    .task-pro-card.status-missed {
+      border-color: rgba(220, 38, 38, 0.35);
+      background: var(--danger-soft);
+    }
+    .task-pro-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .task-pro-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .task-pro-card.status-done .task-pro-title {
+      color: var(--emerald-900);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+    .task-pro-card.status-missed .task-pro-title {
+      color: #991b1b;
+    }
+    .task-pro-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .task-pro-del:active { background: var(--danger-soft); color: var(--danger); }
+
+    .task-pro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .task-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .task-stat-pill.is-done {
+      background: var(--emerald-50);
+      border-color: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+    .task-stat-pill.is-missed {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.2);
+      color: var(--danger);
+    }
+    .task-rate-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(100, 119, 111, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+    .task-rate-done {
+      background: var(--emerald-500);
+      height: 100%;
+    }
+    .task-rate-missed {
+      background: var(--danger);
+      height: 100%;
+      opacity: 0.75;
+    }
+
+    .task-pro-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .task-act-btn {
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+    }
+    .task-act-btn:active { transform: scale(0.97); }
+    .task-act-btn.btn-done.active {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #ffffff;
+    }
+    .task-act-btn.btn-missed.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    body.dark-mode .tasks-kpi-card { background: #14251f; border-color: #243d34; }
+    body.dark-mode .tasks-kpi-card.is-good { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.28); }
+    body.dark-mode .tasks-kpi-card.is-good strong { color: #6ee7b7; }
+    body.dark-mode .tasks-kpi-card.is-bad { background: rgba(220, 38, 38, 0.16); border-color: rgba(220, 38, 38, 0.3); }
+    body.dark-mode .tasks-kpi-card.is-bad strong { color: #fca5a5; }
+    body.dark-mode .tasks-filter-pill { background: #14251f; border-color: #243d34; color: #9ec0b3; }
+    body.dark-mode .tasks-filter-pill.active { background: #10b981; border-color: #10b981; color: #04281d; }
+    body.dark-mode .task-pro-card { background: #12211c; border-color: #223b32; }
+    body.dark-mode .task-pro-card.status-done { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+    body.dark-mode .task-pro-card.status-done .task-pro-title { color: #a7f3d0; }
+    body.dark-mode .task-pro-card.status-missed { background: rgba(220, 38, 38, 0.14); border-color: rgba(220, 38, 38, 0.35); }
+    body.dark-mode .task-pro-card.status-missed .task-pro-title { color: #fecaca; }
+    body.dark-mode .task-act-btn { background: #172b23; border-color: #264238; color: #d1fae5; }
+    body.dark-mode .task-act-btn.btn-done.active { background: #10b981; border-color: #10b981; color: #04281d; }
+    body.dark-mode .task-act-btn.btn-missed.active { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+    body.dark-mode .task-stat-pill { background: #162921; border-color: #254036; color: #9ec0b3; }
+    body.dark-mode .task-stat-pill.is-done { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+    body.dark-mode .task-stat-pill.is-missed { background: rgba(220, 38, 38, 0.16); border-color: rgba(220, 38, 38, 0.3); color: #fca5a5; }
+
+    /* شريط اختيار تكرار المهمة (بديل أنيق للقائمة المنسدلة) */
+    .task-repeat-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+    }
+    .task-repeat-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      touch-action: manipulation;
+    }
+    .task-repeat-opt:active { transform: scale(0.97); }
+    .task-repeat-opt.active {
+      background: var(--emerald-800);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.18);
+    }
+    body.dark-mode .task-repeat-bar {
+      background: #13231d;
+      border-color: #243d34;
+    }
+    body.dark-mode .task-repeat-opt {
+      color: #9ec0b3;
+    }
+    body.dark-mode .task-repeat-opt.active {
+      background: #10b981;
+      color: #04281d;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+    }
+    .task-form-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    /* المهام المتكررة والسلسلة */
+    .task-repeat-select {
+      width: auto;
+      min-width: 108px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .task-meta-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 6px;
+      flex-wrap: wrap;
+    }
+    .task-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      color: var(--emerald-700);
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    body.dark-mode .task-streak-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+    body.dark-mode .task-repeat-select {
+      background: #16241f;
+      border-color: #264037;
+      color: #ecfdf5;
+    }
+
+    /* رسالة النسخة الاحتياطية */
+    .account-status-msg {
+      grid-column: span 2;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-100);
+    }
+    .account-status-msg.is-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.2);
+    }
+    body.dark-mode .account-status-msg {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    body.dark-mode .account-status-msg.is-error {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    /* شاشة قفل التطبيق بالرمز السري */
+    #pin-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(165deg, #064e3b 0%, #0b6b4d 55%, #043326 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 20px);
+    }
+    #pin-lock-overlay.hidden { display: none !important; }
+    .pin-lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      color: #12211b;
+    }
+    body.dark-mode .pin-lock-card {
+      background: #10201a;
+      color: #ecfdf5;
+      border: 1px solid #203c32;
+    }
+    .pin-lock-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      background: #e6f5ee;
+      color: #064e3b;
+    }
+    body.dark-mode .pin-lock-ico {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .pin-lock-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+    }
+    .pin-lock-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 10px;
+      min-height: 18px;
+    }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #0d825d;
+      background: transparent;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .pin-dot.filled {
+      background: #064e3b;
+      border-color: #064e3b;
+      transform: scale(1.1);
+    }
+    body.dark-mode .pin-dot { border-color: #34d399; }
+    body.dark-mode .pin-dot.filled { background: #10b981; border-color: #10b981; }
+    .pin-dots.shake {
+      animation: pinShake 0.36s ease;
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .pin-lock-error {
+      min-height: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--danger);
+      margin-bottom: 14px;
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+    .pin-key {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .pin-key:active {
+      transform: scale(0.95);
+      background: var(--emerald-100);
+    }
+    .pin-key.pin-key-aux {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    body.dark-mode .pin-key {
+      background: #162921;
+      border-color: #244036;
+      color: #ecfdf5;
+    }
+    body.dark-mode .pin-key:active { background: #1e3b30; }
   </style>
 </head>
 <body>
@@ -2627,7 +3260,12 @@
     <!-- الترويسة المشتركة -->
     <header class="top-bar">
       <div class="brand">
-        <button type="button" class="brand-logo" id="top-avatar-btn" aria-label="الحساب الشخصي" title="الحساب الشخصي">م</button>
+        <button type="button" class="brand-logo" id="top-avatar-btn" aria-label="الحساب الشخصي" title="الحساب الشخصي">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
         <div class="brand-text">
           <small id="top-greeting">مرحبًا بك</small>
           <strong id="top-title">تلكنشت</strong>
@@ -2635,12 +3273,6 @@
       </div>
 
       <div style="display:flex; gap:8px; align-items:center;">
-        <button type="button" class="top-icon-btn" id="top-tasks-btn" title="المهام" aria-label="عرض المهام">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-        </button>
         <button type="button" class="top-icon-btn" id="top-report-btn" title="تحميل التقرير" aria-label="تحميل التقرير الأسبوعي أو الشهري">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -2869,20 +3501,58 @@
     <section id="view-tasks" class="hidden" aria-label="المهام اليومية">
       <section class="card">
         <div class="card-head">
-          <h2>قائمة المهام اليومية</h2>
-          <span style="font-size:0.82rem; color:var(--emerald-700); font-weight:700;" id="tasks-progress-lbl">0 / 0 مكتملة</span>
+          <h2>المهام والانضباط</h2>
+          <span style="font-size:0.82rem; color:var(--emerald-700); font-weight:800;" id="tasks-progress-lbl">0 / 0 مكتملة</span>
         </div>
-        <div class="progress-track" style="margin-bottom:14px;">
+        <div class="progress-track" style="margin-bottom:12px;">
           <div class="progress-fill" id="tasks-progress-bar" style="width:0%;"></div>
         </div>
+        <div class="tasks-kpi-grid">
+          <div class="tasks-kpi-card">
+            <strong id="tasks-kpi-rate">0%</strong>
+            <span>نسبة الإنجاز</span>
+          </div>
+          <div class="tasks-kpi-card is-good">
+            <strong id="tasks-kpi-good">0</strong>
+            <span>منضبط عليها</span>
+          </div>
+          <div class="tasks-kpi-card is-bad">
+            <strong id="tasks-kpi-bad">0</strong>
+            <span>فائتة / تحتاج</span>
+          </div>
+        </div>
 
-        <form id="task-form" style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="text" id="task-input" placeholder="اكتب مهمة جديدة..." autocomplete="off" style="flex:1;" />
-          <button type="submit" class="btn-emerald">إضافة</button>
+        <form id="task-form" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <div class="task-form-row">
+            <input type="text" id="task-input" placeholder="اكتب مهمة جديدة..." autocomplete="off" style="flex:1; min-width:0;" />
+            <button type="submit" class="btn-emerald" style="flex-shrink:0;">إضافة</button>
+          </div>
+          <input type="hidden" id="task-repeat-select" value="none" />
+          <div class="task-repeat-bar" data-repeat-target="task-repeat-select" role="radiogroup" aria-label="تكرار المهمة">
+            <button type="button" class="task-repeat-opt active" data-val="none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span>مرة واحدة</span>
+            </button>
+            <button type="button" class="task-repeat-opt" data-val="daily">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>يومي</span>
+            </button>
+            <button type="button" class="task-repeat-opt" data-val="weekly">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>أسبوعي</span>
+            </button>
+          </div>
         </form>
         <div class="error-msg" id="task-error"></div>
 
-        <div class="tx-list" id="tasks-full-list"></div>
+        <div class="tasks-filter-row" id="tasks-filter-row">
+          <button type="button" class="tasks-filter-pill active" data-task-filter="all">الكل</button>
+          <button type="button" class="tasks-filter-pill" data-task-filter="done">المنجزة ✓</button>
+          <button type="button" class="tasks-filter-pill" data-task-filter="missed">الفائتة ✕</button>
+          <button type="button" class="tasks-filter-pill" data-task-filter="disciplined">منضبط عليها</button>
+          <button type="button" class="tasks-filter-pill" data-task-filter="pending">بانتظار التأكيد</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;" id="tasks-full-list"></div>
       </section>
     </section>
 
@@ -3171,6 +3841,23 @@
           <span class="hub-tile-title">التقرير الدوري</span>
         </button>
 
+        <!-- قفل برمز سري -->
+        <div class="hub-tile" style="cursor:default;">
+          <div class="hub-tile-top">
+            <span class="hub-tile-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <label class="switch" aria-label="قفل برمز سري">
+              <input type="checkbox" id="account-pin-lock" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <span class="hub-tile-title">قفل برمز سري</span>
+        </div>
+
         <!-- نسخة احتياطية -->
         <button type="button" class="hub-tile" id="account-export-backup">
           <div class="hub-tile-top">
@@ -3181,10 +3868,27 @@
                 <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
               </svg>
             </span>
-            <span class="hub-tile-count">JSON</span>
+            <span class="hub-tile-count">تصدير</span>
           </div>
           <span class="hub-tile-title">نسخة احتياطية</span>
         </button>
+
+        <!-- استيراد نسخة احتياطية -->
+        <button type="button" class="hub-tile" id="account-import-backup">
+          <div class="hub-tile-top">
+            <span class="hub-tile-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <span class="hub-tile-count">JSON</span>
+          </div>
+          <span class="hub-tile-title">استيراد نسخة احتياطية</span>
+        </button>
+        <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" />
+        <div id="account-backup-msg" class="account-status-msg hidden"></div>
 
         <!-- إعادة ضبط البيانات (بعرض كامل) -->
         <button type="button" class="hub-tile" id="account-reset-btn" style="grid-column:span 2; flex-direction:row; align-items:center; justify-content:space-between; padding:12px 14px;">
@@ -3292,12 +3996,12 @@
       <span>البطاقات</span>
     </button>
 
-    <button type="button" class="bnav-btn" data-tab="account">
+    <button type="button" class="bnav-btn" data-tab="tasks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
+        <path d="M9 11l3 3L22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
       </svg>
-      <span>الحساب</span>
+      <span>المهام</span>
     </button>
   </nav>
 
@@ -3369,6 +4073,24 @@
         <div class="field" style="margin-bottom:12px;">
           <label for="m-task-input">المهمة الجديدة</label>
           <input type="text" id="m-task-input" placeholder="اكتب المهمة..." autocomplete="off" />
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>التكرار</label>
+          <input type="hidden" id="m-task-repeat-select" value="none" />
+          <div class="task-repeat-bar" data-repeat-target="m-task-repeat-select" role="radiogroup" aria-label="تكرار المهمة">
+            <button type="button" class="task-repeat-opt active" data-val="none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span>مرة واحدة</span>
+            </button>
+            <button type="button" class="task-repeat-opt" data-val="daily">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>يومي</span>
+            </button>
+            <button type="button" class="task-repeat-opt" data-val="weekly">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>أسبوعي</span>
+            </button>
+          </div>
         </div>
         <button type="submit" class="btn-emerald" style="width:100%;">إضافة المهمة</button>
       </form>
@@ -3729,6 +4451,53 @@
         <div style="font-size:0.72rem; color:var(--muted); line-height:1.45; text-align:center;">
           ملاحظة: تصل إشعارات صفحة الويب عندما يكون التطبيق مفتوحاً في المتصفح.
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ نافذة القوائم المخصصة (بديل أنيق لقوائم النظام) ============ -->
+  <div class="modal-backdrop hidden" id="custom-select-modal" style="z-index:400;" role="dialog" aria-modal="true" aria-label="اختر من القائمة">
+    <div class="modal-sheet">
+      <div class="cats-topbar" style="margin-bottom:12px;">
+        <h3 id="cselect-modal-title" style="margin:0; font-size:1.05rem;">اختر خياراً</h3>
+        <button type="button" class="close-pill" id="close-cselect-modal" aria-label="إغلاق">إغلاق</button>
+      </div>
+      <div class="cselect-options-list" id="cselect-options-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ شاشة قفل التطبيق بالرمز السري ============ -->
+  <div id="pin-lock-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="قفل التطبيق">
+    <div class="pin-lock-card">
+      <div class="pin-lock-ico" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2 class="pin-lock-title">تلكنشت مقفل</h2>
+      <p class="pin-lock-sub">أدخل الرمز السري للمتابعة</p>
+      <div class="pin-dots" id="pin-lock-dots"></div>
+      <div class="pin-lock-error" id="pin-lock-error"></div>
+      <div class="pin-pad" id="pin-lock-pad">
+        <button type="button" class="pin-key" data-pin-digit="1">1</button>
+        <button type="button" class="pin-key" data-pin-digit="2">2</button>
+        <button type="button" class="pin-key" data-pin-digit="3">3</button>
+        <button type="button" class="pin-key" data-pin-digit="4">4</button>
+        <button type="button" class="pin-key" data-pin-digit="5">5</button>
+        <button type="button" class="pin-key" data-pin-digit="6">6</button>
+        <button type="button" class="pin-key" data-pin-digit="7">7</button>
+        <button type="button" class="pin-key" data-pin-digit="8">8</button>
+        <button type="button" class="pin-key" data-pin-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-aux" data-pin-action="clear">مسح</button>
+        <button type="button" class="pin-key" data-pin-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-aux" data-pin-action="back" aria-label="حذف رقم">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -4553,8 +5322,117 @@
     });
 
     // حفظ مهمة
-    function addTask(text) {
-      tasks.push({ id: Date.now(), text, done: false });
+    function getWeekKey(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = (d.getDay() + 6) % 7; // Monday = 0
+      d.setDate(d.getDate() - day);
+      return toDateStr(d);
+    }
+
+    function getTaskPeriodKey(repeat, dateObj = new Date()) {
+      if (repeat === "daily") return toDateStr(dateObj);
+      if (repeat === "weekly") return getWeekKey(dateObj);
+      return "";
+    }
+
+    let currentTaskFilter = "all";
+
+    function ensureTaskHistory(t) {
+      if (!t.history || typeof t.history !== "object") {
+        t.history = {};
+      }
+      return t.history;
+    }
+
+    function getTaskStats(t) {
+      const hist = ensureTaskHistory(t);
+      let doneCount = 0;
+      let missedCount = 0;
+      Object.values(hist).forEach((v) => {
+        if (v === "done") doneCount++;
+        else if (v === "missed") missedCount++;
+      });
+      const total = doneCount + missedCount;
+      const rate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      return { doneCount, missedCount, total, rate };
+    }
+
+    function getTaskCurrentStatus(t) {
+      if (t.status === "done" || t.done) return "done";
+      if (t.status === "missed") return "missed";
+      return "pending";
+    }
+
+    function getTaskActivePeriodKey(t, dateObj = new Date()) {
+      if (t.repeat === "weekly") return getWeekKey(dateObj);
+      return toDateStr(dateObj);
+    }
+
+    function resetRecurringTasks() {
+      const now = new Date();
+      const todayStr = toDateStr(now);
+      const yest = new Date(now);
+      yest.setDate(yest.getDate() - 1);
+      const yestStr = toDateStr(yest);
+      const curWeek = getWeekKey(now);
+      const prevWeekDate = new Date(now);
+      prevWeekDate.setDate(prevWeekDate.getDate() - 7);
+      const prevWeek = getWeekKey(prevWeekDate);
+
+      let changed = false;
+      tasks.forEach((t) => {
+        const hist = ensureTaskHistory(t);
+        if (t.repeat === "daily" && t.lastResetDate && t.lastResetDate !== todayStr) {
+          const prevKey = t.lastResetDate;
+          if (!hist[prevKey]) {
+            hist[prevKey] = t.done ? "done" : "missed";
+          }
+          if (t.lastDoneDate !== yestStr && t.lastDoneDate !== todayStr) {
+            t.streak = 0;
+          }
+          t.done = false;
+          t.status = "pending";
+          t.lastResetDate = todayStr;
+          changed = true;
+        } else if (t.repeat === "daily" && !t.lastResetDate) {
+          t.lastResetDate = todayStr;
+          changed = true;
+        } else if (t.repeat === "weekly" && t.lastResetWeek && t.lastResetWeek !== curWeek) {
+          const prevKey = t.lastResetWeek;
+          if (!hist[prevKey]) {
+            hist[prevKey] = t.done ? "done" : "missed";
+          }
+          if (t.lastDoneWeek !== prevWeek && t.lastDoneWeek !== curWeek) {
+            t.streak = 0;
+          }
+          t.done = false;
+          t.status = "pending";
+          t.lastResetWeek = curWeek;
+          changed = true;
+        } else if (t.repeat === "weekly" && !t.lastResetWeek) {
+          t.lastResetWeek = curWeek;
+          changed = true;
+        }
+      });
+      if (changed) saveJSON(KEY_TASKS, tasks);
+    }
+
+    function addTask(text, repeat = "none") {
+      const now = new Date();
+      tasks.push({
+        id: Date.now(),
+        text,
+        done: false,
+        status: "pending",
+        repeat: repeat || "none",
+        streak: 0,
+        history: {},
+        lastDoneDate: "",
+        lastDoneWeek: "",
+        lastDonePeriod: "",
+        lastResetDate: toDateStr(now),
+        lastResetWeek: getWeekKey(now)
+      });
       saveJSON(KEY_TASKS, tasks);
       renderAll();
     }
@@ -4566,9 +5444,12 @@
         mError.textContent = "يرجى كتابة المهمة أولاً.";
         return;
       }
+      const repEl = document.getElementById("m-task-repeat-select");
+      const repeat = repEl ? repEl.value : "none";
       mError.textContent = "";
-      addTask(text);
+      addTask(text, repeat);
       mTaskInput.value = "";
+      if (repEl) setRepeatBarValue("m-task-repeat-select", "none");
       addModal.classList.add("hidden");
       switchTab("tasks");
     });
@@ -4576,6 +5457,7 @@
     document.getElementById("task-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("task-input");
+      const repEl = document.getElementById("task-repeat-select");
       const err = document.getElementById("task-error");
       const text = input.value.trim();
       if (!text) {
@@ -4583,8 +5465,28 @@
         return;
       }
       err.textContent = "";
-      addTask(text);
+      addTask(text, repEl ? repEl.value : "none");
       input.value = "";
+      if (repEl) setRepeatBarValue("task-repeat-select", "none");
+    });
+
+    function setRepeatBarValue(targetId, val) {
+      const hidden = document.getElementById(targetId);
+      if (hidden) hidden.value = val;
+      const bar = document.querySelector(`.task-repeat-bar[data-repeat-target="${targetId}"]`);
+      if (!bar) return;
+      bar.querySelectorAll(".task-repeat-opt").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-val") === val);
+      });
+    }
+
+    document.querySelectorAll(".task-repeat-bar").forEach((bar) => {
+      const targetId = bar.getAttribute("data-repeat-target");
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".task-repeat-opt");
+        if (!btn) return;
+        setRepeatBarValue(targetId, btn.getAttribute("data-val") || "none");
+      });
     });
 
     // عين إخفاء الرصيد
@@ -4592,6 +5494,10 @@
       hideBalance = !hideBalance;
       renderHome();
     });
+
+    function renderHomeTransactions() {
+      renderHome();
+    }
 
     // بحث وفلتر السجل
     document.getElementById("tx-search").addEventListener("input", (e) => {
@@ -4694,11 +5600,13 @@
         const filtered = transactions.filter((t) => {
           if (txFilter !== "all" && t.type !== txFilter) return false;
           if (!q) return true;
-          const hay = `${t.category || ""} ${t.subCategory || ""} ${t.note || ""} ${t.date || ""}`.toLowerCase();
+          const hay = `${t.title || ""} ${t.category || ""} ${t.subCategory || ""} ${t.note || ""} ${t.date || ""}`.toLowerCase();
           return hay.includes(q);
         });
         if (filtered.length === 0) {
-          txContainer.innerHTML = '<div class="empty-state">لا توجد معاملات بعد. اضغط على زر + بالأسفل لإضافة أول مصروف أو مدخول.</div>';
+          txContainer.innerHTML = transactions.length === 0
+            ? '<div class="empty-state">لا توجد معاملات بعد. اضغط على زر + بالأسفل لإضافة أول مصروف أو مدخول.</div>'
+            : '<div class="empty-state">لا توجد نتائج مطابقة للفلتر أو البحث الحالي.</div>';
         } else {
           const sorted = [...filtered].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
           const groups = {};
@@ -5105,11 +6013,86 @@
       `;
     }
 
+    function setTaskStatus(t, nextStatus) {
+      const now = new Date();
+      const todayStr = toDateStr(now);
+      const curWeek = getWeekKey(now);
+      const rep = t.repeat || "none";
+      const periodKey = getTaskActivePeriodKey(t, now);
+      const hist = ensureTaskHistory(t);
+      const curStatus = getTaskCurrentStatus(t);
+      const target = curStatus === nextStatus ? "pending" : nextStatus;
+
+      t.status = target;
+      t.done = target === "done";
+
+      if (target === "done") {
+        hist[periodKey] = "done";
+        if (rep !== "none") {
+          if (t.lastDonePeriod !== periodKey) {
+            t.streak = (Number(t.streak) || 0) + 1;
+            t.lastDonePeriod = periodKey;
+          }
+          t.lastDoneDate = todayStr;
+          t.lastDoneWeek = curWeek;
+        }
+      } else if (target === "missed") {
+        hist[periodKey] = "missed";
+        if (rep !== "none") {
+          if (t.lastDonePeriod === periodKey) {
+            t.streak = Math.max(0, (Number(t.streak) || 1) - 1);
+            t.lastDonePeriod = "";
+          }
+          if (rep === "daily") t.lastDoneDate = "";
+          if (rep === "weekly") t.lastDoneWeek = "";
+        }
+      } else {
+        delete hist[periodKey];
+        if (rep !== "none" && t.lastDonePeriod === periodKey) {
+          t.streak = Math.max(0, (Number(t.streak) || 1) - 1);
+          t.lastDonePeriod = "";
+          if (rep === "daily") t.lastDoneDate = "";
+          if (rep === "weekly") t.lastDoneWeek = "";
+        }
+      }
+
+      saveJSON(KEY_TASKS, tasks);
+      renderAll();
+    }
+
+    document.getElementById("tasks-filter-row").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-task-filter]");
+      if (!btn) return;
+      currentTaskFilter = btn.getAttribute("data-task-filter") || "all";
+      document.querySelectorAll("#tasks-filter-row .tasks-filter-pill").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderTasks();
+    });
+
     function renderTasks() {
-      const done = tasks.filter((t) => t.done).length;
+      resetRecurringTasks();
+      const done = tasks.filter((t) => getTaskCurrentStatus(t) === "done").length;
       const pct = tasks.length > 0 ? Math.round((done / tasks.length) * 100) : 0;
+      const disciplinedCount = tasks.filter((t) => {
+        const st = getTaskStats(t);
+        const cur = getTaskCurrentStatus(t);
+        return (cur === "done" && st.missedCount === 0) || (st.doneCount > 0 && st.doneCount >= st.missedCount);
+      }).length;
+      const missedTasksCount = tasks.filter((t) => {
+        const st = getTaskStats(t);
+        const cur = getTaskCurrentStatus(t);
+        return cur === "missed" || st.missedCount > st.doneCount;
+      }).length;
+
       document.getElementById("tasks-progress-lbl").textContent = `${done} / ${tasks.length} مكتملة`;
       document.getElementById("tasks-progress-bar").style.width = `${pct}%`;
+      const kpiRate = document.getElementById("tasks-kpi-rate");
+      const kpiGood = document.getElementById("tasks-kpi-good");
+      const kpiBad = document.getElementById("tasks-kpi-bad");
+      if (kpiRate) kpiRate.textContent = `${pct}%`;
+      if (kpiGood) kpiGood.textContent = String(disciplinedCount);
+      if (kpiBad) kpiBad.textContent = String(missedTasksCount);
 
       const list = document.getElementById("tasks-full-list");
       list.innerHTML = "";
@@ -5117,38 +6100,114 @@
         list.innerHTML = '<div class="empty-state">لا توجد مهام بعد. أضف أول مهمة لك بالأعلى!</div>';
         return;
       }
-      tasks.forEach((t) => {
-        const row = document.createElement("div");
-        row.className = "task-row";
-        const lbl = document.createElement("label");
-        lbl.className = "task-check";
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = t.done;
-        cb.addEventListener("change", () => {
-          t.done = !t.done;
-          saveJSON(KEY_TASKS, tasks);
-          renderAll();
-        });
-        const sp = document.createElement("span");
-        sp.textContent = t.text;
-        if (t.done) sp.className = "task-done";
-        lbl.appendChild(cb);
-        lbl.appendChild(sp);
+
+      const filtered = tasks.filter((t) => {
+        const cur = getTaskCurrentStatus(t);
+        const st = getTaskStats(t);
+        if (currentTaskFilter === "done") return cur === "done";
+        if (currentTaskFilter === "missed") return cur === "missed";
+        if (currentTaskFilter === "pending") return cur === "pending";
+        if (currentTaskFilter === "disciplined") {
+          return (cur === "done" && st.missedCount === 0) || (st.doneCount > 0 && st.doneCount >= st.missedCount);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty-state">لا توجد مهام ضمن هذا التصنيف حالياً.</div>';
+        return;
+      }
+
+      filtered.forEach((t) => {
+        const cur = getTaskCurrentStatus(t);
+        const st = getTaskStats(t);
+        const card = document.createElement("div");
+        card.className = "task-pro-card" + (cur === "done" ? " status-done" : cur === "missed" ? " status-missed" : "");
+
+        const top = document.createElement("div");
+        top.className = "task-pro-top";
+        const title = document.createElement("div");
+        title.className = "task-pro-title";
+        title.textContent = t.text;
 
         const del = document.createElement("button");
         del.type = "button";
-        del.className = "tx-del-btn";
-        del.textContent = "حذف";
+        del.className = "task-pro-del";
+        del.setAttribute("aria-label", "حذف المهمة");
+        del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
         del.addEventListener("click", () => {
           tasks = tasks.filter((x) => x.id !== t.id);
           saveJSON(KEY_TASKS, tasks);
           renderAll();
         });
+        top.appendChild(title);
+        top.appendChild(del);
+        card.appendChild(top);
 
-        row.appendChild(lbl);
-        row.appendChild(del);
-        list.appendChild(row);
+        const badges = document.createElement("div");
+        badges.className = "task-pro-badges";
+        if (t.repeat === "daily" || t.repeat === "weekly") {
+          const repLabel = t.repeat === "daily" ? "يومي" : "أسبوعي";
+          const streakNum = Number(t.streak) || 0;
+          const pill = document.createElement("span");
+          pill.className = "task-streak-pill";
+          pill.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>${repLabel}${streakNum > 0 ? " · سلسلة " + streakNum : ""}</span>`;
+          badges.appendChild(pill);
+        }
+        if (st.doneCount > 0) {
+          const pDone = document.createElement("span");
+          pDone.className = "task-stat-pill is-done";
+          pDone.textContent = `منضبط: ${st.doneCount}`;
+          badges.appendChild(pDone);
+        }
+        if (st.missedCount > 0) {
+          const pMiss = document.createElement("span");
+          pMiss.className = "task-stat-pill is-missed";
+          pMiss.textContent = `فائتة: ${st.missedCount}`;
+          badges.appendChild(pMiss);
+        }
+        if (st.total > 0) {
+          const pRate = document.createElement("span");
+          pRate.className = "task-stat-pill";
+          pRate.textContent = `الانضباط ${st.rate}%`;
+          badges.appendChild(pRate);
+        }
+        if (badges.children.length > 0) card.appendChild(badges);
+
+        if (st.total > 0) {
+          const track = document.createElement("div");
+          track.className = "task-rate-track";
+          const dBar = document.createElement("div");
+          dBar.className = "task-rate-done";
+          dBar.style.width = `${(st.doneCount / st.total) * 100}%`;
+          const mBar = document.createElement("div");
+          mBar.className = "task-rate-missed";
+          mBar.style.width = `${(st.missedCount / st.total) * 100}%`;
+          track.appendChild(dBar);
+          track.appendChild(mBar);
+          card.appendChild(track);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "task-pro-actions";
+
+        const btnDone = document.createElement("button");
+        btnDone.type = "button";
+        btnDone.className = "task-act-btn btn-done" + (cur === "done" ? " active" : "");
+        btnDone.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>أنجزتها</span>';
+        btnDone.addEventListener("click", () => setTaskStatus(t, "done"));
+
+        const btnMissed = document.createElement("button");
+        btnMissed.type = "button";
+        btnMissed.className = "task-act-btn btn-missed" + (cur === "missed" ? " active" : "");
+        btnMissed.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>لم أقم بها</span>';
+        btnMissed.addEventListener("click", () => setTaskStatus(t, "missed"));
+
+        actions.appendChild(btnDone);
+        actions.appendChild(btnMissed);
+        card.appendChild(actions);
+
+        list.appendChild(card);
       });
     }
 
@@ -5335,7 +6394,7 @@
         if (userProfile.photo) {
           topAvatarEl.innerHTML = `<img src="${userProfile.photo}" alt="صورة البروفايل" />`;
         } else {
-          topAvatarEl.textContent = displayName.charAt(0) || "م";
+          topAvatarEl.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
         }
       }
       if (currentTab === "home") {
@@ -5345,6 +6404,8 @@
       if (budgetValEl) budgetValEl.textContent = `${monthlyBudget.toFixed(0)}`;
       if (accDarkEl) accDarkEl.checked = Boolean(appPrefs.darkMode);
       if (accRemEl) accRemEl.checked = Boolean(appPrefs.dailyReminder);
+      const accPinEl = document.getElementById("account-pin-lock");
+      if (accPinEl) accPinEl.checked = Boolean(appPrefs.pinLockEnabled && userProfile.pin);
       if (typeof updateHubCounts === "function") updateHubCounts();
     }
 
@@ -5487,9 +6548,24 @@
           </div>
         `;
         card.querySelector("[data-add-goal]").addEventListener("click", () => {
-          g.saved = Math.min(Number(g.target), Number(g.saved) + 100);
+          const prev = Number(g.saved) || 0;
+          const next = Math.min(Number(g.target), prev + 100);
+          const added = next - prev;
+          if (added <= 0) return;
+          g.saved = next;
           saveJSON(KEY_GOALS, goalsList);
+          transactions.push({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            type: "expense",
+            title: `هدف: ${g.title}`,
+            category: "الأهداف المالية",
+            subCategory: "",
+            amount: added,
+            date: toDateStr(new Date())
+          });
+          saveJSON(KEY_TX, transactions);
           renderGoalsList();
+          renderAll();
         });
         card.querySelector("[data-del-goal]").addEventListener("click", () => {
           goalsList = goalsList.filter((item) => item.id !== g.id);
@@ -5525,9 +6601,32 @@
           </div>
         `;
         row.querySelector("[data-settle-debt]").addEventListener("click", () => {
-          d.settled = !d.settled;
+          if (!d.settled) {
+            d.settled = true;
+            const txId = Date.now() + Math.floor(Math.random() * 1000);
+            d.linkedTxId = txId;
+            const isOwed = d.kind === "owed";
+            transactions.push({
+              id: txId,
+              type: isOwed ? "income" : "expense",
+              title: isOwed ? `تحصيل دين: ${d.person}` : `سداد دين: ${d.person}`,
+              category: "الديون",
+              subCategory: "",
+              amount: Number(d.amount) || 0,
+              date: toDateStr(new Date())
+            });
+            saveJSON(KEY_TX, transactions);
+          } else {
+            d.settled = false;
+            if (d.linkedTxId) {
+              transactions = transactions.filter((tx) => tx.id !== d.linkedTxId);
+              saveJSON(KEY_TX, transactions);
+              delete d.linkedTxId;
+            }
+          }
           saveJSON(KEY_DEBTS, debtsList);
           renderDebtsList();
+          renderAll();
           updateHubCounts();
         });
         row.querySelector("[data-del-debt]").addEventListener("click", () => {
@@ -5739,6 +6838,16 @@
       if (typeof syncNotifUI === "function") syncNotifUI();
     });
 
+    function showAccountBackupMsg(msg, isError = false) {
+      const el = document.getElementById("account-backup-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("is-error", isError);
+      el.classList.remove("hidden");
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => el.classList.add("hidden"), 4200);
+    }
+
     document.getElementById("account-export-backup").addEventListener("click", () => {
       const payload = {
         app: "تلكنشت",
@@ -5750,7 +6859,11 @@
         categories,
         dualCards,
         cardTransfers,
-        userProfile
+        recurringList,
+        goalsList,
+        debtsList,
+        userProfile,
+        appPrefs
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -5761,7 +6874,96 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showAccountBackupMsg("تم تصدير النسخة الاحتياطية بنجاح.");
     });
+
+    const importBackupBtn = document.getElementById("account-import-backup");
+    const importBackupInput = document.getElementById("import-backup-input");
+    if (importBackupBtn && importBackupInput) {
+      importBackupBtn.addEventListener("click", () => {
+        importBackupInput.value = "";
+        importBackupInput.click();
+      });
+      importBackupInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || ""));
+            if (!data || typeof data !== "object") {
+              throw new Error("invalid");
+            }
+            if (Array.isArray(data.tasks)) {
+              tasks = data.tasks;
+              saveJSON(KEY_TASKS, tasks);
+            }
+            if (Array.isArray(data.transactions)) {
+              transactions = data.transactions;
+              saveJSON(KEY_TX, transactions);
+            }
+            if (Array.isArray(data.categories)) {
+              categories = data.categories;
+              saveJSON(KEY_CATS, categories);
+            }
+            if (data.dualCards && typeof data.dualCards === "object") {
+              dualCards = {
+                main: Number(data.dualCards.main) || 0,
+                bank: Number(data.dualCards.bank) || 0,
+                mainAdjust: Number(data.dualCards.mainAdjust) || 0
+              };
+              saveJSON(KEY_DUAL_CARDS, dualCards);
+            }
+            if (Array.isArray(data.cardTransfers)) {
+              cardTransfers = data.cardTransfers;
+              saveJSON(KEY_TRANSFERS, cardTransfers);
+            }
+            if (Array.isArray(data.recurringList)) {
+              recurringList = data.recurringList;
+              saveJSON(KEY_RECURRING, recurringList);
+            }
+            if (Array.isArray(data.goalsList)) {
+              goalsList = data.goalsList;
+              saveJSON(KEY_GOALS, goalsList);
+            }
+            if (Array.isArray(data.debtsList)) {
+              debtsList = data.debtsList;
+              saveJSON(KEY_DEBTS, debtsList);
+            }
+            if (typeof data.monthlyBudget === "number" && !Number.isNaN(data.monthlyBudget)) {
+              monthlyBudget = data.monthlyBudget;
+              saveJSON(KEY_BUDGET, monthlyBudget);
+            }
+            if (typeof data.currency === "string" && data.currency.trim()) {
+              selectedCurrency = data.currency.trim();
+              saveJSON(KEY_CURRENCY, selectedCurrency);
+              const curSel = document.getElementById("account-currency-select");
+              if (curSel) { curSel.value = selectedCurrency; syncCustomSelectTrigger(curSel); }
+            }
+            if (data.userProfile && typeof data.userProfile === "object") {
+              userProfile = { ...userProfile, ...data.userProfile };
+              saveJSON(KEY_PROFILE, userProfile);
+            }
+            if (data.appPrefs && typeof data.appPrefs === "object") {
+              appPrefs = { ...appPrefs, ...data.appPrefs };
+              saveJSON(KEY_PREFS, appPrefs);
+              applyDarkMode(appPrefs.darkMode);
+              if (typeof syncNotifUI === "function") syncNotifUI();
+            }
+            setGreeting();
+            renderCategoryControls();
+            renderAll();
+            showAccountBackupMsg("تم استيراد البيانات واستعادتها بنجاح!");
+          } catch (err) {
+            showAccountBackupMsg("ملف النسخة الاحتياطية غير صالح أو تالف.", true);
+          }
+        };
+        reader.onerror = () => {
+          showAccountBackupMsg("تعذر قراءة الملف.", true);
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+    }
 
     document.getElementById("account-reset-btn").addEventListener("click", () => {
       const lbl = document.getElementById("account-reset-label");
@@ -5795,7 +6997,6 @@
 
     // أيقونة المهام والتقرير في أعلى الرئيسية
     document.getElementById("top-avatar-btn").addEventListener("click", () => switchTab("account"));
-    document.getElementById("top-tasks-btn").addEventListener("click", () => switchTab("tasks"));
 
     const reportModal = document.getElementById("report-modal");
     function getReportTx(period) {
@@ -6242,11 +7443,256 @@
     syncNotifUI();
     setInterval(checkDailyReminderClock, 30000);
 
+    // قفل التطبيق بالرمز السري (PIN Lock)
+    const PIN_SESSION_KEY = "talkancht_unlocked_session";
+    const pinOverlay = document.getElementById("pin-lock-overlay");
+    const pinDotsWrap = document.getElementById("pin-lock-dots");
+    const pinErrEl = document.getElementById("pin-lock-error");
+    const accPinToggle = document.getElementById("account-pin-lock");
+    let enteredPin = "";
+
+    function isPinUnlocked() {
+      try {
+        return sessionStorage.getItem(PIN_SESSION_KEY) === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setPinUnlocked(val) {
+      try {
+        if (val) sessionStorage.setItem(PIN_SESSION_KEY, "1");
+        else sessionStorage.removeItem(PIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    function renderPinDots() {
+      const targetLen = Math.max(4, String(userProfile.pin || "").length);
+      pinDotsWrap.innerHTML = "";
+      for (let i = 0; i < targetLen; i++) {
+        const dot = document.createElement("span");
+        dot.className = "pin-dot" + (i < enteredPin.length ? " filled" : "");
+        pinDotsWrap.appendChild(dot);
+      }
+    }
+
+    function checkPinLockOnLoad() {
+      if (appPrefs.pinLockEnabled && userProfile.pin && !isPinUnlocked()) {
+        enteredPin = "";
+        pinErrEl.textContent = "";
+        renderPinDots();
+        pinOverlay.classList.remove("hidden");
+      } else {
+        pinOverlay.classList.add("hidden");
+      }
+    }
+
+    if (accPinToggle) {
+      accPinToggle.addEventListener("change", () => {
+        if (accPinToggle.checked && !String(userProfile.pin || "").trim()) {
+          accPinToggle.checked = false;
+          const profForm = document.getElementById("profile-edit-form");
+          if (profForm) profForm.classList.remove("hidden");
+          const pInput = document.getElementById("profile-pin-input");
+          if (pInput) pInput.focus();
+          showAccountBackupMsg("أضف رمزاً سرياً في تعديل الحساب واحفظه أولاً.", true);
+          return;
+        }
+        appPrefs.pinLockEnabled = accPinToggle.checked;
+        saveJSON(KEY_PREFS, appPrefs);
+        if (appPrefs.pinLockEnabled) {
+          setPinUnlocked(true);
+          showAccountBackupMsg("تم تفعيل قفل التطبيق بالرمز السري.");
+        } else {
+          showAccountBackupMsg("تم إيقاف قفل التطبيق.");
+        }
+      });
+    }
+
+    document.getElementById("pin-lock-pad").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const digit = btn.getAttribute("data-pin-digit");
+      const action = btn.getAttribute("data-pin-action");
+      const targetPin = String(userProfile.pin || "");
+
+      if (action === "clear") {
+        enteredPin = "";
+        pinErrEl.textContent = "";
+        renderPinDots();
+        return;
+      }
+      if (action === "back") {
+        enteredPin = enteredPin.slice(0, -1);
+        pinErrEl.textContent = "";
+        renderPinDots();
+        return;
+      }
+      if (digit !== null && enteredPin.length < targetPin.length) {
+        enteredPin += digit;
+        pinErrEl.textContent = "";
+        renderPinDots();
+        if (enteredPin.length === targetPin.length) {
+          if (enteredPin === targetPin) {
+            setPinUnlocked(true);
+            pinOverlay.classList.add("hidden");
+            enteredPin = "";
+          } else {
+            pinErrEl.textContent = "الرمز السري غير صحيح";
+            pinDotsWrap.classList.remove("shake");
+            void pinDotsWrap.offsetWidth;
+            pinDotsWrap.classList.add("shake");
+            setTimeout(() => {
+              enteredPin = "";
+              renderPinDots();
+            }, 340);
+          }
+        }
+      }
+    });
+
+    // ============ ترقية جميع القوائم المنسدلة إلى نوافذ مخصصة متناسقة ============
+    const cselectModal = document.getElementById("custom-select-modal");
+    const cselectTitle = document.getElementById("cselect-modal-title");
+    const cselectList = document.getElementById("cselect-options-list");
+    let activeCustomSelect = null;
+
+    const CUSTOM_SELECT_META = {
+      "account-currency-select": { title: "اختر العملة", compact: true },
+      "target-main-cat": { title: "اختر القسم الرئيسي", catParent: true },
+      "rec-type": { title: "نوع المعاملة" },
+      "rec-freq": { title: "التكرار" },
+      "debt-kind": { title: "نوع الدين" }
+    };
+
+    function syncCustomSelectTrigger(selectEl) {
+      if (!selectEl || !selectEl._csTriggerLabel) return;
+      const selOpt = selectEl.options[selectEl.selectedIndex];
+      selectEl._csTriggerLabel.textContent = selOpt ? selOpt.textContent.trim() : "اختر...";
+    }
+
+    function openCustomSelectModal(selectEl) {
+      if (!selectEl || !cselectModal) return;
+      activeCustomSelect = selectEl;
+      const meta = CUSTOM_SELECT_META[selectEl.id] || {};
+      cselectTitle.textContent = meta.title || selectEl.getAttribute("aria-label") || "اختر خياراً";
+      cselectList.innerHTML = "";
+
+      Array.from(selectEl.options).forEach((opt) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        const isSel = opt.value === selectEl.value;
+        row.className = "cselect-option-row" + (isSel ? " is-selected" : "");
+
+        const left = document.createElement("span");
+        left.className = "cselect-opt-left";
+
+        if (meta.catParent && typeof categories !== "undefined") {
+          const catObj = categories.find((c) => String(c.id) === String(opt.value));
+          if (catObj && catObj.icon) {
+            const ico = document.createElement("span");
+            ico.className = "cselect-opt-ico";
+            ico.textContent = catObj.icon;
+            left.appendChild(ico);
+          }
+        }
+
+        const txt = document.createElement("span");
+        txt.textContent = opt.textContent.trim();
+        left.appendChild(txt);
+        row.appendChild(left);
+
+        if (isSel) {
+          const chk = document.createElement("span");
+          chk.className = "cselect-opt-check";
+          chk.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+          row.appendChild(chk);
+        }
+
+        row.addEventListener("click", () => {
+          selectEl.value = opt.value;
+          syncCustomSelectTrigger(selectEl);
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          cselectModal.classList.add("hidden");
+          activeCustomSelect = null;
+        });
+        cselectList.appendChild(row);
+      });
+
+      cselectModal.classList.remove("hidden");
+    }
+
+    function initCustomSelects() {
+      Object.keys(CUSTOM_SELECT_META).forEach((id) => {
+        const selectEl = document.getElementById(id);
+        if (!selectEl || selectEl.dataset.csReady === "1") return;
+        const meta = CUSTOM_SELECT_META[id] || {};
+        selectEl.dataset.csReady = "1";
+        selectEl.classList.add("hidden");
+        selectEl.setAttribute("aria-hidden", "true");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cselect-trigger"
+          + (meta.compact ? " is-compact" : "")
+          + (meta.catParent ? " is-cat-parent" : "");
+        btn.setAttribute("aria-haspopup", "listbox");
+        btn.setAttribute("aria-label", meta.title || selectEl.getAttribute("aria-label") || "اختر");
+
+        const lbl = document.createElement("span");
+        lbl.className = "cselect-label";
+        btn.appendChild(lbl);
+
+        const chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chev.setAttribute("class", "cselect-chevron");
+        chev.setAttribute("viewBox", "0 0 24 24");
+        chev.setAttribute("fill", "none");
+        chev.setAttribute("stroke", "currentColor");
+        chev.setAttribute("stroke-width", "2.4");
+        chev.setAttribute("stroke-linecap", "round");
+        chev.setAttribute("stroke-linejoin", "round");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        path.setAttribute("points", "6 9 12 15 18 9");
+        chev.appendChild(path);
+        btn.appendChild(chev);
+
+        selectEl._csTrigger = btn;
+        selectEl._csTriggerLabel = lbl;
+        selectEl.parentNode.insertBefore(btn, selectEl.nextSibling);
+
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openCustomSelectModal(selectEl);
+        });
+
+        selectEl.addEventListener("change", () => syncCustomSelectTrigger(selectEl));
+        const obs = new MutationObserver(() => syncCustomSelectTrigger(selectEl));
+        obs.observe(selectEl, { childList: true, subtree: true, characterData: true });
+        syncCustomSelectTrigger(selectEl);
+      });
+    }
+
+    document.getElementById("close-cselect-modal").addEventListener("click", () => {
+      cselectModal.classList.add("hidden");
+      activeCustomSelect = null;
+    });
+    cselectModal.addEventListener("click", (e) => {
+      if (e.target === cselectModal) {
+        cselectModal.classList.add("hidden");
+        activeCustomSelect = null;
+      }
+    });
+
     // تشغيل
+    resetRecurringTasks();
     setGreeting();
     renderCategoryControls();
+    initCustomSelects();
     setModalTab("expense");
     renderAll();
+    checkPinLockOnLoad();
   </script>
+
 </body>
 </html>
