@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="talkancht" />
@@ -2624,6 +2624,54 @@
       }
     }
 
+    /* ============ ملاءمة النوافذ مع لوحة المفاتيح على الهاتف ============ */
+    .modal-backdrop {
+      transition: height 0.12s ease;
+    }
+    @media (max-width: 599px) {
+      #add-modal {
+        padding: 0;
+        align-items: stretch;
+      }
+      #add-modal .modal-sheet {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      #add-modal .modal-head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--card);
+        padding-bottom: 10px;
+      }
+      body.dark-mode #add-modal .modal-head {
+        background: #10201a;
+      }
+      #add-modal #m-tx-submit {
+        margin-top: 14px !important;
+      }
+      .modal-backdrop.kb-open {
+        align-items: flex-start !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+      }
+      .modal-backdrop.kb-open .modal-sheet {
+        max-height: 100% !important;
+        height: auto;
+      }
+      #add-modal.kb-open .modal-sheet {
+        height: 100% !important;
+        max-height: 100% !important;
+      }
+    }
+
     /* ============ قوائم اختيار مخصصة متناسقة مع التصميم ============ */
     .cselect-trigger {
       width: 100%;
@@ -4021,7 +4069,7 @@
           <div class="field full">
             <label for="m-amount">المبلغ</label>
             <div style="display:flex; gap:8px; align-items:center;">
-              <input type="number" id="m-amount" placeholder="0.00" min="0.01" step="0.01" style="flex:1; font-size:1.35rem; font-weight:900; text-align:center; padding:12px; border-radius:14px; background:var(--emerald-50); border-color:#ccebd9;" />
+              <input type="number" id="m-amount" placeholder="0.00" min="0.01" step="0.01" style="flex:1; font-size:1.35rem; font-weight:900; text-align:center; padding:12px; border-radius:14px; background:var(--emerald-50); border-color:#ccebd9;"  inputmode="decimal" />
               <button type="button" class="calc-trigger-btn" id="open-calc-btn" title="الآلة الحاسبة" aria-label="فتح الآلة الحاسبة">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="3"/>
@@ -4836,6 +4884,21 @@
       if (e.target === catPickerModal) catPickerModal.classList.add("hidden");
     });
 
+    function focusModalPrimaryInput(tab) {
+      const target = tab === "task" ? mTaskInput : mAmount;
+      if (!target) return;
+      try {
+        target.focus({ preventScroll: true });
+      } catch (e) {
+        target.focus();
+      }
+      setTimeout(() => {
+        if (!addModal.classList.contains("hidden") && document.activeElement !== target) {
+          try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+        }
+      }, 60);
+    }
+
     function openAddModal(tab = "expense") {
       editingTxId = null;
       mAmount.value = "";
@@ -4844,6 +4907,7 @@
       setModalTab(tab);
       syncCatTriggerLabel();
       addModal.classList.remove("hidden");
+      focusModalPrimaryInput(tab);
     }
 
     function openEditTxModal(tx) {
@@ -4866,6 +4930,7 @@
         mNote.value = tx.title || "";
       }
       addModal.classList.remove("hidden");
+      focusModalPrimaryInput(tx.type === "income" ? "income" : "expense");
     }
 
     function setModalTab(tab) {
@@ -7694,6 +7759,56 @@
     setModalTab("expense");
     renderAll();
     checkPinLockOnLoad();
+
+    // ضبط ارتفاع النوافذ تلقائياً عند فتح لوحة المفاتيح على Android و iPhone
+    (function setupKeyboardViewportFix() {
+      const vv = window.visualViewport;
+      const syncModalsViewport = () => {
+        const isKbOpen = vv ? (window.innerHeight - vv.height > 120) : false;
+        document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+          if (bd.classList.contains("hidden")) {
+            bd.style.height = "";
+            bd.style.top = "";
+            bd.classList.remove("kb-open");
+            return;
+          }
+          if (vv && window.innerWidth <= 599) {
+            bd.style.top = `${Math.max(0, vv.offsetTop)}px`;
+            bd.style.bottom = "auto";
+            bd.style.height = `${vv.height}px`;
+            bd.classList.toggle("kb-open", isKbOpen);
+          } else {
+            bd.style.top = "";
+            bd.style.bottom = "";
+            bd.style.height = "";
+            bd.classList.remove("kb-open");
+          }
+        });
+      };
+      if (vv) {
+        vv.addEventListener("resize", syncModalsViewport);
+        vv.addEventListener("scroll", syncModalsViewport);
+      }
+      document.addEventListener("focusin", (e) => {
+        const el = e.target;
+        if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+          setTimeout(() => {
+            syncModalsViewport();
+            try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) {}
+          }, 120);
+        }
+      });
+      document.addEventListener("focusout", () => {
+        setTimeout(syncModalsViewport, 160);
+      });
+    })();
+
+    // تسجيل Service Worker للعمل بدون إنترنت (GitHub Pages / HTTPS)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 
 </body>
