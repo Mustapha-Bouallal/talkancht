@@ -6160,12 +6160,12 @@
         </div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-emerald" id="notif-perm-btn" style="flex:1;">تفعيل إشعارات المتصفح</button>
+          <button type="button" class="btn-emerald" id="notif-perm-btn" style="flex:1;">تفعيل إشعارات الهاتف</button>
           <button type="button" class="close-pill" id="notif-test-btn" style="padding:10px 14px; background:var(--surface); color:var(--text); border:1px solid var(--border);">تجربة</button>
         </div>
 
         <div style="font-size:0.72rem; color:var(--muted); line-height:1.45; text-align:center;">
-          ملاحظة: تصل إشعارات صفحة الويب عندما يكون التطبيق مفتوحاً في المتصفح.
+          تصل الإشعارات للهاتف حتى والتطبيق مسدود (على الآيفون: يجب تثبيت التطبيق فالشاشة الرئيسية أولاً).
         </div>
       </div>
     </div>
@@ -11791,6 +11791,153 @@
       };
     }
     renderMoMSavingsCard();
+
+  
+    /* ============ إشعارات الهاتف الحقيقية (Web Push - Android & iOS PWA) ============ */
+    (function initTalkanchtWebPush() {
+      const PUSH_BASE_URL = "https://talkancht-ai.bouallalmustapha.workers.dev";
+      const VAPID_PUBLIC_KEY = "BA8vXlCyc_0Uwsq5TyvO_Kwa5gtMuy7td-Wpp_yj67c11X3wmxiCUVCKx-8917nXQUARF2pcJZ5BxXiiJJU4nhU";
+
+      const permBtn = document.getElementById("notif-perm-btn");
+      const testBtn = document.getElementById("notif-test-btn");
+      const statusEl = document.getElementById("notif-status-msg");
+      const toggleEl = document.getElementById("notif-enabled-toggle");
+      const timeEl = document.getElementById("notif-time-input");
+      if (!permBtn || !statusEl) return;
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const rawData = atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+        return outputArray;
+      }
+
+      async function getSWReg() {
+        if (!("serviceWorker" in navigator)) return null;
+        try {
+          return await navigator.serviceWorker.ready;
+        } catch {
+          return null;
+        }
+      }
+
+      async function syncSubscriptionToWorker(sub, enabled = true) {
+        const reminderTime = (timeEl && timeEl.value) || (typeof appPrefs !== "undefined" && appPrefs.reminderTime) || "23:30";
+        const tzOffsetMinutes = new Date().getTimezoneOffset();
+        const res = await fetch(`${PUSH_BASE_URL}/push/subscribe`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subscription: sub.toJSON(),
+            reminderTime,
+            tzOffsetMinutes,
+            enabled
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      }
+
+      async function enableWebPush() {
+        if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+          setStatus("هاد المتصفح ما كيدعمش إشعارات الهاتف. على الآيفون ثبّت التطبيق فالشاشة الرئيسية من Safari أولاً.");
+          return;
+        }
+        try {
+          permBtn.disabled = true;
+          const perm = await Notification.requestPermission();
+          if (perm !== "granted") {
+            setStatus("تم رفض إذن الإشعارات. فعّلو من إعدادات المتصفح/الهاتف.");
+            return;
+          }
+          const reg = await getSWReg();
+          if (!reg) {
+            setStatus("تعذّر تحميل Service Worker. حدّث الصفحة وعاود جرب.");
+            return;
+          }
+          let sub = await reg.pushManager.getSubscription();
+          if (!sub) {
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+          }
+          const enabled = toggleEl ? toggleEl.checked : true;
+          await syncSubscriptionToWorker(sub, enabled);
+          permBtn.textContent = "✅ إشعارات الهاتف مفعّلة";
+          setStatus(`تم تفعيل الإشعارات بنجاح! غايوصلك التذكير يومياً مع ${(timeEl && timeEl.value) || "23:30"}.`);
+          if (typeof hapticTap === "function") hapticTap(10);
+        } catch (err) {
+          setStatus("تعذّر تفعيل الإشعارات: " + String(err?.message || err));
+        } finally {
+          permBtn.disabled = false;
+        }
+      }
+
+      permBtn.addEventListener("click", enableWebPush);
+
+      async function updateScheduleOnServer() {
+        try {
+          const reg = await getSWReg();
+          if (!reg) return;
+          const sub = await reg.pushManager.getSubscription();
+          if (!sub) return;
+          const enabled = toggleEl ? toggleEl.checked : true;
+          await syncSubscriptionToWorker(sub, enabled);
+          setStatus(enabled
+            ? `تم تحديث وقت التذكير إلى ${(timeEl && timeEl.value) || "23:30"} يومياً.`
+            : "تم إيقاف التذكير اليومي مؤقتاً."
+          );
+        } catch {}
+      }
+
+      toggleEl?.addEventListener("change", updateScheduleOnServer);
+      timeEl?.addEventListener("change", updateScheduleOnServer);
+
+      testBtn?.addEventListener("click", async () => {
+        try {
+          const reg = await getSWReg();
+          if (!reg) return;
+          const sub = await reg.pushManager.getSubscription();
+          if (!sub) {
+            setStatus("ضغط الأول على «تفعيل إشعارات الهاتف» باش توصلك التجربة.");
+            return;
+          }
+          const res = await fetch(`${PUSH_BASE_URL}/push/test`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ subscription: sub.toJSON() })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            setStatus("تم إرسال إشعار تجريبي لهاتفك! شوف شريط الإشعارات الفوق.");
+          } else {
+            setStatus("تعذّر إرسال التجربة: " + String(data.error || ("HTTP " + res.status)));
+          }
+        } catch (err) {
+          setStatus("خطأ في إرسال الإشعار التجريبي.");
+        }
+      });
+
+      // Check existing subscription status on load
+      (async () => {
+        try {
+          const reg = await getSWReg();
+          if (!reg || !reg.pushManager) return;
+          const sub = await reg.pushManager.getSubscription();
+          if (sub && Notification.permission === "granted") {
+            permBtn.textContent = "✅ إشعارات الهاتف مفعّلة";
+          }
+        } catch {}
+      })();
+    })();
 
   </script>
 
