@@ -3596,41 +3596,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* أعمدة الرسم البياني (صرفك حسب الأيام) تكبر من الأسفل للأعلى ببطء ناعم */
-    #an-card-days svg rect {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      transform: scaleY(0);
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #an-card-days.in-view svg rect {
-      transform: scaleY(1);
-    }
-    #an-card-days.in-view svg rect:nth-of-type(2) { transition-delay: 0.06s; }
-    #an-card-days.in-view svg rect:nth-of-type(3) { transition-delay: 0.12s; }
-    #an-card-days.in-view svg rect:nth-of-type(4) { transition-delay: 0.18s; }
-    #an-card-days.in-view svg rect:nth-of-type(5) { transition-delay: 0.24s; }
-    #an-card-days.in-view svg rect:nth-of-type(6) { transition-delay: 0.30s; }
-    #an-card-days.in-view svg rect:nth-of-type(7) { transition-delay: 0.36s; }
-
-    /* مسار آخر 7 أيام (رسم الخط نفسه بنعومة + ظهور النقاط) */
-    #an-card-trend .chart-box svg path,
-    #an-card-trend .chart-box svg polyline {
-      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #an-card-trend .chart-box svg circle {
-      transform-box: fill-box;
-      transform-origin: center center;
-      transform: scale(0);
-      opacity: 0;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s,
-                  opacity 0.45s ease 0.75s;
-    }
-    #an-card-trend.in-view .chart-box svg circle {
-      transform: scale(1);
-      opacity: 1;
-    }
-
     /* الرسم الدائري (توزيع المصاريف) يظهر بدوران وتكبير بطيء وناعم */
     #an-donut-wrap svg,
     #an-donut-wrap .donut-svg {
@@ -3638,11 +3603,6 @@
       transform: scale(0.72) rotate(-55deg);
       opacity: 0.15;
       transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
-    }
-    #an-card-donut.in-view #an-donut-wrap svg,
-    #an-card-donut.in-view #an-donut-wrap .donut-svg {
-      transform: scale(1) rotate(0deg);
-      opacity: 1;
     }
 
     /* أشرطة النسبة الأفقية (الأكثر صرفاً + الميزانية الشهرية) تمتد ببطء ناعم */
@@ -3857,53 +3817,6 @@
     .st-rank-amt.is-inc { color: #059669; }
     body.dark-mode .st-rank-amt.is-exp { color: #fb7185; }
     body.dark-mode .st-rank-amt.is-inc { color: #34d399; }
-
-    /* المعدل اليومي والشهري */
-    .st-avg-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .st-avg-card {
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--card, #ffffff);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .st-avg-card h3 {
-      margin: 0;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .st-avg-inc {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #059669;
-      direction: ltr;
-    }
-    .st-avg-exp {
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: #e11d48;
-      direction: ltr;
-    }
-    body.dark-mode .st-avg-inc { color: #34d399; }
-    body.dark-mode .st-avg-exp { color: #fb7185; }
-
-    /* أنميشن الأعمدة الثنائية للأسبوع الحالي */
-    #st-week-dual-chart svg rect {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      transform: scaleY(0);
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .scroll-anim.in-view #st-week-dual-chart svg rect {
-      transform: scaleY(1);
-    }
     #st-summary-donut svg {
       transform-origin: center center;
       transform: scale(0.75) rotate(-45deg);
@@ -4789,6 +4702,1993 @@
       transition: width 0.6s ease;
     }
 
+  
+    /* ============ لوحة التحليلات بتصميم مينيماليست نقي ============ */
+    .segmented.an-min-seg {
+      background: #eaefec !important;
+      border: 1px solid rgba(15, 23, 42, 0.04) !important;
+      border-radius: 999px !important;
+      padding: 3px !important;
+      box-shadow: none !important;
+      margin-bottom: 11px !important;
+    }
+    .segmented.an-min-seg .seg-btn {
+      background: transparent !important;
+      color: #64748b !important;
+      font-weight: 700 !important;
+      font-size: 0.8rem !important;
+      border-radius: 999px !important;
+      padding: 7px 5px !important;
+      box-shadow: none !important;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .segmented.an-min-seg .seg-btn.active {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07) !important;
+    }
+    .an-kpi-grid.an-min-kpi-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 9px !important;
+      margin-bottom: 11px !important;
+    }
+    .an-kpi-tile.an-min-tile,
+    .an-kpi-tile.an-min-tile.in,
+    .an-kpi-tile.an-min-tile.out,
+    .an-kpi-tile.an-min-tile.rate,
+    .an-kpi-tile.an-min-tile.peak {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 18px !important;
+      padding: 11px 12px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 4px 14px rgba(15, 23, 42, 0.02) !important;
+      text-align: right !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: space-between !important;
+      gap: 3px !important;
+      min-height: 92px !important;
+      transition: transform 0.14s ease, box-shadow 0.16s ease !important;
+    }
+    .an-kpi-tile.an-min-tile:active {
+      transform: scale(0.97) !important;
+    }
+    .an-min-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .an-min-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .an-min-ico svg {
+      width: 16px;
+      height: 16px;
+    }
+    .an-min-ico.is-in    { background: #edf7f3; color: #0f766e; }
+    .an-min-ico.is-out   { background: #fef2f2; color: #dc2626; }
+    .an-min-ico.is-dark  { background: #edf7f3; color: #0f766e; }
+    .an-min-ico.is-amber { background: #fef7e6; color: #d97706; }
+    .an-min-pill {
+      font-size: 0.64rem !important;
+      font-weight: 800 !important;
+      padding: 2px 7px !important;
+      border-radius: 999px !important;
+      white-space: nowrap;
+      line-height: 1.3 !important;
+      opacity: 1 !important;
+      direction: ltr;
+    }
+    .an-min-pill:empty {
+      display: none !important;
+    }
+    .an-min-pill.is-in      { background: #e8f8f2 !important; color: #047857 !important; }
+    .an-min-pill.is-out     { background: #fef2f2 !important; color: #b91c1c !important; }
+    .an-min-pill.is-neutral { background: #f1f5f9 !important; color: #475569 !important; }
+    .an-min-pill.is-amber   { background: #fef7e6 !important; color: #b45309 !important; }
+    .an-min-label {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+      opacity: 1 !important;
+      margin: 0 !important;
+      line-height: 1.2 !important;
+    }
+    .an-min-val {
+      font-size: 1.15rem !important;
+      font-weight: 900 !important;
+      color: #0f172a !important;
+      margin: 0 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.02em;
+      direction: ltr;
+      text-align: right;
+    }
+    html[dir="ltr"] .an-min-val {
+      text-align: left;
+    }
+    /* تخفيف وترتيب بطاقة الملخص بالدائرة */
+    #st-card-summary {
+      padding: 14px 13px !important;
+    }
+    #st-card-summary .st-summary-grid {
+      gap: 10px !important;
+    }
+    #st-card-summary .st-net-title {
+      font-size: 0.73rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-summary .st-net-val {
+      font-size: 1.14rem !important;
+    }
+    #st-card-summary .st-kpi-rows {
+      gap: 7px !important;
+      padding-inline-start: 10px !important;
+    }
+    #st-card-summary .st-kpi-row small {
+      font-size: 0.69rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-summary .st-kpi-row strong {
+      font-size: 0.9rem !important;
+    }
+    /* توحيد زر التبديل داخل بطاقة الملخص بالدائرة */
+    .st-mode-seg {
+      background: #eaefec !important;
+      border-radius: 999px !important;
+      padding: 3px !important;
+      border: 1px solid rgba(15, 23, 42, 0.04) !important;
+    }
+    .st-mode-btn {
+      background: transparent !important;
+      color: #64748b !important;
+      border: none !important;
+      border-radius: 999px !important;
+      box-shadow: none !important;
+    }
+    .st-mode-btn.active {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+    /* تنقية عامة للتطبيق */
+    #view-analytics .card {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.028), 0 6px 20px rgba(15, 23, 42, 0.02) !important;
+    }
+
+
+    /* ============ توحيد أسلوب الأيقونات وبطاقات الحساب (مينيماليست كلير) ============ */
+    :root {
+      --tk-mint-bg: #edf7f3;
+      --tk-mint-fg: #0f766e;
+      --tk-card-border: rgba(15, 23, 42, 0.055);
+      --tk-card-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 5px 16px rgba(15, 23, 42, 0.02);
+    }
+
+    /* توحيد الأيقونات في الشريط العلوي */
+    .brand-logo {
+      background: var(--tk-mint-bg) !important;
+      color: var(--tk-mint-fg) !important;
+      border: 1px solid rgba(15, 118, 110, 0.1) !important;
+      box-shadow: none !important;
+      border-radius: 13px !important;
+    }
+    .icon-btn {
+      background: #ffffff !important;
+      color: var(--tk-mint-fg) !important;
+      border: 1px solid var(--tk-card-border) !important;
+      box-shadow: var(--tk-card-shadow) !important;
+      border-radius: 13px !important;
+    }
+    .icon-btn:hover {
+      background: var(--tk-mint-bg) !important;
+    }
+
+    /* توحيد أيقونات بطاقات التحليلات والأقسام */
+    .an-min-ico svg,
+    .hub-tile-ico svg,
+    .icon-btn svg,
+    .brand-logo svg {
+      stroke-width: 1.9 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+
+    /* بطاقة البروفايل العلوية (بيضاء نقية ومتمركزة) */
+    #view-account .profile-hero {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1px solid var(--tk-card-border) !important;
+      border-radius: 22px !important;
+      padding: 20px 16px 16px !important;
+      box-shadow: var(--tk-card-shadow) !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      gap: 10px !important;
+      margin-bottom: 14px !important;
+    }
+    #view-account .profile-hero > div:first-child {
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+    #view-account .profile-avatar-wrap {
+      position: relative;
+    }
+    #view-account .profile-avatar {
+      width: 68px !important;
+      height: 68px !important;
+      background: var(--tk-mint-bg) !important;
+      color: var(--tk-mint-fg) !important;
+      border: 2px solid #d5eee4 !important;
+      font-size: 1.55rem !important;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1) !important;
+    }
+    #view-account .profile-avatar-plus {
+      background: #0f766e !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      width: 24px !important;
+      height: 24px !important;
+      font-size: 0.9rem !important;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25) !important;
+    }
+    #view-account #profile-display-name {
+      color: #0f172a !important;
+      font-size: 1.12rem !important;
+      font-weight: 900 !important;
+    }
+    #view-account #profile-display-email {
+      color: #64748b !important;
+      opacity: 1 !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+    }
+    #view-account #toggle-profile-form-btn {
+      background: var(--tk-mint-bg) !important;
+      color: var(--tk-mint-fg) !important;
+      border: 1px solid rgba(15, 118, 110, 0.12) !important;
+      border-radius: 999px !important;
+      padding: 6px 20px !important;
+      font-size: 0.78rem !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+
+    /* شبكة بطاقات الحساب والإعدادات (مينيماليست 2 عمود) */
+    #view-account .profile-hub-grid {
+      gap: 10px !important;
+      margin-bottom: 14px !important;
+    }
+    #view-account .hub-tile {
+      background: #ffffff !important;
+      border: 1px solid var(--tk-card-border) !important;
+      border-radius: 18px !important;
+      padding: 13px 13px !important;
+      gap: 9px !important;
+      box-shadow: var(--tk-card-shadow) !important;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+    }
+    #view-account .hub-tile:hover {
+      background: #ffffff !important;
+      border-color: rgba(15, 118, 110, 0.18) !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045) !important;
+      transform: translateY(-1px);
+    }
+    #view-account .hub-tile:active {
+      transform: scale(0.98) !important;
+    }
+    #view-account .hub-tile-ico {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 12px !important;
+      background: var(--tk-mint-bg) !important;
+      color: var(--tk-mint-fg) !important;
+    }
+    #view-account .hub-tile-ico svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+    #view-account .hub-tile-count {
+      background: var(--tk-mint-bg) !important;
+      color: var(--tk-mint-fg) !important;
+      font-size: 0.7rem !important;
+      font-weight: 800 !important;
+      padding: 3px 8px !important;
+      border-radius: 999px !important;
+    }
+    #view-account .hub-tile-title {
+      font-size: 0.86rem !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+    }
+    #view-account .hub-tile-sub {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+      margin-top: -4px;
+    }
+    #view-account #account-reset-btn .hub-tile-ico {
+      background: #fef2f2 !important;
+      color: #dc2626 !important;
+    }
+
+    /* توحيد أيقونات الأولويات (SVG نقي بدل الإيموجي) */
+    .st-prio-face {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 11px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .st-prio-face.p-essential { background: #edf7f3 !important; color: #0f766e !important; }
+    .st-prio-face.p-normal    { background: #fef7e6 !important; color: #d97706 !important; }
+    .st-prio-face.p-fun       { background: #fef2f2 !important; color: #dc2626 !important; }
+
+    /* دعم الوضع الداكن للتنسيق الجديد */
+    body.dark-mode #view-account .profile-hero,
+    body.dark-mode #view-account .hub-tile,
+    body.dark-mode .icon-btn {
+      background: var(--card, #1e293b) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      color: var(--text, #f1f5f9) !important;
+    }
+    body.dark-mode #view-account #profile-display-name,
+    body.dark-mode #view-account .hub-tile-title {
+      color: var(--text, #f1f5f9) !important;
+    }
+    body.dark-mode #view-account #profile-display-email,
+    body.dark-mode #view-account .hub-tile-sub {
+      color: var(--muted, #94a3b8) !important;
+    }
+    body.dark-mode #view-account .hub-tile-ico,
+    body.dark-mode .an-min-ico.is-in,
+    body.dark-mode .an-min-ico.is-dark,
+    body.dark-mode .brand-logo {
+      background: rgba(20, 184, 166, 0.14) !important;
+      color: #5eead4 !important;
+    }
+    body.dark-mode #view-account .hub-tile-count,
+    body.dark-mode #view-account #toggle-profile-form-btn {
+      background: rgba(20, 184, 166, 0.16) !important;
+      color: #5eead4 !important;
+    }
+
+    /* ============ إعادة تصميم حديثة ومينيماليست للبطاقات الثلاث ============ */
+    #view-analytics .card {
+      border-radius: 22px !important;
+      padding: 18px 16px !important;
+      margin-bottom: 12px !important;
+      border: 1px solid rgba(15, 23, 42, 0.05) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02), 0 8px 24px rgba(15, 23, 42, 0.03) !important;
+    }
+    #view-analytics .card-head h2 {
+      font-size: 0.96rem !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      letter-spacing: -0.01em;
+    }
+
+    /* 1) بطاقة الرصيد النهائي + الدونات (تخطيط حديث مفتوح وواسع) */
+    #st-card-summary .st-summary-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+      align-items: stretch !important;
+    }
+    #st-card-summary .st-donut-side {
+      display: grid !important;
+      grid-template-columns: 1fr auto !important;
+      grid-template-rows: auto auto auto !important;
+      align-items: center !important;
+      gap: 2px 12px !important;
+      width: 100% !important;
+    }
+    #st-card-summary .st-net-title {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      justify-self: start;
+      font-size: 0.74rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+    }
+    #st-card-summary .st-net-val {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      justify-self: start;
+      font-size: 1.55rem !important;
+      font-weight: 900 !important;
+      color: #0f172a !important;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    #st-card-summary .st-mode-seg {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
+      align-self: center;
+      max-width: 152px !important;
+      background: #f1f5f4 !important;
+      border: none !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+    }
+    #st-card-summary .st-mode-btn {
+      font-size: 0.74rem !important;
+      font-weight: 700 !important;
+      padding: 6px 10px !important;
+    }
+    #st-card-summary #st-summary-donut {
+      grid-column: 1 / 3;
+      grid-row: 3 / 4;
+      display: flex !important;
+      justify-content: center !important;
+      padding: 12px 0 4px !important;
+    }
+    #st-card-summary .st-kpi-rows {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      border-inline-start: none !important;
+      padding-inline-start: 0 !important;
+    }
+    #st-card-summary .st-kpi-row {
+      background: #f8faf9 !important;
+      border: 1px solid rgba(15, 23, 42, 0.04) !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+      align-items: flex-start !important;
+      gap: 3px !important;
+    }
+    #st-card-summary .st-kpi-row small {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+    }
+    #st-card-summary .st-kpi-row small::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0f766e;
+      flex-shrink: 0;
+    }
+    #st-card-summary .st-kpi-row:nth-child(1) small::before,
+    #st-card-summary .st-kpi-row:nth-child(3) small::before {
+      background: #dc2626;
+    }
+    #st-card-summary .st-kpi-row strong {
+      font-size: 0.96rem !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2) بطاقة المقارنة الشهرية والتوفير (بدون صناديق مزدوجة) */
+    #st-card-mom .mom-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0 !important;
+      margin-top: 6px !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 6px 12px 4px !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+      text-align: right !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col:first-child {
+      border-inline-end: 1px solid #eef2f1 !important;
+      padding-inline-start: 0 !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col:last-child {
+      padding-inline-end: 0 !important;
+    }
+    #st-card-mom .mom-label {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+    }
+    #st-card-mom .mom-val {
+      font-size: 1.38rem !important;
+      font-weight: 900 !important;
+      color: #0f172a !important;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    #st-card-mom .mom-val.is-good { color: #0f766e !important; }
+    #st-card-mom .mom-val.is-bad  { color: #dc2626 !important; }
+    #st-card-mom .mom-sub {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      color: #94a3b8 !important;
+      line-height: 1.3;
+    }
+    #st-card-mom .mom-bar.mod-mom-bar {
+      height: 6px !important;
+      background: #edf7f3 !important;
+      border-radius: 999px !important;
+      margin-top: 6px !important;
+      overflow: hidden;
+    }
+    #st-card-mom .mom-bar.mod-mom-bar span {
+      background: #0f766e !important;
+      border-radius: 999px !important;
+      transition: width 0.5s ease;
+    }
+
+    /* 3) بطاقة الأولويات (قائمة حديثة مفتوحة بأشرطة نسب) */
+    #st-card-priorities .mod-head {
+      margin-bottom: 8px !important;
+    }
+    #st-card-priorities .st-prio-list.mod-prio-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin-top: 0 !important;
+    }
+    #st-card-priorities .st-prio-row.mod-prio-row {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #f1f5f4 !important;
+      border-radius: 0 !important;
+      padding: 12px 2px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      box-shadow: none !important;
+    }
+    #st-card-priorities .st-prio-row.mod-prio-row:last-child {
+      border-bottom: none !important;
+      padding-bottom: 4px !important;
+    }
+    #st-card-priorities .mod-prio-info {
+      display: flex !important;
+      align-items: center !important;
+      gap: 11px !important;
+      flex: 1 !important;
+      min-width: 0;
+    }
+    #st-card-priorities .mod-prio-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    #st-card-priorities .mod-prio-name {
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+    #st-card-priorities .mod-prio-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #f1f5f4;
+      overflow: hidden;
+    }
+    #st-card-priorities .mod-prio-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    #st-card-priorities .st-prio-val.mod-prio-val {
+      font-size: 0.92rem !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    /* دعم الوضع الداكن للبطاقات الحديثة */
+    body.dark-mode #view-analytics .card-head h2,
+    body.dark-mode #st-card-summary .st-net-val,
+    body.dark-mode #st-card-summary .st-kpi-row strong,
+    body.dark-mode #st-card-mom .mom-val,
+    body.dark-mode #st-card-priorities .mod-prio-name,
+    body.dark-mode #st-card-priorities .st-prio-val.mod-prio-val {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode #st-card-summary .st-kpi-row {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    body.dark-mode #st-card-mom .mom-box.mod-mom-col:first-child {
+      border-inline-end-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode #st-card-priorities .st-prio-row.mod-prio-row {
+      border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+    }
+    body.dark-mode #st-card-priorities .mod-prio-bar {
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* 5) بطاقتي بنود الصرف ومصادر الدخل (قائمة مفتوحة بدون صناديق) */
+    #st-card-exp-cats .st-rank-list,
+    #st-card-inc-cats .st-rank-list {
+      gap: 0 !important;
+      margin-top: 6px !important;
+    }
+    #st-card-exp-cats .st-rank-row,
+    #st-card-inc-cats .st-rank-row {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #f1f5f4 !important;
+      border-radius: 0 !important;
+      padding: 11px 2px !important;
+      box-shadow: none !important;
+    }
+    #st-card-exp-cats .st-rank-row:last-child,
+    #st-card-inc-cats .st-rank-row:last-child {
+      border-bottom: none !important;
+      padding-bottom: 2px !important;
+    }
+    #st-card-exp-cats .st-rank-ico,
+    #st-card-inc-cats .st-rank-ico {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 11px !important;
+      background: #f8faf9 !important;
+      border: 1px solid rgba(15, 23, 42, 0.04) !important;
+      font-size: 1.05rem !important;
+    }
+    #st-card-exp-cats .st-rank-name,
+    #st-card-inc-cats .st-rank-name {
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+    #st-card-exp-cats .st-rank-amt,
+    #st-card-inc-cats .st-rank-amt {
+      font-size: 0.9rem !important;
+      font-weight: 800 !important;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a !important;
+    }
+    #st-card-exp-cats .st-rank-amt.is-exp { color: #dc2626 !important; }
+    #st-card-inc-cats .st-rank-amt.is-inc { color: #0f766e !important; }
+
+    /* دعم الوضع الداكن لباقي صفحة التحليلات */
+    body.dark-mode #st-card-exp-cats .st-rank-row,
+    body.dark-mode #st-card-inc-cats .st-rank-row {
+      border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+    }
+    body.dark-mode #st-card-exp-cats .st-rank-ico,
+    body.dark-mode #st-card-inc-cats .st-rank-ico {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode #st-card-exp-cats .st-rank-name,
+    body.dark-mode #st-card-inc-cats .st-rank-name,
+    body.dark-mode #st-card-exp-cats .st-rank-amt,
+    body.dark-mode #st-card-inc-cats .st-rank-amt {
+      color: #f1f5f9 !important;
+    }
+
+    /* ============ تصغير وتنعيم الخطوط والأحجام (مريح ونقي 100%) ============ */
+    #view-analytics
+    #view-analytics
+    #view-analytics .segmented.an-min-seg .seg-btn {
+      font-size: 0.74rem !important;
+      padding: 6px 4px !important;
+      font-weight: 600 !important;
+    }
+    #view-analytics .segmented.an-min-seg .seg-btn.active {
+      font-weight: 700 !important;
+    }
+
+    /* البطاقات الأربعة العلوية (أصغر وأنعم) */
+    #view-analytics .an-kpi-grid.an-min-kpi-grid {
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+    }
+    #view-analytics .an-kpi-tile.an-min-tile {
+      border-radius: 16px !important;
+      padding: 10px 11px !important;
+      min-height: 80px !important;
+      gap: 2px !important;
+    }
+    #view-analytics .an-min-ico {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 9px !important;
+    }
+    #view-analytics .an-min-ico svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+    #view-analytics .an-min-pill {
+      font-size: 0.59rem !important;
+      font-weight: 700 !important;
+      padding: 2px 6px !important;
+    }
+    #view-analytics .an-min-label {
+      font-size: 0.66rem !important;
+      font-weight: 500 !important;
+    }
+    #view-analytics .an-min-val {
+      font-size: 0.98rem !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.015em !important;
+    }
+
+    /* جميع بطاقات التحليلات وعناوينها */
+    #view-analytics .card {
+      border-radius: 18px !important;
+      padding: 13px 13px !important;
+      margin-bottom: 10px !important;
+    }
+    #view-analytics .card-head {
+      margin-bottom: 8px !important;
+    }
+    #view-analytics .card-head h2 {
+      font-size: 0.84rem !important;
+      font-weight: 800 !important;
+    }
+
+    /* الرصيد النهائي + الدونات + شبكة 2×2 */
+    #st-card-summary .st-summary-grid {
+      gap: 12px !important;
+    }
+    #st-card-summary .st-net-title {
+      font-size: 0.66rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-summary .st-net-val {
+      font-size: 1.18rem !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+    }
+    #st-card-summary .st-mode-seg {
+      max-width: 132px !important;
+      padding: 2px !important;
+    }
+    #st-card-summary .st-mode-btn {
+      font-size: 0.69rem !important;
+      font-weight: 600 !important;
+      padding: 5px 8px !important;
+    }
+    #st-card-summary #st-summary-donut {
+      padding: 6px 0 2px !important;
+    }
+    #st-card-summary #st-summary-donut svg {
+      width: 112px !important;
+      height: 112px !important;
+    }
+    #st-card-summary .st-kpi-rows {
+      gap: 7px !important;
+    }
+    #st-card-summary .st-kpi-row {
+      border-radius: 12px !important;
+      padding: 8px 10px !important;
+      gap: 2px !important;
+    }
+    #st-card-summary .st-kpi-row small {
+      font-size: 0.64rem !important;
+      font-weight: 500 !important;
+      gap: 5px !important;
+    }
+    #st-card-summary .st-kpi-row small::before {
+      width: 5px !important;
+      height: 5px !important;
+    }
+    #st-card-summary .st-kpi-row strong {
+      font-size: 0.84rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* المقارنة الشهرية والتوفير */
+    #st-card-mom .mom-grid {
+      margin-top: 2px !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col {
+      padding: 4px 10px 2px !important;
+      gap: 2px !important;
+    }
+    #st-card-mom .mom-label {
+      font-size: 0.65rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-mom .mom-val {
+      font-size: 1.02rem !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+    }
+    #st-card-mom .mom-sub {
+      font-size: 0.62rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-mom .mom-bar.mod-mom-bar {
+      height: 4px !important;
+      margin-top: 5px !important;
+    }
+
+    /* الأولويات */
+    #st-card-priorities .st-prio-row.mod-prio-row {
+      padding: 9px 2px !important;
+      gap: 10px !important;
+    }
+    #st-card-priorities .st-prio-face {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 9px !important;
+    }
+    #st-card-priorities .st-prio-face svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+    #st-card-priorities .mod-prio-meta {
+      gap: 5px !important;
+    }
+    #st-card-priorities .mod-prio-name {
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-priorities .mod-prio-bar {
+      height: 4px !important;
+    }
+    #st-card-priorities .st-prio-val.mod-prio-val {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+    }
+    #st-card-exp-cats .st-rank-row,
+    #st-card-inc-cats .st-rank-row {
+      padding: 8px 2px !important;
+    }
+    #st-card-exp-cats .st-rank-ico,
+    #st-card-inc-cats .st-rank-ico {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 9px !important;
+      font-size: 0.95rem !important;
+    }
+    #st-card-exp-cats .st-rank-name,
+    #st-card-inc-cats .st-rank-name {
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-exp-cats .st-rank-amt,
+    #st-card-inc-cats .st-rank-amt {
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* ============ دمج المقارنة والتوفير في بطاقة واحدة نظيفة بدون صناديق مزدوجة ============ */
+    #st-card-mom {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 5px 16px rgba(15, 23, 42, 0.02) !important;
+      padding: 11px 13px !important;
+      margin-bottom: 10px !important;
+    }
+    #st-card-mom .card-head {
+      display: none !important;
+    }
+    #st-card-mom .mom-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0 !important;
+      margin: 0 !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col,
+    #st-card-mom .mom-box.mod-mom-col:first-child,
+    #st-card-mom .mom-box.mod-mom-col:last-child {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 2px 10px !important;
+      box-shadow: none !important;
+      gap: 2px !important;
+      min-height: 0 !important;
+      justify-content: flex-start !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col:first-child {
+      border-inline-end: 1px solid #eef2f1 !important;
+      padding-inline-start: 0 !important;
+    }
+    #st-card-mom .mom-box.mod-mom-col:last-child {
+      padding-inline-end: 0 !important;
+    }
+    #st-card-mom .mom-label {
+      font-size: 0.65rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+    }
+    #st-card-mom .mom-val {
+      font-size: 0.98rem !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+    }
+    #st-card-mom .mom-sub {
+      font-size: 0.61rem !important;
+      font-weight: 500 !important;
+      color: #94a3b8 !important;
+    }
+    #st-card-mom .mom-bar.mod-mom-bar {
+      height: 4px !important;
+      margin-top: 4px !important;
+    }
+
+    /* تصغير خفيف لصفوف الأولويات والرسم الأسبوعي */
+    #st-card-priorities .st-prio-row.mod-prio-row {
+      padding: 7px 2px !important;
+    }
+
+    /* دعم الوضع الداكن للبطاقتين المستقلتين */
+    body.dark-mode #st-card-mom {
+      background: var(--card, #1e293b) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode #st-card-mom .mom-box.mod-mom-col:first-child {
+      border-inline-end-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* ============ منحنى آخر 7 أيام التفاعلي ============ */
+    #st-card-curve .curve-sub {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    #st-card-curve .curve-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #edf7f3;
+      color: #0f766e;
+      font-size: 0.66rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    #st-card-curve .curve-pill.is-exp {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    #st-curve-chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    #st-curve-chart .cv-pt {
+      cursor: pointer;
+    }
+    #st-curve-chart .cv-lbl {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #94a3b8;
+      transition: fill 0.15s ease;
+    }
+    #st-curve-chart .cv-lbl.active {
+      font-weight: 800;
+      fill: #0f766e;
+    }
+    #st-curve-chart .cv-lbl.active.is-exp {
+      fill: #dc2626;
+    }
+    .curve-mode-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .curve-seg {
+      display: inline-flex;
+      background: #f1f5f4;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .curve-seg-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .curve-seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    body.dark-mode #st-card-curve .curve-pill {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+    }
+    body.dark-mode #st-card-curve .curve-pill.is-exp {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+    }
+    body.dark-mode .curve-seg {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    body.dark-mode .curve-seg-btn.active {
+      background: var(--card, #1e293b);
+      color: #f1f5f9;
+    }
+
+    /* ============ تصميم عصري لبنود الصرف ومصادر الدخل ============ */
+    #st-card-exp-cats .st-rank-row.rk-modern,
+    #st-card-inc-cats .st-rank-row.rk-modern {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 9px 2px !important;
+      border-bottom: 1px solid #f1f5f4 !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+    }
+    #st-card-exp-cats .st-rank-row.rk-modern:last-child,
+    #st-card-inc-cats .st-rank-row.rk-modern:last-child {
+      border-bottom: none !important;
+      padding-bottom: 2px !important;
+    }
+    .rk-ico {
+      font-size: 1.28rem;
+      line-height: 1;
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .rk-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rk-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rk-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .rk-pct {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    .rk-pct.is-exp {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    .rk-pct.is-inc {
+      background: #edf7f3;
+      color: #0f766e;
+    }
+    .rk-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #f1f5f4;
+      overflow: hidden;
+    }
+    .rk-track span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    body.dark-mode .rk-track {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    body.dark-mode .rk-pct.is-exp {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+    }
+    body.dark-mode .rk-pct.is-inc {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+    }
+
+    /* ============ توحيد مقاس الخطوط والأوزان على صفحة التحليلات كاملة ============ */
+    #view-analytics .segmented.an-min-seg .seg-btn {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+    }
+    #view-analytics .segmented.an-min-seg .seg-btn.active {
+      font-weight: 700 !important;
+    }
+
+    /* البطاقات الأربعة العلوية بنفس عيار البطاقة الوسطى */
+    #view-analytics .an-min-label {
+      font-size: 0.65rem !important;
+      font-weight: 500 !important;
+    }
+    #view-analytics .an-min-val {
+      font-size: 0.88rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+    }
+    #view-analytics .an-min-pill {
+      font-size: 0.59rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* عناوين جميع البطاقات */
+    #view-analytics .card-head h2 {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* الرصيد النهائي + الدونات + 2×2 */
+    #st-card-summary .st-net-title {
+      font-size: 0.65rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-summary .st-net-val {
+      font-size: 1.08rem !important;
+      font-weight: 700 !important;
+    }
+    #st-card-summary .st-mode-btn {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-summary .st-kpi-row small {
+      font-size: 0.64rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-summary .st-kpi-row strong {
+      font-size: 0.84rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* بطاقة صرف هذا الشهر / نسبة التوفير */
+    #st-card-mom .mom-label {
+      font-size: 0.64rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-mom .mom-val {
+      font-size: 0.88rem !important;
+      font-weight: 700 !important;
+    }
+    #st-card-mom .mom-sub {
+      font-size: 0.61rem !important;
+      font-weight: 500 !important;
+    }
+
+    /* الأولويات */
+    #st-card-priorities .mod-prio-name {
+      font-size: 0.74rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-priorities .st-prio-val.mod-prio-val {
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* منحنى آخر 7 أيام */
+    #st-card-curve .curve-sub {
+      font-size: 0.62rem !important;
+      font-weight: 500 !important;
+    }
+    #st-card-curve .curve-pill {
+      font-size: 0.62rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-curve .curve-seg-btn {
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+    }
+    #st-curve-chart .cv-lbl {
+      font-size: 10px !important;
+      font-weight: 600 !important;
+    }
+
+    /* بنود الصرف ومصادر الدخل */
+    #st-card-exp-cats .st-rank-name,
+    #st-card-inc-cats .st-rank-name {
+      font-size: 0.74rem !important;
+      font-weight: 600 !important;
+    }
+    #st-card-exp-cats .st-rank-amt,
+    #st-card-inc-cats .st-rank-amt {
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+    }
+    #st-card-exp-cats .rk-pct,
+    #st-card-inc-cats .rk-pct {
+      font-size: 0.58rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* ============ تعميم الستايل المينيماليست وعيار الخطوط على التطبيق كامل ============ */
+    /* الشريط العلوي */
+    .brand-text small {
+      font-size: 0.62rem !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+    }
+    .brand-text strong {
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+
+    /* جميع البطاقات وعناوينها في التطبيق كامل */
+    .card,
+    .day-group-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 18px !important;
+      padding: 13px 13px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 5px 16px rgba(15, 23, 42, 0.02) !important;
+      margin-bottom: 10px !important;
+    }
+    .card-head {
+      margin-bottom: 8px !important;
+    }
+    .card-head h2,
+    .card-head h3,
+    .modal-head h2,
+    .modal-head h3 {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+
+    /* بطاقة الرصيد الرئيسية والميزانية */
+    .balance-card {
+      border-radius: 20px !important;
+      padding: 16px 16px !important;
+      margin-bottom: 10px !important;
+    }
+    .balance-top {
+      font-size: 0.72rem !important;
+      font-weight: 500 !important;
+    }
+    .balance-amount {
+      font-size: 1.52rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em !important;
+    }
+    .balance-pill,
+    .balance-mini-stats span {
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* شريط بطاقات المصروف السريع (اليوم / أمس / الأسبوع / الشهر) */
+    .exp-p-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 14px !important;
+      padding: 8px 10px !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02) !important;
+    }
+    .exp-p-card small {
+      font-size: 0.62rem !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+    }
+    .exp-p-card strong {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* فلاتر وحقول البحث والأزرار */
+    .filter-pill {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      padding: 5px 11px !important;
+      border-radius: 999px !important;
+    }
+    .field label {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-size: 0.78rem !important;
+      font-weight: 500 !important;
+      border-radius: 12px !important;
+    }
+    .btn-emerald {
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* قائمة المعاملات والمهام */
+    .tx-title,
+    .task-text,
+    .mini-item-row strong {
+      font-size: 0.76rem !important;
+      font-weight: 600 !important;
+    }
+    .tx-sub,
+    .day-group-date {
+      font-size: 0.63rem !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+    }
+    .day-group-title {
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+    }
+    .tx-amount {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* صفحة البطاقات والمحافظ */
+    .wallet-card {
+      border-radius: 16px !important;
+      padding: 12px 13px !important;
+    }
+
+    /* صفحة الحساب الشخصي */
+    #view-account #profile-display-name {
+      font-size: 0.94rem !important;
+      font-weight: 700 !important;
+    }
+    #view-account #profile-display-email {
+      font-size: 0.66rem !important;
+      font-weight: 500 !important;
+    }
+    #view-account #toggle-profile-form-btn {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+    }
+    #view-account .hub-tile {
+      border-radius: 16px !important;
+      padding: 11px 11px !important;
+      gap: 7px !important;
+    }
+    #view-account .hub-tile-title {
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+    }
+    #view-account .hub-tile-sub {
+      font-size: 0.63rem !important;
+      font-weight: 500 !important;
+    }
+    #view-account .hub-tile-count {
+      font-size: 0.62rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* جميع النوافذ المنبثقة (الديون، الأهداف، المتكررة، الإضافة، الإشعارات، المساعد الذكي) */
+    .modal-sheet {
+      border-radius: 22px 22px 0 0 !important;
+    }
+    .modal-sheet .close-pill {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* الشريط السفلي للتنقل */
+    .bottom-nav button,
+    .bottom-nav a {
+      font-size: 0.62rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* الحفاظ الكامل على الوضع الداكن */
+    body.dark-mode .card,
+    body.dark-mode .day-group-card,
+    body.dark-mode .exp-p-card {
+      background: var(--card, #1e293b) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode .brand-text strong,
+    body.dark-mode .card-head h2,
+    body.dark-mode .card-head h3,
+    body.dark-mode .modal-head h2,
+    body.dark-mode .modal-head h3,
+    body.dark-mode .exp-p-card strong {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .brand-text small,
+    body.dark-mode .exp-p-card small,
+    body.dark-mode .field label,
+    body.dark-mode .tx-sub,
+    body.dark-mode .day-group-date {
+      color: #94a3b8 !important;
+    }
+
+    /* ============ تصغير وتنعيم خطوط المعاملات والعناوين لتوافق شريط التنقل السفلي ============ */
+    .card-head h2,
+    .card-head h3,
+    .modal-head h2,
+    .modal-head h3,
+    .day-group-name {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
+    }
+    .day-group-head {
+      padding-bottom: 6px !important;
+      margin-bottom: 4px !important;
+    }
+    .day-group-date {
+      font-size: 0.6rem !important;
+      font-weight: 500 !important;
+      color: #94a3b8 !important;
+    }
+
+    /* صفوف المعاملات (.tx-row) */
+    .tx-row,
+    .day-group-card .tx-row {
+      padding: 8px 9px !important;
+      border-radius: 12px !important;
+      gap: 9px !important;
+    }
+    .tx-avatar {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 10px !important;
+      font-size: 1.05rem !important;
+      flex-shrink: 0 !important;
+    }
+    .tx-name {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      line-height: 1.25 !important;
+    }
+    .tx-sub {
+      font-size: 0.6rem !important;
+      font-weight: 500 !important;
+      color: #94a3b8 !important;
+      margin-top: 1px !important;
+    }
+    .tx-val {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2 !important;
+    }
+    .tx-del-btn {
+      font-size: 0.58rem !important;
+      font-weight: 600 !important;
+      padding: 1px 4px !important;
+    }
+    .day-more-btn {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+      padding: 8px !important;
+      border-radius: 12px !important;
+    }
+
+    /* شريط الملخص الذكي أعلى السجل */
+    .smart-insight-card {
+      padding: 9px 11px !important;
+      border-radius: 14px !important;
+    }
+    .smart-insight-ico {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 9px !important;
+      font-size: 0.9rem !important;
+    }
+    .smart-insight-text {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* رابط عرض الكل وزر البحث */
+    .link-btn {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+    }
+    #view-home input[type="search"],
+    #view-home #tx-search-input {
+      font-size: 0.72rem !important;
+      padding: 9px 12px !important;
+    }
+
+    /* ============ توحيد فعلي وشامل للستايل وعيار الخطوط في جميع شاشات التطبيق ============ */
+    /* قاعدة عامة لجميع العناوين في أي صفحة أو نافذة */
+    h1, h2, h3, h4,
+    .card-head h1, .card-head h2, .card-head h3,
+    .modal-head h1, .modal-head h2, .modal-head h3 {
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      line-height: 1.3 !important;
+    }
+
+    /* ============ صفحة المهام والانضباط (#view-tasks) ============ */
+    #view-tasks .tasks-kpi-grid {
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+    }
+    #view-tasks .tasks-kpi-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 16px !important;
+      padding: 10px 8px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025) !important;
+    }
+    #view-tasks .tasks-kpi-card.is-good {
+      background: #edf7f3 !important;
+      border-color: rgba(15, 118, 110, 0.1) !important;
+    }
+    #view-tasks .tasks-kpi-card.is-bad {
+      background: #fef2f2 !important;
+      border-color: rgba(220, 38, 38, 0.1) !important;
+    }
+    #view-tasks .tasks-kpi-card strong,
+    #view-tasks .tasks-kpi-card b,
+    #view-tasks .tasks-kpi-val {
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+    }
+    #view-tasks .tasks-kpi-card small,
+    #view-tasks .tasks-kpi-card span {
+      font-size: 0.62rem !important;
+      font-weight: 500 !important;
+    }
+    #view-tasks .task-form-row input {
+      font-size: 0.74rem !important;
+      font-weight: 500 !important;
+      padding: 9px 12px !important;
+      border-radius: 12px !important;
+    }
+    #view-tasks .task-form-row .btn-emerald {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      padding: 9px 16px !important;
+      border-radius: 12px !important;
+    }
+    #view-tasks .task-repeat-bar {
+      background: #f1f5f4 !important;
+      border-radius: 999px !important;
+      padding: 3px !important;
+      border: none !important;
+    }
+    #view-tasks .task-repeat-opt {
+      font-size: 0.68rem !important;
+      font-weight: 600 !important;
+      padding: 6px 8px !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      color: #64748b !important;
+      box-shadow: none !important;
+    }
+    #view-tasks .task-repeat-opt.active {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+    #view-tasks .tasks-filter-row {
+      gap: 6px !important;
+    }
+    #view-tasks .tasks-filter-pill {
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+      padding: 5px 11px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    }
+    #view-tasks .tasks-filter-pill.active {
+      background: #0f766e !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+    }
+    #view-tasks .task-item,
+    #view-tasks .task-row {
+      font-size: 0.72rem !important;
+      padding: 10px 11px !important;
+      border-radius: 14px !important;
+    }
+
+    /* ============ صفحة البطاقات (#view-cards) ============ */
+    #view-cards .wallet-card {
+      border-radius: 18px !important;
+      padding: 14px 14px !important;
+    }
+    #view-cards .wallet-card-type {
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
+    }
+    #view-cards .wallet-card-bal {
+      font-size: 1.15rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #view-cards .wallet-card-foot {
+      font-size: 0.64rem !important;
+      font-weight: 500 !important;
+    }
+
+    /* ============ صفحة الميزانية (#view-budget) ============ */
+    #view-budget .tip-card {
+      font-size: 0.7rem !important;
+      font-weight: 500 !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+    }
+    #view-budget .btn-soft {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* دعم الوضع الداكن لصفحة المهام الجديدة */
+    body.dark-mode #view-tasks .tasks-kpi-card {
+      background: var(--card, #1e293b) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode #view-tasks .tasks-kpi-card.is-good {
+      background: rgba(20, 184, 166, 0.14) !important;
+    }
+    body.dark-mode #view-tasks .tasks-kpi-card.is-bad {
+      background: rgba(244, 63, 94, 0.14) !important;
+    }
+    body.dark-mode #view-tasks .task-repeat-bar {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    body.dark-mode #view-tasks .task-repeat-opt.active {
+      background: var(--card, #1e293b) !important;
+      color: #f1f5f9 !important;
+    }
+
+    /* ============ صفحة البطاقات بتصميم مينيماليست نقي ============ */
+    .min-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #view-cards .wallet-card.min-wallet-card,
+    #view-cards .wallet-card.savings.min-wallet-card {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.055) !important;
+      border-radius: 18px !important;
+      padding: 13px 14px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 5px 16px rgba(15, 23, 42, 0.02) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      min-height: 0 !important;
+    }
+    .min-wc-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .min-wc-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .min-wc-ico.is-main { background: #edf7f3; color: #0f766e; }
+    .min-wc-ico.is-bank { background: #f1f5f9; color: #475569; }
+    .min-wc-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .min-wc-sub {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    #view-cards .min-wc-badge {
+      font-size: 0.6rem !important;
+      font-weight: 600 !important;
+      padding: 3px 9px !important;
+      border-radius: 999px !important;
+      border: none !important;
+    }
+    #view-cards .min-wc-badge.is-main { background: #edf7f3 !important; color: #0f766e !important; }
+    #view-cards .min-wc-badge.is-bank { background: #f1f5f9 !important; color: #475569 !important; }
+    .min-wc-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f4;
+    }
+    #view-cards .min-wc-bal {
+      font-size: 1.04rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      margin: 0 !important;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    #view-cards .min-wc-btn {
+      width: 28px !important;
+      height: 28px !important;
+      background: #f1f5f4 !important;
+      color: #0f766e !important;
+      border: none !important;
+      border-radius: 50% !important;
+      box-shadow: none !important;
+    }
+    #transfers-history-list {
+      font-size: 0.68rem !important;
+      color: #64748b;
+    }
+    body.dark-mode #view-cards .wallet-card.min-wallet-card,
+    body.dark-mode #view-cards .wallet-card.savings.min-wallet-card {
+      background: var(--card, #1e293b) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .min-wc-title,
+    body.dark-mode #view-cards .min-wc-bal {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .min-wc-bottom {
+      border-top-color: rgba(255, 255, 255, 0.07);
+    }
+    body.dark-mode #view-cards .min-wc-btn {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #5eead4 !important;
+    }
+    body.dark-mode .min-wc-ico.is-main,
+    body.dark-mode #view-cards .min-wc-badge.is-main {
+      background: rgba(20, 184, 166, 0.16) !important;
+      color: #5eead4 !important;
+    }
+    body.dark-mode .min-wc-ico.is-bank,
+    body.dark-mode #view-cards .min-wc-badge.is-bank {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #cbd5e1 !important;
+    }
+
+    /* ============ النظام النهائي الموحّد للخطوط والأيقونات على التطبيق كامل ============ */
+    /* 1) توحيد جميع الأيقونات ومربعاتها (30px / SVG 16px / stroke 1.85) */
+    .an-min-ico,
+    .hub-tile-ico,
+    .min-wc-ico,
+    .brand-logo,
+    .icon-btn,
+    .st-prio-face,
+    .tx-avatar,
+    .smart-insight-ico {
+      width: 30px !important;
+      height: 30px !important;
+      min-width: 30px !important;
+      min-height: 30px !important;
+      border-radius: 10px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .an-min-ico svg,
+    .hub-tile-ico svg,
+    .min-wc-ico svg,
+    .brand-logo svg,
+    .icon-btn svg,
+    .st-prio-face svg,
+    .smart-insight-ico svg {
+      width: 16px !important;
+      height: 16px !important;
+      stroke-width: 1.85 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .bottom-nav svg {
+      width: 18px !important;
+      height: 18px !important;
+      stroke-width: 1.85 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .tx-avatar,
+    .rk-ico {
+      font-size: 1.05rem !important;
+    }
+
+    /* 2) توحيد العناوين الرئيسية وعناوين البطاقات والنوافذ (0.76rem / 700) */
+    h1, h2, h3, h4,
+    .card-head h1, .card-head h2, .card-head h3,
+    .modal-head h1, .modal-head h2, .modal-head h3,
+    .day-group-name,
+    .min-wc-title {
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* 3) توحيد أسماء العناصر والأزرار والحقول (0.72rem / 600) */
+    .tx-name,
+    .hub-tile-title,
+    .mod-prio-name,
+    .st-rank-name,
+    .task-item,
+    .task-row,
+    .mini-item-row strong,
+    .btn-emerald,
+    .btn-soft,
+    .seg-btn,
+    .task-repeat-opt,
+    .field input,
+    .field select,
+    .field textarea {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* 4) توحيد الأرقام والقيم الأساسية (0.82rem–0.88rem / 700) */
+    .an-min-val,
+    .mom-val,
+    .st-kpi-row strong,
+    .tx-val,
+    .st-rank-amt,
+    .st-prio-val,
+    .exp-p-card strong,
+    .tasks-kpi-card strong,
+    .tasks-kpi-val {
+      font-size: 0.84rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* 5) الأرصدة البارزة فقط (1.06rem–1.18rem / 700) */
+    .balance-amount {
+      font-size: 1.18rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    #st-card-summary .st-net-val,
+    #view-cards .min-wc-bal {
+      font-size: 1.06rem !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    /* 6) التسميات الخفيفة والأوصاف الفرعية (0.62rem–0.65rem / 500) */
+    .brand-text small,
+    .balance-top,
+    .exp-p-card small,
+    .an-min-label,
+    .mom-label,
+    .st-kpi-row small,
+    .field label,
+    .tx-sub,
+    .day-group-date,
+    .min-wc-sub,
+    .hub-tile-sub,
+    .curve-sub,
+    .smart-insight-text,
+    .bottom-nav button,
+    .bottom-nav a,
+    .tasks-kpi-card small,
+    .tasks-kpi-card span {
+      font-size: 0.63rem !important;
+      font-weight: 500 !important;
+    }
+    .bottom-nav button,
+    .bottom-nav a {
+      font-weight: 600 !important;
+    }
+
+    /* 7) الشارات الصغيرة والنسب وزر حذف (0.58rem–0.61rem / 600) */
+    .an-min-pill,
+    .rk-pct,
+    .min-wc-badge,
+    .hub-tile-count,
+    .curve-pill,
+    .mom-sub,
+    .tx-del-btn,
+    .filter-pill,
+    .tasks-filter-pill {
+      font-size: 0.6rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* 8) استثناء مقاسات أزرار الفلاتر والحالة لتبقى مريحة للضغط */
+    .filter-pill,
+    .tasks-filter-pill {
+      padding: 5px 10px !important;
+    }
+    .brand-text strong {
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* ============ إرجاع ألوان البطاقة الرئيسية (زمردي) والبنكية (داكن) مع الحفاظ على الخطوط الموحّدة ============ */
+    #view-cards .wallet-card.min-wallet-card#card-app-main {
+      background: linear-gradient(135deg, #064e3b 0%, #0b6b4d 55%, #0f766e 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 10px 24px rgba(6, 78, 59, 0.2) !important;
+    }
+    #view-cards .wallet-card.min-wallet-card#card-bank {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22) !important;
+    }
+    #view-cards .min-wallet-card .min-wc-title,
+    #view-cards .min-wallet-card .min-wc-bal {
+      color: #ffffff !important;
+    }
+    #view-cards .min-wallet-card .min-wc-sub {
+      color: rgba(255, 255, 255, 0.78) !important;
+    }
+    #view-cards .min-wallet-card .min-wc-ico.is-main,
+    #view-cards .min-wallet-card .min-wc-ico.is-bank {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+    }
+    #view-cards .min-wallet-card .min-wc-badge.is-main,
+    #view-cards .min-wallet-card .min-wc-badge.is-bank {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+    }
+    #view-cards .min-wallet-card .min-wc-bottom {
+      border-top-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    #view-cards .min-wallet-card .min-wc-btn {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body>
@@ -4915,37 +6815,57 @@
 
     <!-- ============ 2) شاشة التحليلات والمقارنة ============ -->
     <section id="view-analytics" class="hidden" aria-label="التحليلات والمقارنة">
-      <div class="segmented" role="tablist">
+      <div class="segmented an-min-seg" role="tablist">
         <button type="button" class="seg-btn active" data-period="today">اليوم</button>
         <button type="button" class="seg-btn" data-period="yesterday">الأمس</button>
         <button type="button" class="seg-btn" data-period="week">الأسبوع</button>
         <button type="button" class="seg-btn" data-period="month">الشهر</button>
       </div>
 
-      <!-- 4 بطاقات KPI قابلة للضغط للشرح المفصل -->
-      <div class="an-kpi-grid">
-        <button type="button" class="an-kpi-tile in" id="an-tile-in">
-          <small id="an-lbl-in">المدخول</small>
-          <strong id="an-val-in">0.00</strong>
-          <span id="an-diff-in">اضغط للتفاصيل</span>
+      <!-- 4 بطاقات KPI بتصميم مينيماليست نقي -->
+      <div class="an-kpi-grid an-min-kpi-grid">
+        <button type="button" class="an-kpi-tile an-min-tile in" id="an-tile-in">
+          <div class="an-min-top">
+            <span class="an-min-ico is-in" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            </span>
+            <span class="an-min-pill is-in" id="an-diff-in">0%</span>
+          </div>
+          <small class="an-min-label" id="an-lbl-in">المدخول</small>
+          <strong class="an-min-val" id="an-val-in">0.00</strong>
         </button>
 
-        <button type="button" class="an-kpi-tile out" id="an-tile-out">
-          <small id="an-lbl-out">المصروف</small>
-          <strong id="an-val-out">0.00</strong>
-          <span id="an-diff-out">اضغط للتفاصيل</span>
+        <button type="button" class="an-kpi-tile an-min-tile out" id="an-tile-out">
+          <div class="an-min-top">
+            <span class="an-min-ico is-out" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </span>
+            <span class="an-min-pill is-out" id="an-diff-out">0%</span>
+          </div>
+          <small class="an-min-label" id="an-lbl-out">المصروف</small>
+          <strong class="an-min-val" id="an-val-out">0.00</strong>
         </button>
 
-        <button type="button" class="an-kpi-tile rate" id="an-tile-rate">
-          <small>معدل الصرف</small>
-          <strong id="an-val-rate">0%</strong>
-          <span id="an-sub-rate">من المدخول</span>
+        <button type="button" class="an-kpi-tile an-min-tile rate" id="an-tile-rate">
+          <div class="an-min-top">
+            <span class="an-min-ico is-dark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <span class="an-min-pill is-neutral" id="an-sub-rate"></span>
+          </div>
+          <small class="an-min-label">معدل الصرف</small>
+          <strong class="an-min-val" id="an-val-rate">0%</strong>
         </button>
 
-        <button type="button" class="an-kpi-tile peak" id="an-tile-peak">
-          <small>أكثر يوم صرفاً</small>
-          <strong id="an-val-peak">—</strong>
-          <span id="an-sub-peak">اضغط للتفاصيل</span>
+        <button type="button" class="an-kpi-tile an-min-tile peak" id="an-tile-peak">
+          <div class="an-min-top">
+            <span class="an-min-ico is-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span class="an-min-pill is-amber" id="an-sub-peak"></span>
+          </div>
+          <small class="an-min-label">أكثر يوم صرفاً</small>
+          <strong class="an-min-val" id="an-val-peak">—</strong>
         </button>
       </div>
 
@@ -4991,57 +6911,60 @@
       </section>
 
       <!-- الأولويات (أساسي / عادي / ترفيهي) -->
-      <section class="card" id="st-card-priorities">
-        <div class="card-head" style="margin-bottom:4px;">
+      <section class="card mod-card" id="st-card-priorities">
+        <div class="card-head mod-head">
           <h2>الأولويات</h2>
         </div>
-        <div style="font-size:0.75rem; color:var(--muted); line-height:1.45;">
-          توزيع المصاريف حسب أولوية كل قسم (أساسي / عادي / ترفيهي).
-        </div>
-        <div class="st-prio-list">
-          <div class="st-prio-row">
-            <div class="st-prio-left">
-              <span class="st-prio-face p-essential">😊</span>
-              <span>أساسي</span>
+        <div class="st-prio-list mod-prio-list">
+          <div class="st-prio-row mod-prio-row">
+            <div class="st-prio-left mod-prio-info">
+              <span class="st-prio-face p-essential" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <div class="mod-prio-meta">
+                <span class="mod-prio-name">أساسي</span>
+                <div class="mod-prio-bar"><span id="st-prio-bar-essential" style="width:0%; background:#0f766e;"></span></div>
+              </div>
             </div>
-            <span class="st-prio-val" id="st-prio-essential">0.00</span>
+            <span class="st-prio-val mod-prio-val" id="st-prio-essential">0.00</span>
           </div>
-          <div class="st-prio-row">
-            <div class="st-prio-left">
-              <span class="st-prio-face p-normal">😐</span>
-              <span>عادي</span>
+          <div class="st-prio-row mod-prio-row">
+            <div class="st-prio-left mod-prio-info">
+              <span class="st-prio-face p-normal" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+              <div class="mod-prio-meta">
+                <span class="mod-prio-name">عادي</span>
+                <div class="mod-prio-bar"><span id="st-prio-bar-normal" style="width:0%; background:#d97706;"></span></div>
+              </div>
             </div>
-            <span class="st-prio-val" id="st-prio-normal">0.00</span>
+            <span class="st-prio-val mod-prio-val" id="st-prio-normal">0.00</span>
           </div>
-          <div class="st-prio-row">
-            <div class="st-prio-left">
-              <span class="st-prio-face p-fun">😕</span>
-              <span>ترفيهي</span>
+          <div class="st-prio-row mod-prio-row">
+            <div class="st-prio-left mod-prio-info">
+              <span class="st-prio-face p-fun" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <div class="mod-prio-meta">
+                <span class="mod-prio-name">ترفيهي</span>
+                <div class="mod-prio-bar"><span id="st-prio-bar-fun" style="width:0%; background:#dc2626;"></span></div>
+              </div>
             </div>
-            <span class="st-prio-val" id="st-prio-fun">0.00</span>
+            <span class="st-prio-val mod-prio-val" id="st-prio-fun">0.00</span>
           </div>
         </div>
       </section>
 
-      <!-- الأسبوع الحالي (أعمدة مزدوجة مع خيار عرض الدخل) -->
-      <section class="card" id="st-card-week-dual">
-        <div class="card-head">
+      <!-- منحنى آخر 7 أيام التفاعلي -->
+      <section class="card" id="st-card-curve">
+        <div class="card-head" style="align-items:flex-start; gap:8px;">
           <div>
-            <h2>الأسبوع الحالي</h2>
-            <div style="display:flex; gap:10px; font-size:0.84rem; font-weight:900; margin-top:4px; direction:ltr; justify-content:flex-end;">
-              <span id="st-week-inc-tot" style="color:#059669;">0.00</span>
-              <span id="st-week-exp-tot" style="color:#e11d48;">-0.00</span>
-            </div>
+            <h2>منحنى آخر 7 أيام</h2>
+            <small class="curve-sub">اختر نقطة لعرض التفاصيل</small>
           </div>
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:var(--muted); font-weight:700; cursor:pointer;">
-            <span>عرض الدخل</span>
-            <span class="switch">
-              <input type="checkbox" id="st-show-income-toggle" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
+          <span class="curve-pill" id="curve-sel-pill">—</span>
         </div>
-        <div id="st-week-dual-chart"></div>
+        <div id="st-curve-chart"></div>
+        <div class="curve-mode-row">
+          <div class="curve-seg" role="group" aria-label="نوع المنحنى">
+            <button type="button" class="curve-seg-btn active" id="curve-mode-exp" data-cmode="expense">المصاريف</button>
+            <button type="button" class="curve-seg-btn" id="curve-mode-inc" data-cmode="income">الدخل</button>
+          </div>
+        </div>
       </section>
 
       <!-- بنود الصرف (أعلى الأقسام إنفاقاً) -->
@@ -5049,7 +6972,6 @@
         <div class="card-head">
           <div>
             <h2>بنود الصرف</h2>
-            <small style="color:var(--muted); font-weight:700;">أعلى الأقسام إنفاقاً</small>
           </div>
         </div>
         <div class="st-rank-list" id="st-exp-cats-list"></div>
@@ -5060,25 +6982,12 @@
         <div class="card-head">
           <div>
             <h2>مصادر الدخل</h2>
-            <small style="color:var(--muted); font-weight:700;">أعلى الأقسام دخلاً</small>
           </div>
         </div>
         <div class="st-rank-list" id="st-inc-cats-list"></div>
       </section>
 
-      <!-- المعدل اليومي والمعدل الشهري -->
-      <div class="st-avg-grid">
-        <section class="card st-avg-card" style="margin:0;">
-          <h3>المعدل اليومي</h3>
-          <div class="st-avg-inc" id="st-daily-avg-inc">0.00</div>
-          <div class="st-avg-exp" id="st-daily-avg-exp">-0.00</div>
-        </section>
-        <section class="card st-avg-card" style="margin:0;">
-          <h3>المعدل الشهري</h3>
-          <div class="st-avg-inc" id="st-monthly-avg-inc">0.00</div>
-          <div class="st-avg-exp" id="st-monthly-avg-exp">-0.00</div>
-        </section>
-      </div>
+
     </section>
 
     <!-- ============ 3) شاشة الميزانية وتوزيع المصاريف ============ -->
@@ -5176,37 +7085,47 @@
 
     <!-- ============ 5) البطاقات ============ -->
     <section id="view-cards" class="hidden" aria-label="البطاقات">
-      <div class="wallet-cards-list" style="margin-bottom:14px;">
+      <div class="wallet-cards-list min-cards-list">
         <!-- البطاقة الرئيسية للتطبيق -->
-        <div class="wallet-card" id="card-app-main">
+        <div class="wallet-card min-wallet-card" id="card-app-main">
           <div class="wallet-card-top">
-            <div>
-              <div style="font-size:1.08rem; font-weight:800;">البطاقة الرئيسية</div>
-              <div style="font-size:0.76rem; opacity:0.85; margin-top:2px;">رصيد تطبيق تلكنشت</div>
+            <div class="min-wc-head">
+              <span class="min-wc-ico is-main" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <div>
+                <div class="min-wc-title">البطاقة الرئيسية</div>
+                <div class="min-wc-sub">رصيد تطبيق تلكنشت</div>
+              </div>
             </div>
-            <span class="wallet-card-type">التطبيق</span>
+            <span class="wallet-card-type min-wc-badge is-main">التطبيق</span>
           </div>
-          <div class="wallet-card-bal" id="card-main-bal">0.00 MAD</div>
-          <div class="wallet-card-foot">
-            <span id="card-main-curr">MAD</span>
-            <button type="button" class="card-arrow-btn" data-open-card-sheet="main" aria-label="إعدادات البطاقة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="min-wc-bottom">
+            <div class="wallet-card-bal min-wc-bal" id="card-main-bal">0.00 MAD</div>
+            <button type="button" class="card-arrow-btn min-wc-btn" data-open-card-sheet="main" aria-label="إعدادات البطاقة الرئيسية"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
           </div>
+          <span id="card-main-curr" hidden>MAD</span>
         </div>
 
         <!-- البطاقة البنكية -->
-        <div class="wallet-card savings" id="card-bank">
+        <div class="wallet-card savings min-wallet-card" id="card-bank">
           <div class="wallet-card-top">
-            <div>
-              <div style="font-size:1.08rem; font-weight:800;">البطاقة البنكية</div>
-              <div style="font-size:0.76rem; opacity:0.8; margin-top:2px;">•••• •••• •••• 4289</div>
+            <div class="min-wc-head">
+              <span class="min-wc-ico is-bank" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+              </span>
+              <div>
+                <div class="min-wc-title">البطاقة البنكية</div>
+                <div class="min-wc-sub">•••• 4289</div>
+              </div>
             </div>
-            <span class="wallet-card-type">بنكية</span>
+            <span class="wallet-card-type min-wc-badge is-bank">بنكية</span>
           </div>
-          <div class="wallet-card-bal" id="card-bank-bal">0.00 MAD</div>
-          <div class="wallet-card-foot">
-            <span id="card-bank-curr">MAD</span>
-            <button type="button" class="card-arrow-btn" data-open-card-sheet="bank" aria-label="إعدادات البطاقة البنكية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="min-wc-bottom">
+            <div class="wallet-card-bal min-wc-bal" id="card-bank-bal">0.00 MAD</div>
+            <button type="button" class="card-arrow-btn min-wc-btn" data-open-card-sheet="bank" aria-label="إعدادات البطاقة البنكية"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
           </div>
+          <span id="card-bank-curr" hidden>MAD</span>
         </div>
       </div>
 
@@ -7606,20 +9525,25 @@
       const periodTx = transactions.filter((t) => t.date >= r.start && t.date <= r.end);
       const periodExpTx = periodTx.filter((t) => t.type === "expense");
 
-      document.getElementById("an-lbl-in").textContent = `المدخول (${r.label})`;
-      document.getElementById("an-lbl-out").textContent = `المصروف (${r.label})`;
+      document.getElementById("an-lbl-in").textContent = "المدخول";
+      document.getElementById("an-lbl-out").textContent = "المصروف";
       const _topCatLbl = document.getElementById("top-cat-period-lbl"); if (_topCatLbl) _topCatLbl.textContent = r.label;
       document.getElementById("an-val-in").textContent = fmtPlain(curr.income);
       document.getElementById("an-val-out").textContent = fmtPlain(curr.expense);
 
-      const inDiff = curr.income - prev.income;
-      const outDiff = curr.expense - prev.expense;
-      document.getElementById("an-diff-in").textContent = `${inDiff >= 0 ? "↑" : "↓"} ${fmtPlain(Math.abs(inDiff))} مقارنة بـ${r.prevLabel}`;
-      document.getElementById("an-diff-out").textContent = `${outDiff >= 0 ? "↑" : "↓"} ${fmtPlain(Math.abs(outDiff))} مقارنة بـ${r.prevLabel}`;
+      const _fmtDiffPct = (cur, prv) => {
+        if (prv > 0) {
+          const pct = Math.round(((cur - prv) / prv) * 100);
+          return pct === 0 ? "0%" : `${pct > 0 ? "+" : ""}${pct}%`;
+        }
+        return cur > 0 ? "جديد" : "0%";
+      };
+      document.getElementById("an-diff-in").textContent = _fmtDiffPct(curr.income, prev.income);
+      document.getElementById("an-diff-out").textContent = _fmtDiffPct(curr.expense, prev.expense);
 
       const spendRate = curr.income > 0 ? Math.round((curr.expense / curr.income) * 100) : (curr.expense > 0 ? 100 : 0);
       document.getElementById("an-val-rate").textContent = `${spendRate}%`;
-      document.getElementById("an-sub-rate").textContent = curr.income > 0 ? (spendRate <= 70 ? "وضع متوازن" : "صرف مرتفع") : "سجّل مدخولك للمقارنة";
+      document.getElementById("an-sub-rate").textContent = curr.income > 0 ? (spendRate <= 70 ? "متوازن" : "مرتفع") : "";
 
       // تحليل الأيام (آخر 30 يوماً أو كل المسجل لإعطاء صورة واقعية)
       const dayTotals = [0, 0, 0, 0, 0, 0, 0];
@@ -7639,7 +9563,7 @@
       const lowDayObj = nonZeroDays.length > 0 ? nonZeroDays.reduce((a, b) => (a.v < b.v ? a : b)) : null;
 
       document.getElementById("an-val-peak").textContent = peakDayIdx >= 0 ? AR_DAYS[peakDayIdx] : "—";
-      document.getElementById("an-sub-peak").textContent = peakDayIdx >= 0 ? `${fmtPlain(maxDayVal)} ${selectedCurrency}` : "لا توجد بيانات";
+      document.getElementById("an-sub-peak").textContent = peakDayIdx >= 0 ? `${Number(maxDayVal).toFixed(0)} ${selectedCurrency}` : "";
 
       // 1) مسار آخر 7 أيام (Dual Line SVG)
       const today = new Date();
@@ -10867,84 +12791,43 @@
       setTxt("st-prio-essential", prioTotals.essential.toFixed(2));
       setTxt("st-prio-normal", prioTotals.normal.toFixed(2));
       setTxt("st-prio-fun", prioTotals.fun.toFixed(2));
-
-      // الأسبوع الحالي (أعمدة مزدوجة)
-      const now = new Date();
-      const dayOfWeek = (now.getDay() + 6) % 7; // الاثنين = 0
-      const monday = new Date(now);
-      monday.setDate(now.getDate() - dayOfWeek);
-      const dayNames = ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"];
-      const weekData = dayNames.map((label, idx) => {
-        const d = new Date(monday);
-        d.setDate(monday.getDate() + idx);
-        const key = toDateStr(d);
-        const exp = allTx.filter((t) => t.type === "expense" && t.date === key).reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        const inc = allTx.filter((t) => t.type === "income" && t.date === key).reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        return { label, exp, inc };
-      });
-      const wkExpTot = weekData.reduce((s, x) => s + x.exp, 0);
-      const wkIncTot = weekData.reduce((s, x) => s + x.inc, 0);
-      setTxt("st-week-inc-tot", wkIncTot.toFixed(2));
-      setTxt("st-week-exp-tot", "-" + wkExpTot.toFixed(2));
-
-      const showInc = Boolean(document.getElementById("st-show-income-toggle")?.checked);
-      const maxVal = Math.max(10, ...weekData.map((x) => Math.max(x.exp, showInc ? x.inc : 0)));
-      const W = 330, H = 165, baseY = 128, maxH = 92;
-      const slotW = (W - 18) / 7;
-      const dualBars = weekData.map((d, i) => {
-        const cx = 9 + i * slotW + slotW / 2;
-        const hExp = d.exp > 0 ? Math.max(4, Math.round((d.exp / maxVal) * maxH)) : 2;
-        const hInc = d.inc > 0 ? Math.max(4, Math.round((d.inc / maxVal) * maxH)) : 2;
-        const barW = showInc ? 13 : 20;
-        const xExp = showInc ? cx - barW - 1.5 : cx - barW / 2;
-        const xInc = cx + 1.5;
-        return `
-          <rect x="${xExp.toFixed(1)}" y="${baseY - hExp}" width="${barW}" height="${hExp}" rx="4" fill="#e11d48"/>
-          ${d.exp > 0 ? `<text x="${(xExp + barW / 2).toFixed(1)}" y="${baseY - hExp - 4}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#e11d48">${d.exp.toFixed(0)}</text>` : ""}
-          ${showInc ? `<rect x="${xInc.toFixed(1)}" y="${baseY - hInc}" width="${barW}" height="${hInc}" rx="4" fill="#059669"/>` : ""}
-          ${showInc && d.inc > 0 ? `<text x="${(xInc + barW / 2).toFixed(1)}" y="${baseY - hInc - 4}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#059669">${d.inc.toFixed(0)}</text>` : ""}
-          <text x="${cx.toFixed(1)}" y="${baseY + 18}" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--muted)">${d.label.slice(0, 5)}</text>
-        `;
-      }).join("");
-      const dualWrap = document.getElementById("st-week-dual-chart");
-      if (dualWrap) {
-        dualWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:190px;">
-          <line x1="8" y1="${baseY}" x2="${W - 8}" y2="${baseY}" stroke="var(--border)" stroke-width="1"/>
-          ${dualBars}
-        </svg>`;
-      }
+      const _pSum = prioTotals.essential + prioTotals.normal + prioTotals.fun;
+      const _setPBar = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = (_pSum > 0 ? Math.min(100, Math.round((v / _pSum) * 100)) : 0) + "%"; };
+      _setPBar("st-prio-bar-essential", prioTotals.essential);
+      _setPBar("st-prio-bar-normal", prioTotals.normal);
+      _setPBar("st-prio-bar-fun", prioTotals.fun);
 
       // بنود الصرف ومصادر الدخل
       const renderRankList = (elId, entries, isInc) => {
         const box = document.getElementById(elId);
         if (!box) return;
         if (!entries.length) {
-          box.innerHTML = `<div style="text-align:center; padding:12px; color:var(--muted); font-size:0.8rem;">لا توجد بيانات</div>`;
+          box.innerHTML = `<div style="text-align:center; padding:12px; color:var(--muted); font-size:0.74rem; font-weight:500;">لا توجد بيانات</div>`;
           return;
         }
+        const total = entries.reduce((s, [, v]) => s + v, 0);
+        const barColor = isInc ? "#0f766e" : "#dc2626";
         box.innerHTML = entries.slice(0, 5).map(([name, val]) => {
           const ico = typeof getCatStyle === "function" ? getCatStyle(name).icon : (isInc ? "💵" : "📦");
-          return `<div class="st-rank-row">
-            <div class="st-rank-info">
-              <div class="st-rank-ico">${ico}</div>
-              <div class="st-rank-name">${name}</div>
+          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+          return `<div class="st-rank-row rk-modern">
+            <div class="rk-ico" aria-hidden="true">${ico}</div>
+            <div class="rk-body">
+              <div class="rk-top">
+                <div class="rk-name-wrap">
+                  <span class="st-rank-name">${name}</span>
+                  <span class="rk-pct ${isInc ? "is-inc" : "is-exp"}">${pct}%</span>
+                </div>
+                <span class="st-rank-amt ${isInc ? "is-inc" : "is-exp"}">${val.toFixed(2)}</span>
+              </div>
+              <div class="rk-track"><span style="width:${pct}%; background:${barColor};"></span></div>
             </div>
-            <div class="st-rank-amt ${isInc ? "is-inc" : "is-exp"}">${val.toFixed(2)}</div>
           </div>`;
         }).join("");
       };
       renderRankList("st-exp-cats-list", expEntries, false);
       renderRankList("st-inc-cats-list", incEntries, true);
 
-      // المعدل اليومي والشهري (آخر 30 يوماً)
-      const uniqueDays = new Set(allTx.map((t) => t.date).filter(Boolean));
-      const daysDiv = Math.max(1, uniqueDays.size);
-      const uniqueMonths = new Set(allTx.map((t) => (t.date || "").slice(0, 7)).filter(Boolean));
-      const monthsDiv = Math.max(1, uniqueMonths.size);
-      setTxt("st-daily-avg-inc", (sumInc / daysDiv).toFixed(2));
-      setTxt("st-daily-avg-exp", "-" + (sumExp / daysDiv).toFixed(2));
-      setTxt("st-monthly-avg-inc", (sumInc / monthsDiv).toFixed(2));
-      setTxt("st-monthly-avg-exp", "-" + (sumExp / monthsDiv).toFixed(2));
     }
 
     // ربط أزرار الدونات ومفتاح عرض الدخل وتعديل الميزانية في البطاقات
@@ -10960,7 +12843,6 @@
       document.getElementById("st-mode-exp")?.classList.remove("active");
       renderDetailedStatistics();
     });
-    document.getElementById("st-show-income-toggle")?.addEventListener("change", renderDetailedStatistics);
 
     // تعديل الميزانية مباشرة من صفحة البطاقات
     const cardsToggleBudgetBtn = document.getElementById("cards-toggle-budget-btn");
@@ -11740,26 +13622,29 @@
         }
       }
 
+      let momLabel = "صرف هذا الشهر";
       let momValText = "—";
       let momCls = "";
-      let momSub = "مازال ما كايناش بيانات الشهر لي فات";
+      let momSub = "لا توجد بيانات";
       if (prevOut > 0) {
+        momLabel = "عن الشهر الماضي";
         const diffPct = Math.round(((currOut - prevOut) / prevOut) * 100);
         if (diffPct > 0) {
           momValText = `▲ +${diffPct}%`;
           momCls = "is-bad";
-          momSub = `أكثر من الشهر الماضي (${fmtMoney(prevOut)})`;
+          momSub = `الماضي: ${fmtMoney(prevOut)}`;
         } else if (diffPct < 0) {
           momValText = `▼ ${diffPct}%`;
           momCls = "is-good";
-          momSub = `أقل من الشهر الماضي (${fmtMoney(prevOut)})`;
+          momSub = `الماضي: ${fmtMoney(prevOut)}`;
         } else {
           momValText = "= 0%";
-          momSub = "نفس صرف الشهر الماضي";
+          momSub = `الماضي: ${fmtMoney(prevOut)}`;
         }
       } else if (currOut > 0) {
+        momLabel = "صرف هذا الشهر";
         momValText = fmtMoney(currOut);
-        momSub = "مجموع صرف هذا الشهر";
+        momSub = "لا بيانات سابقة";
       }
 
       const savingsAmt = currIn - currOut;
@@ -11768,29 +13653,19 @@
       const savCls = savingsPct >= 0 ? "is-good" : "is-bad";
 
       grid.innerHTML = `
-        <div class="mom-box">
-          <div class="mom-label">مقارنة بالشهر الماضي</div>
+        <div class="mom-box mod-mom-col">
+          <div class="mom-label">${momLabel}</div>
           <div class="mom-val ${momCls}">${momValText}</div>
           <div class="mom-sub">${momSub}</div>
         </div>
-        <div class="mom-box">
+        <div class="mom-box mod-mom-col">
           <div class="mom-label">نسبة التوفير</div>
           <div class="mom-val ${currIn > 0 ? savCls : ""}">${currIn > 0 ? savingsPct + "%" : "—"}</div>
-          <div class="mom-sub">${currIn > 0 ? `الباقي: ${fmtMoney(savingsAmt)}` : "أضف مدخول لحساب النسبة"}</div>
-          <div class="mom-bar"><span style="width:${barPct}%;"></span></div>
+          <div class="mom-sub">${currIn > 0 ? `الباقي ${fmtMoney(savingsAmt)}` : "بدون مدخول"}</div>
+          <div class="mom-bar mod-mom-bar"><span style="width:${barPct}%;"></span></div>
         </div>
       `;
     }
-
-    // Hook into renderAll cleanly
-    if (typeof renderAll === "function") {
-      const _origRenderAll = renderAll;
-      renderAll = function () {
-        _origRenderAll();
-        renderMoMSavingsCard();
-      };
-    }
-    renderMoMSavingsCard();
 
   
     /* ============ إشعارات الهاتف الحقيقية (Web Push - Android & iOS PWA) ============ */
@@ -11939,6 +13814,156 @@
       })();
     })();
 
+
+    /* ============ منطق منحنى آخر 7 أيام التفاعلي ============ */
+    window.__tkCurveMode = "expense";
+    window.__tkCurveSelIdx = -1;
+
+    function renderInteractive7DayCurve() {
+      const wrap = document.getElementById("st-curve-chart");
+      const pill = document.getElementById("curve-sel-pill");
+      if (!wrap || !pill) return;
+
+      const mode = window.__tkCurveMode === "income" ? "income" : "expense";
+      const isExp = mode === "expense";
+      const stroke = isExp ? "#dc2626" : "#0f766e";
+      const gradId = isExp ? "cvGradExp" : "cvGradInc";
+
+      const shortDays = ["أح", "إث", "ثل", "أر", "خم", "جم", "سب"];
+      const fullDays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+      const ptsData = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        let inc = 0, exp = 0, cnt = 0;
+        for (const t of transactions) {
+          if (t.date === ds) {
+            const amt = Number(t.amount) || 0;
+            if (t.type === "income") inc += amt;
+            else if (t.type === "expense") exp += amt;
+            if (t.type === mode) cnt++;
+          }
+        }
+        ptsData.push({
+          ds,
+          dow: d.getDay(),
+          short: shortDays[d.getDay()],
+          full: fullDays[d.getDay()],
+          inc,
+          exp,
+          val: isExp ? exp : inc,
+          cnt
+        });
+      }
+
+      // Default selection: last day with highest value, or today (index 6)
+      if (window.__tkCurveSelIdx < 0 || window.__tkCurveSelIdx > 6) {
+        let best = 6, bestVal = -1;
+        ptsData.forEach((p, idx) => {
+          if (p.val > bestVal) { bestVal = p.val; best = idx; }
+        });
+        window.__tkCurveSelIdx = bestVal > 0 ? best : 6;
+      }
+      const selIdx = window.__tkCurveSelIdx;
+      const sel = ptsData[selIdx];
+
+      pill.classList.toggle("is-exp", isExp);
+      const valStr = Number(sel.val || 0).toFixed(0);
+      const cur = typeof selectedCurrency !== "undefined" ? selectedCurrency : "MAD";
+      pill.textContent = `${sel.full}: ${valStr} ${cur}${sel.cnt > 0 ? ` • ${sel.cnt} معاملة` : ""}`;
+
+      const W = 320, H = 138;
+      const padL = 16, padR = 16, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxV = Math.max(...ptsData.map(p => p.val), 10);
+
+      const coords = ptsData.map((p, i) => ({
+        x: padL + (i / 6) * plotW,
+        y: padT + plotH - (p.val / maxV) * plotH
+      }));
+
+      // Smooth cubic bezier path
+      let lineD = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[i];
+        const p1 = coords[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(1);
+        lineD += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      const baseY = padT + plotH;
+      const areaD = `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} L ${coords[0].x.toFixed(1)} ${baseY.toFixed(1)} Z`;
+
+      const guides = [0, 0.33, 0.66, 1].map(f => {
+        const gy = (padT + f * plotH).toFixed(1);
+        return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3 4"/>`;
+      }).join("");
+
+      const pointsSvg = coords.map((c, i) => {
+        const active = i === selIdx;
+        return `<g class="cv-pt" data-cvidx="${i}">
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="16" fill="transparent"/>
+          ${active ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" fill="${stroke}" opacity="0.18"/>` : ""}
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${active ? 4.8 : 3.6}" fill="${active ? stroke : "#ffffff"}" stroke="${stroke}" stroke-width="2.2"/>
+        </g>`;
+      }).join("");
+
+      const labelsSvg = coords.map((c, i) => {
+        const active = i === selIdx;
+        return `<text class="cv-lbl ${active ? "active" : ""} ${active && isExp ? "is-exp" : ""}" data-cvidx="${i}" x="${c.x.toFixed(1)}" y="${H - 6}" text-anchor="middle">${ptsData[i].short}</text>`;
+      }).join("");
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="منحنى آخر 7 أيام">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${stroke}" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="${stroke}" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        ${guides}
+        <path d="${areaD}" fill="url(#${gradId})"/>
+        <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${pointsSvg}
+        ${labelsSvg}
+      </svg>`;
+
+      wrap.querySelectorAll("[data-cvidx]").forEach(el => {
+        el.addEventListener("click", () => {
+          window.__tkCurveSelIdx = Number(el.dataset.cvidx);
+          renderInteractive7DayCurve();
+        });
+      });
+    }
+
+    document.getElementById("curve-mode-exp")?.addEventListener("click", () => {
+      window.__tkCurveMode = "expense";
+      window.__tkCurveSelIdx = -1;
+      document.getElementById("curve-mode-exp")?.classList.add("active");
+      document.getElementById("curve-mode-inc")?.classList.remove("active");
+      renderInteractive7DayCurve();
+    });
+    document.getElementById("curve-mode-inc")?.addEventListener("click", () => {
+      window.__tkCurveMode = "income";
+      window.__tkCurveSelIdx = -1;
+      document.getElementById("curve-mode-inc")?.classList.add("active");
+      document.getElementById("curve-mode-exp")?.classList.remove("active");
+      renderInteractive7DayCurve();
+    });
+
+    if (typeof renderAll === "function") {
+      const _origRenderAllUnified = renderAll;
+      renderAll = function () {
+        _origRenderAllUnified();
+        if (typeof renderMoMSavingsCard === "function") renderMoMSavingsCard();
+        if (typeof renderInteractive7DayCurve === "function") renderInteractive7DayCurve();
+      };
+    }
+    if (typeof renderMoMSavingsCard === "function") renderMoMSavingsCard();
+    if (typeof renderInteractive7DayCurve === "function") renderInteractive7DayCurve();
   </script>
 
 </body>
