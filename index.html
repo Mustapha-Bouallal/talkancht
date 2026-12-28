@@ -7557,6 +7557,19 @@
           <span class="hub-tile-title">استيراد نسخة احتياطية</span>
         </button>
         <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" />
+
+        <!-- المزامنة السحابية (Cloudflare D1) -->
+        <button type="button" class="hub-tile" id="account-cloud-sync-btn">
+          <div class="hub-tile-top">
+            <span class="hub-tile-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </span>
+            <span class="hub-tile-count" id="account-cloud-sync-badge">D1</span>
+          </div>
+          <span class="hub-tile-title">قاعدة البيانات</span>
+        </button>
         <div id="account-backup-msg" class="account-status-msg hidden"></div>
 
         <!-- إعادة ضبط البيانات (بعرض كامل) -->
@@ -11233,7 +11246,8 @@
             </tr>
           </table>
           ${debtsSectionHtml}
-        </body>
+        
+</body>
         </html>
       `;
 
@@ -14230,6 +14244,257 @@
       });
 
       loadFromInput();
+    })();
+  </script>
+
+
+  <!-- ==================== نافذة قاعدة البيانات والمزامنة (Cloudflare D1) ==================== -->
+  <div class="modal-backdrop hidden" id="cloud-sync-modal" style="z-index:265;" role="dialog" aria-modal="true" aria-label="قاعدة البيانات والمزامنة السحابية">
+    <div class="modal-sheet" style="max-width:420px; border-radius:24px;">
+      <div class="modal-head" style="margin-bottom:12px;">
+        <h3>قاعدة البيانات (D1)</h3>
+        <button type="button" class="close-pill" id="close-cloud-sync-modal">إغلاق</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="cat-form-row" style="margin-bottom:0; flex-direction:column; align-items:stretch; gap:6px;">
+          <span class="cat-row-label">رمز المزامنة السري (SYNC_TOKEN)</span>
+          <input type="password" id="d1-sync-token-input" placeholder="ألصق رمز SYNC_TOKEN ديالك" autocomplete="off"
+                 style="width:100%; border:1px solid var(--border); border-radius:12px; padding:9px 12px; font-size:0.74rem; font-weight:600; background:var(--surface); color:var(--text); direction:ltr; text-align:left;" />
+        </div>
+
+        <div class="cat-form-row" style="margin-bottom:0;">
+          <span class="cat-row-label">مزامنة تلقائية عند كل تعديل</span>
+          <label class="switch" aria-label="تفعيل المزامنة التلقائية">
+            <input type="checkbox" id="d1-auto-sync-toggle" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div id="d1-sync-status-msg" style="font-size:0.68rem; font-weight:600; color:var(--text-muted); background:var(--surface-soft, #f3f6f4); padding:9px 12px; border-radius:12px; line-height:1.5;">
+          أدخل رمز المزامنة السري ثم اضغط «ربط» للاتصال بقاعدة البيانات Cloudflare D1.
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" id="d1-connect-btn" class="btn-primary" style="grid-column:span 2; width:100%; border:none; border-radius:14px; padding:11px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; background:var(--accent, #059669); color:#fff;">
+            حفظ وربط
+          </button>
+          <button type="button" id="d1-push-btn" style="border:1px solid var(--border); border-radius:14px; padding:10px 10px; font-size:0.71rem; font-weight:700; cursor:pointer; background:var(--surface); color:var(--text);">
+            رفع للسحابة ↑
+          </button>
+          <button type="button" id="d1-pull-btn" style="border:1px solid var(--border); border-radius:14px; padding:10px 10px; font-size:0.71rem; font-weight:700; cursor:pointer; background:var(--surface); color:var(--text);">
+            جلب من السحابة ↓
+          </button>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:2px;">
+          <span style="font-size:0.62rem; color:var(--text-muted);">كل بياناتك محفوظة ومشفرة فحسابك Cloudflare D1.</span>
+          <button type="button" id="d1-disconnect-btn" style="border:none; background:none; color:var(--danger, #dc2626); font-size:0.66rem; font-weight:700; cursor:pointer; white-space:nowrap;">فصل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============ Cloudflare D1 Personal Cloud Sync ============ */
+    (function initTalkanchtD1Sync() {
+      const API_BASE = "https://talkancht-ai.bouallalmustapha.workers.dev";
+      const TOKEN_KEY = "my_app_d1_sync_token_v1";
+      const AUTO_KEY = "my_app_d1_auto_sync_v1";
+      const SYNC_KEYS = [
+        "my_app_tasks_v2",
+        "my_app_transactions_v2",
+        "my_app_categories_v4",
+        "my_app_budget_v4",
+        "my_app_currency_v1",
+        "my_app_dual_cards_v1",
+        "my_app_transfers_v1",
+        "my_app_profile_v1",
+        "my_app_prefs_v1",
+        "my_app_recurring_v1",
+        "my_app_goals_v1",
+        "my_app_debts_v1",
+        "my_app_notifications_v1",
+        "my_app_ai_learned_v1"
+      ];
+
+      const openBtn = document.getElementById("account-cloud-sync-btn");
+      const badgeEl = document.getElementById("account-cloud-sync-badge");
+      const modal = document.getElementById("cloud-sync-modal");
+      const closeBtn = document.getElementById("close-cloud-sync-modal");
+      const tokenInput = document.getElementById("d1-sync-token-input");
+      const autoToggle = document.getElementById("d1-auto-sync-toggle");
+      const statusEl = document.getElementById("d1-sync-status-msg");
+      const connectBtn = document.getElementById("d1-connect-btn");
+      const pushBtn = document.getElementById("d1-push-btn");
+      const pullBtn = document.getElementById("d1-pull-btn");
+      const disconnectBtn = document.getElementById("d1-disconnect-btn");
+      if (!openBtn || !modal) return;
+
+      const origSetItem = Storage.prototype.setItem;
+      let syncTimer = null;
+      let isSyncing = false;
+
+      function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+      function isAutoOn() { return localStorage.getItem(AUTO_KEY) !== "0"; }
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+      function updateBadge() {
+        if (!badgeEl) return;
+        badgeEl.textContent = getToken() ? "متصل" : "D1";
+      }
+
+      function collectPayload() {
+        const data = {};
+        for (const k of SYNC_KEYS) {
+          const val = localStorage.getItem(k);
+          if (val !== null) data[k] = val;
+        }
+        return data;
+      }
+
+      function fmtTime(ts) {
+        if (!ts) return "—";
+        try {
+          const d = new Date(Number(ts));
+          return d.toLocaleTimeString("ar-MA", { hour: "2-digit", minute: "2-digit" });
+        } catch {
+          return "الآن";
+        }
+      }
+
+      async function pingDb(token) {
+        const res = await fetch(`${API_BASE}/db/ping`, {
+          method: "GET",
+          headers: { "X-Sync-Token": token }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      }
+
+      async function pushToDb(silent = false) {
+        const token = getToken();
+        if (!token || isSyncing) return;
+        isSyncing = true;
+        try {
+          const payload = collectPayload();
+          const res = await fetch(`${API_BASE}/db/push`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Sync-Token": token
+            },
+            body: JSON.stringify({ data: payload })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+          if (!silent) {
+            setStatus(`تم رفع ${data.saved || 0} أقسام بنجاح إلى D1 (الساعة ${fmtTime(data.updatedAt)}).`);
+          }
+          if (badgeEl) badgeEl.textContent = "متصل";
+        } catch (err) {
+          if (!silent) setStatus("تعذّر الرفع: " + String(err?.message || err));
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      async function pullFromDb() {
+        const token = getToken();
+        if (!token) {
+          setStatus("أدخل رمز المزامنة السري واضغط «حفظ وربط» أولاً.");
+          return;
+        }
+        try {
+          setStatus("جاري جلب البيانات من السحابة...");
+          const res = await fetch(`${API_BASE}/db/pull`, {
+            method: "GET",
+            headers: { "X-Sync-Token": token }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+          const keys = Object.keys(data.data || {});
+          if (keys.length === 0) {
+            setStatus("قاعدة البيانات فارغة حالياً. اضغط «رفع للسحابة ↑» لحفظ بياناتك فيها.");
+            return;
+          }
+          for (const k of keys) {
+            if (SYNC_KEYS.includes(k) && typeof data.data[k] === "string") {
+              origSetItem.call(localStorage, k, data.data[k]);
+            }
+          }
+          setStatus(`تم جلب ${keys.length} أقسام بنجاح! سيتم تحديث التطبيق...`);
+          setTimeout(() => location.reload(), 650);
+        } catch (err) {
+          setStatus("تعذّر الجلب: " + String(err?.message || err));
+        }
+      }
+
+      function scheduleAutoPush() {
+        if (!getToken() || !isAutoOn()) return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => pushToDb(true), 2500);
+      }
+
+      // Hook localStorage.setItem cleanly for debounced auto-sync
+      Storage.prototype.setItem = function(key, value) {
+        origSetItem.call(this, key, value);
+        if (this === localStorage && SYNC_KEYS.includes(key)) {
+          scheduleAutoPush();
+        }
+      };
+
+      openBtn.addEventListener("click", () => {
+        if (tokenInput) tokenInput.value = getToken();
+        if (autoToggle) autoToggle.checked = isAutoOn();
+        setStatus(getToken()
+          ? "متصل بقاعدة البيانات D1. يمكنك الرفع أو الجلب فالحين."
+          : "أدخل رمز المزامنة السري ثم اضغط «حفظ وربط»."
+        );
+        modal.classList.remove("hidden");
+      });
+
+      closeBtn?.addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.add("hidden");
+      });
+
+      connectBtn?.addEventListener("click", async () => {
+        const tok = String(tokenInput?.value || "").trim();
+        if (!tok) {
+          setStatus("يرجى إدخال رمز SYNC_TOKEN أولاً.");
+          return;
+        }
+        try {
+          setStatus("جاري التحقق من الاتصال...");
+          const info = await pingDb(tok);
+          origSetItem.call(localStorage, TOKEN_KEY, tok);
+          origSetItem.call(localStorage, AUTO_KEY, autoToggle?.checked ? "1" : "0");
+          updateBadge();
+          setStatus(info.count > 0
+            ? `متصل بنجاح! كاينين ${info.count} أقسام محفوظة (آخر تحديث ${fmtTime(info.updatedAt)}).`
+            : "متصل بنجاح! القاعدة جديدة — اضغط «رفع للسحابة ↑» لحفظ بياناتك الآن."
+          );
+        } catch (err) {
+          setStatus("فشل الاتصال: " + String(err?.message || err));
+        }
+      });
+
+      autoToggle?.addEventListener("change", () => {
+        origSetItem.call(localStorage, AUTO_KEY, autoToggle.checked ? "1" : "0");
+      });
+
+      pushBtn?.addEventListener("click", () => pushToDb(false));
+      pullBtn?.addEventListener("click", () => pullFromDb());
+
+      disconnectBtn?.addEventListener("click", () => {
+        localStorage.removeItem(TOKEN_KEY);
+        if (tokenInput) tokenInput.value = "";
+        updateBadge();
+        setStatus("تم فصل الربط من هذا الجهاز (بياناتك فالسحابة بقات محفوظة).");
+      });
+
+      updateBadge();
     })();
   </script>
 

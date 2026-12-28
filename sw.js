@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkancht-cache-v46";
+const CACHE_NAME = "talkancht-cache-v47";
 const CORE_ASSETS = [
   "./",
   "./index.html",
