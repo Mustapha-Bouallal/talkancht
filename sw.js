@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkancht-cache-v44";
+const CACHE_NAME = "talkancht-cache-v45";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -108,6 +108,7 @@ self.addEventListener("push", (event) => {
       lang: "ar",
       tag: "talkancht-daily-reminder",
       renotify: true,
+      vibrate: [200, 100, 200],
       data: { url: "./index.html" }
     })
   );
