@@ -6689,6 +6689,156 @@
       background: rgba(255, 255, 255, 0.16) !important;
       color: #ffffff !important;
     }
+
+    /* ============ منتقي الوقت المخصّص بتصميم تلكنشت ============ */
+    #notif-modal .modal-sheet {
+      padding: 16px 15px !important;
+      border-radius: 22px !important;
+    }
+    #notif-modal .cat-form-row {
+      background: #f8faf9 !important;
+      border: 1px solid rgba(15, 23, 42, 0.05) !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+    }
+    #notif-modal .cat-row-label {
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      color: #0f172a !important;
+    }
+    #notif-status-msg {
+      font-size: 0.65rem !important;
+      font-weight: 500 !important;
+      background: #edf7f3 !important;
+      color: #0f766e !important;
+      border: 1px solid rgba(15, 118, 110, 0.1) !important;
+      border-radius: 12px !important;
+      padding: 9px 11px !important;
+    }
+    .tk-tp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #edf7f3;
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      cursor: pointer;
+    }
+    .tk-tp-panel {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tk-tp-cols {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .tk-tp-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .tk-tp-col small {
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .tk-tp-step {
+      width: 44px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      background: #edf7f3;
+      color: #0f766e;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .tk-tp-step:active {
+      transform: scale(0.95);
+    }
+    .tk-tp-num {
+      width: 56px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8faf9;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .tk-tp-colon {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+    .tk-tp-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .tk-tp-preset {
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: #f8faf9;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 0;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .tk-tp-preset.active {
+      background: #edf7f3;
+      color: #0f766e;
+      border-color: rgba(15, 118, 110, 0.22);
+      font-weight: 700;
+    }
+    .tk-tp-save {
+      width: 100%;
+      padding: 9px !important;
+      border-radius: 12px !important;
+      font-size: 0.74rem !important;
+      font-weight: 700 !important;
+    }
+    body.dark-mode #notif-modal .cat-form-row,
+    body.dark-mode .tk-tp-panel {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark-mode #notif-modal .cat-row-label,
+    body.dark-mode .tk-tp-num {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .tk-tp-num,
+    body.dark-mode .tk-tp-preset {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
@@ -8069,9 +8219,39 @@
           </label>
         </div>
 
-        <div class="cat-form-row" style="margin-bottom:0;">
+        <div class="cat-form-row" style="margin-bottom:0; cursor:pointer;" id="tk-tp-trigger">
           <span class="cat-row-label">وقت التذكير</span>
-          <input type="time" id="notif-time-input" value="23:30" style="width:auto; padding:6px 12px; border-radius:12px; border:1px solid var(--border); background:#ffffff; color:var(--text); font-family:inherit; font-weight:800;" />
+          <input type="hidden" id="notif-time-input" value="23:30" />
+          <button type="button" class="tk-tp-pill" id="tk-tp-display" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span id="tk-tp-text">23:30</span>
+          </button>
+        </div>
+
+        <!-- منتقي الوقت المخصّص بتصميم تلكنشت -->
+        <div class="tk-tp-panel hidden" id="tk-tp-panel" role="group" aria-label="اختيار وقت التذكير">
+          <div class="tk-tp-cols" dir="ltr">
+            <div class="tk-tp-col">
+              <button type="button" class="tk-tp-step" data-tp="h" data-d="1" aria-label="زيادة الساعة">+</button>
+              <div class="tk-tp-num" id="tk-tp-hh">23</div>
+              <button type="button" class="tk-tp-step" data-tp="h" data-d="-1" aria-label="إنقاص الساعة">−</button>
+              <small>ساعة</small>
+            </div>
+            <div class="tk-tp-colon">:</div>
+            <div class="tk-tp-col">
+              <button type="button" class="tk-tp-step" data-tp="m" data-d="1" aria-label="زيادة الدقيقة">+</button>
+              <div class="tk-tp-num" id="tk-tp-mm">30</div>
+              <button type="button" class="tk-tp-step" data-tp="m" data-d="-1" aria-label="إنقاص الدقيقة">−</button>
+              <small>دقيقة</small>
+            </div>
+          </div>
+          <div class="tk-tp-presets" dir="ltr">
+            <button type="button" class="tk-tp-preset" data-preset="09:00">09:00</button>
+            <button type="button" class="tk-tp-preset" data-preset="14:00">14:00</button>
+            <button type="button" class="tk-tp-preset" data-preset="20:00">20:00</button>
+            <button type="button" class="tk-tp-preset" data-preset="23:30">23:30</button>
+          </div>
+          <button type="button" class="btn-emerald tk-tp-save" id="tk-tp-save">حفظ الوقت</button>
         </div>
 
         <div id="notif-status-msg" style="font-size:0.78rem; color:var(--muted); font-weight:700; padding:8px 10px; border-radius:12px; background:var(--surface); border:1px solid var(--border); line-height:1.45;">
@@ -13964,6 +14144,93 @@
     }
     if (typeof renderMoMSavingsCard === "function") renderMoMSavingsCard();
     if (typeof renderInteractive7DayCurve === "function") renderInteractive7DayCurve();
+
+    /* ============ منطق منتقي الوقت المخصّص وحفظه فوراً ============ */
+    (function initCustomTimePicker() {
+      const hiddenInput = document.getElementById("notif-time-input");
+      const displayBtn = document.getElementById("tk-tp-display");
+      const displayTxt = document.getElementById("tk-tp-text");
+      const triggerRow = document.getElementById("tk-tp-trigger");
+      const panel = document.getElementById("tk-tp-panel");
+      const hhEl = document.getElementById("tk-tp-hh");
+      const mmEl = document.getElementById("tk-tp-mm");
+      const saveBtn = document.getElementById("tk-tp-save");
+      if (!hiddenInput || !panel || !hhEl || !mmEl || !saveBtn) return;
+
+      let curH = 23, curM = 30;
+      const pad = (n) => String(n).padStart(2, "0");
+
+      function parseVal(v) {
+        const parts = String(v || "23:30").split(":");
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        curH = Number.isFinite(h) ? ((h % 24) + 24) % 24 : 23;
+        curM = Number.isFinite(m) ? ((m % 60) + 60) % 60 : 30;
+      }
+
+      function syncDisplay() {
+        const val = `${pad(curH)}:${pad(curM)}`;
+        hhEl.textContent = pad(curH);
+        mmEl.textContent = pad(curM);
+        if (displayTxt) displayTxt.textContent = val;
+        panel.querySelectorAll(".tk-tp-preset").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === val);
+        });
+      }
+
+      function loadFromInput() {
+        parseVal(hiddenInput.value);
+        syncDisplay();
+      }
+
+      // Observe programmatic updates to hiddenInput.value on modal open
+      document.getElementById("top-notif-btn")?.addEventListener("click", () => setTimeout(loadFromInput, 30));
+      document.getElementById("account-open-reminder")?.addEventListener("click", () => setTimeout(loadFromInput, 30));
+
+      const togglePanel = (ev) => {
+        if (ev) ev.stopPropagation();
+        loadFromInput();
+        const willOpen = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden", !willOpen);
+        if (displayBtn) displayBtn.setAttribute("aria-expanded", String(willOpen));
+      };
+      triggerRow?.addEventListener("click", togglePanel);
+      displayBtn?.addEventListener("click", togglePanel);
+
+      panel.querySelectorAll(".tk-tp-step").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const d = Number(btn.dataset.d) || 0;
+          if (btn.dataset.tp === "h") curH = (curH + d + 24) % 24;
+          else curM = (curM + d + 60) % 60;
+          syncDisplay();
+        });
+      });
+
+      panel.querySelectorAll(".tk-tp-preset").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          parseVal(btn.dataset.preset);
+          syncDisplay();
+        });
+      });
+
+      saveBtn.addEventListener("click", () => {
+        const val = `${pad(curH)}:${pad(curM)}`;
+        hiddenInput.value = val;
+        if (displayTxt) displayTxt.textContent = val;
+        hiddenInput.dispatchEvent(new Event("input", { bubbles: true }));
+        hiddenInput.dispatchEvent(new Event("change", { bubbles: true }));
+        panel.classList.add("hidden");
+        if (displayBtn) displayBtn.setAttribute("aria-expanded", "false");
+        const st = document.getElementById("notif-status-msg");
+        if (st) st.textContent = `تم حفظ وقت التذكير: ${val} يومياً.`;
+        const accLbl = document.getElementById("account-reminder-time-label");
+        if (accLbl) accLbl.textContent = val;
+      });
+
+      loadFromInput();
+    })();
   </script>
 
 </body>
