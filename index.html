@@ -15,9 +15,6 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>index</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --emerald-900: #064e3b;
@@ -6839,7 +6836,285 @@
       border-color: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
     }
+  
+    /* ============ تبويب يومي (المهام + اليوميات) ============ */
+    .myday-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #eaefec;
+      margin-bottom: 12px;
+    }
+    body.dark .myday-seg { background: rgba(255,255,255,0.08); }
+    .myday-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    .myday-seg-btn.active {
+      background: var(--surface, #fff);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .journal-entry-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .journal-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .journal-entry-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .journal-entry-date {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .journal-entry-body {
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .journal-mood-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .journal-mood-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-mood-btn.active {
+      border-color: var(--emerald-600, #059669);
+      background: rgba(5,150,105,0.10);
+      color: var(--emerald-700, #047857);
+    }
+    #journal-voice-btn.recording {
+      background: var(--danger-soft, #fee2e2);
+      color: var(--danger, #dc2626);
+      border-color: rgba(220,38,38,0.3);
+    }
+
+  
+    /* ============ توحيد الخط والأحجام عبر كامل التطبيق ============ */
+    button, input, textarea, select, option {
+      font-family: inherit;
+    }
+    .card-head h2,
+    #view-home h2,
+    #view-analytics h2,
+    #view-tasks h2,
+    #view-cards h2,
+    #view-budget h2,
+    #view-account h2,
+    #journal-pane h2 {
+      font-family: inherit;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+      letter-spacing: 0 !important;
+    }
+    #journal-pane .journal-entry-title {
+      font-size: 0.74rem !important;
+      font-weight: 700 !important;
+    }
+    #journal-pane .journal-entry-body,
+    #journal-pane input,
+    #journal-pane button,
+    #journal-modal input,
+    #journal-modal textarea,
+    #journal-modal button {
+      font-family: inherit !important;
+      font-size: 0.72rem !important;
+    }
+    #journal-pane .journal-entry-date {
+      font-size: 0.63rem !important;
+      font-weight: 500 !important;
+    }
+    #journal-pane #journal-count-pill {
+      font-size: 0.60rem !important;
+      font-weight: 600 !important;
+    }
+    .myday-seg-btn {
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+    }
+
+      /* ============ خط Cairo الموحّد للتطبيق كامل ============ */
+    :root {
+      --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+    html, body, button, input, textarea, select, option, h1, h2, h3, h4, p, span, a, label, div, td, th {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
+    }
+    .card-head h2,
+    #view-home h2,
+    #view-analytics h2,
+    #view-tasks h2,
+    #view-cards h2,
+    #view-budget h2,
+    #view-account h2,
+    #journal-pane h2 {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+    }
+    #journal-pane .journal-entry-title {
+      font-size: 0.80rem !important;
+      font-weight: 700 !important;
+    }
+    #journal-pane .journal-entry-body,
+    #journal-pane input,
+    #journal-pane button,
+    #journal-modal input,
+    #journal-modal textarea,
+    #journal-modal button {
+      font-size: 0.78rem !important;
+    }
+    #journal-pane .journal-entry-date {
+      font-size: 0.68rem !important;
+      font-weight: 500 !important;
+    }
+    .myday-seg-btn {
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+    }
+
+  
+    /* ============ تقويم عربي مخصص متناسق مع تطبيق تلكنشت ============ */
+    #tk-datepicker-modal .modal-sheet {
+      max-width: 340px;
+      border-radius: 24px;
+      padding: 16px;
+    }
+    .tk-dp-quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tk-dp-qbtn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tk-dp-qbtn.active {
+      background: rgba(5,150,105,0.10);
+      border-color: var(--emerald-600, #059669);
+      color: var(--emerald-700, #047857);
+    }
+    .tk-dp-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .tk-dp-month-lbl {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tk-dp-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.90rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tk-dp-weekdays, .tk-dp-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .tk-dp-weekdays {
+      margin-bottom: 4px;
+    }
+    .tk-dp-wd {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .tk-dp-day {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, color 0.12s;
+    }
+    .tk-dp-day.is-today {
+      background: rgba(5,150,105,0.10);
+      color: var(--emerald-700, #047857);
+      font-weight: 700;
+    }
+    .tk-dp-day.is-selected {
+      background: var(--emerald-600, #059669);
+      color: #fff;
+      font-weight: 700;
+    }
+    .tk-dp-day.is-empty {
+      pointer-events: none;
+    }
+    .tk-inc-del {
+      margin-inline-start: 4px;
+      opacity: 0.65;
+      font-size: 0.64rem;
+    }
+
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="app-shell">
@@ -6938,7 +7213,7 @@
         <!-- آخر المعاملات -->
         <section class="card">
           <div class="card-head">
-            <h2>سجل المصروف والمدخول</h2>
+            
             <button type="button" class="link-btn" id="see-all-tx">عرض الكل ←</button>
           </div>
 
@@ -7128,7 +7403,7 @@
       </section>
 
       <!-- مصادر الدخل (أعلى الأقسام دخلاً) -->
-      <section class="card" id="st-card-inc-cats">
+      <section class="card" id="st-card-inc-cats" style="display:none;">
         <div class="card-head">
           <div>
             <h2>مصادر الدخل</h2>
@@ -7164,7 +7439,7 @@
 
       <section class="card">
         <div class="card-head">
-          <h2>توزيع مصروفات هذا الشهر</h2>
+          
         </div>
         <div class="donut-wrap" id="donut-wrap"></div>
         <div class="tip-card" id="budget-tip">
@@ -7176,9 +7451,15 @@
 
     <!-- ============ 4) شاشة المهام اليومية ============ -->
     <section id="view-tasks" class="hidden" aria-label="المهام اليومية">
+      <div class="myday-seg" role="tablist" aria-label="المهام واليوميات">
+        <button type="button" class="myday-seg-btn active" id="myday-tab-tasks" role="tab" aria-selected="true">المهام</button>
+        <button type="button" class="myday-seg-btn" id="myday-tab-journal" role="tab" aria-selected="false">اليوميات</button>
+      </div>
+
+      <div id="tasks-pane">
       <section class="card">
         <div class="card-head">
-          <h2>المهام والانضباط</h2>
+          
           <span style="font-size:0.82rem; color:var(--emerald-700); font-weight:800;" id="tasks-progress-lbl">0 / 0 مكتملة</span>
         </div>
         <div class="progress-track" style="margin-bottom:12px;">
@@ -7231,6 +7512,58 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:10px;" id="tasks-full-list"></div>
       </section>
+          </div>
+
+      <div id="journal-pane" class="hidden">
+        <!-- شاشة القفل / إنشاء كلمة سر اليوميات -->
+        <section class="card" id="journal-lock-card">
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:12px 6px;">
+            <span style="width:42px; height:42px; border-radius:14px; background:rgba(15,118,110,0.10); color:#0f766e; display:inline-flex; align-items:center; justify-content:center;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <div>
+              <h2 id="journal-lock-title" style="margin:0; font-size:0.78rem; font-weight:700;">يومياتك المشفّرة</h2>
+              <p id="journal-lock-sub" style="margin:4px 0 0; font-size:0.68rem; color:var(--muted); line-height:1.5;">
+                تُشفَّر يومياتك داخل الهاتف بتقنية AES-256 قبل حفظها أو رفعها للسحابة.
+              </p>
+            </div>
+            <input type="password" id="journal-pass-input" placeholder="كلمة سر اليوميات" autocomplete="off"
+                   style="width:100%; max-width:280px; border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:0.74rem; font-weight:600; background:var(--surface); color:var(--text); text-align:center;" />
+            <div id="journal-lock-msg" style="font-size:0.66rem; font-weight:600; color:var(--danger); min-height:16px;"></div>
+            <button type="button" id="journal-unlock-btn" class="btn-primary" style="width:100%; max-width:280px; border:none; border-radius:14px; padding:11px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; background:var(--emerald-600, #059669); color:#fff;">
+              فتح اليوميات
+            </button>
+            <div id="journal-pending-ai-note" class="hidden" style="font-size:0.66rem; font-weight:600; color:#0f766e; background:rgba(15,118,110,0.08); padding:8px 10px; border-radius:10px; width:100%; max-width:280px;"></div>
+          </div>
+        </section>
+
+        <!-- شاشة اليوميات المفتوحة -->
+        <div id="journal-unlocked-wrap" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <section class="card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:30px; height:30px; border-radius:10px; background:rgba(15,118,110,0.10); color:#0f766e; display:inline-flex; align-items:center; justify-content:center;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </span>
+                <span id="journal-count-pill" style="font-size:0.60rem; font-weight:600; padding:2px 8px; border-radius:999px; background:rgba(15,118,110,0.10); color:#0f766e;">0</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" id="journal-lock-btn" style="border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:10px; padding:5px 9px; font-size:0.66rem; font-weight:700; cursor:pointer;">قفل</button>
+                <button type="button" id="journal-new-btn" style="border:none; background:var(--emerald-600, #059669); color:#fff; border-radius:10px; padding:6px 11px; font-size:0.68rem; font-weight:700; cursor:pointer;">+ يومية</button>
+              </div>
+            </div>
+            <input type="search" id="journal-search-input" placeholder="ابحث في يومياتك..."
+                   style="width:100%; border:1px solid var(--border); border-radius:12px; padding:9px 12px; font-size:0.72rem; font-weight:500; background:var(--surface); color:var(--text); margin-bottom:10px;" />
+            <div id="journal-entries-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </section>
+        </div>
+      </div>
     </section>
 
     <!-- ============ 5) البطاقات ============ -->
@@ -7398,10 +7731,10 @@
         </button>
       </div>
 
-      <div style="font-size:0.82rem; font-weight:800; color:var(--muted); margin:6px 4px 10px;">إعدادات التطبيق</div>
+      <div style="display:none; font-size:0.82rem; font-weight:800; color:var(--muted); margin:6px 4px 10px;">إعدادات التطبيق</div>
       <div class="profile-hub-grid" style="margin-bottom:14px;">
         <!-- العملة -->
-        <div class="hub-tile" style="cursor:default;">
+        <div class="hub-tile" style="display:none; cursor:default;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7459,7 +7792,7 @@
         </div>
 
         <!-- اللغة -->
-        <div class="hub-tile" id="account-lang-tile" style="cursor:default;">
+        <div class="hub-tile" id="account-lang-tile" style="display:none; cursor:default;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7495,7 +7828,7 @@
         </div>
 
         <!-- تحميل التقرير -->
-        <button type="button" class="hub-tile" id="account-open-report">
+        <button type="button" class="hub-tile" id="account-open-report" style="display:none;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7528,7 +7861,7 @@
         </div>
 
         <!-- نسخة احتياطية -->
-        <button type="button" class="hub-tile" id="account-export-backup">
+        <button type="button" class="hub-tile" id="account-export-backup" style="display:none;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7543,7 +7876,7 @@
         </button>
 
         <!-- استيراد نسخة احتياطية -->
-        <button type="button" class="hub-tile" id="account-import-backup">
+        <button type="button" class="hub-tile" id="account-import-backup" style="display:none;">
           <div class="hub-tile-top">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7559,16 +7892,16 @@
         <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" />
 
         <!-- المزامنة السحابية (Cloudflare D1) -->
-        <button type="button" class="hub-tile" id="account-cloud-sync-btn">
-          <div class="hub-tile-top">
+        <button type="button" class="hub-tile" id="account-cloud-sync-btn" style="grid-column:span 2; flex-direction:row; align-items:center; justify-content:space-between; padding:12px 14px;">
+          <div style="display:flex; align-items:center; gap:10px;">
             <span class="hub-tile-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
               </svg>
             </span>
-            <span class="hub-tile-count" id="account-cloud-sync-badge">D1</span>
+            <span class="hub-tile-title">قاعدة البيانات</span>
           </div>
-          <span class="hub-tile-title">قاعدة البيانات</span>
+          <span class="hub-tile-count" id="account-cloud-sync-badge">D1</span>
         </button>
         <div id="account-backup-msg" class="account-status-msg hidden"></div>
 
@@ -7590,7 +7923,7 @@
         </button>
       </div>
 
-      <div style="text-align:center; font-size:0.75rem; color:var(--muted); font-weight:700; margin-top:6px;">
+      <div style="display:none; text-align:center; font-size:0.75rem; color:var(--muted); font-weight:700; margin-top:6px;">
         تطبيق تلكنشت • البيانات محفوظة محلياً على جهازك
       </div>
     </section>
@@ -7630,15 +7963,15 @@
         <span>المهام</span>
       </button>
 
-      <button type="button" class="qa-btn" id="qa-cats">
-        <div class="qa-icon cats">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
+      <button type="button" class="qa-btn" id="qa-journal">
+        <div class="qa-icon" style="background:rgba(15,118,110,0.10); color:#0f766e;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M9 8h6M9 12h4"/>
           </svg>
         </div>
-        <span>التصنيفات</span>
+        <span>يومية جديدة</span>
       </button>
     </div>
   </div>
@@ -7679,11 +8012,12 @@
     </button>
 
     <button type="button" class="bnav-btn" data-tab="tasks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 11l3 3L22 4"/>
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M9 10.5l2 2 4-4"/>
       </svg>
-      <span>المهام</span>
+      <span>يومي</span>
     </button>
   </nav>
 
@@ -7744,6 +8078,13 @@
               <button type="button" class="inc-src-pill" data-inc-src="تجارة">🛒 تجارة</button>
               <button type="button" class="inc-src-pill" data-inc-src="هدية">🎁 هدية</button>
               <button type="button" class="inc-src-pill" data-inc-src="أخرى">💰 أخرى</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:7px; align-items:center;" id="m-inc-add-wrap">
+              <button type="button" id="m-inc-add-toggle" style="border:1px dashed var(--emerald-600, #059669); background:rgba(5,150,105,0.06); color:var(--emerald-700, #047857); border-radius:999px; padding:5px 11px; font-size:0.68rem; font-weight:700; cursor:pointer;">+ إضافة مصدر دخل</button>
+              <div id="m-inc-add-form" class="hidden" style="display:flex; gap:6px; flex:1; align-items:center;">
+                <input type="text" id="m-inc-new-name" placeholder="اسم المصدر (مثلاً: إيجار)" style="flex:1; border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-size:0.70rem; font-weight:600; background:var(--surface); color:var(--text);" />
+                <button type="button" id="m-inc-save-new" style="border:none; background:var(--emerald-600, #059669); color:#fff; border-radius:10px; padding:6px 11px; font-size:0.68rem; font-weight:700; cursor:pointer;">إضافة</button>
+              </div>
             </div>
           </div>
 
@@ -8985,7 +9326,7 @@
     }
 
     document.getElementById("m-open-cats-btn").addEventListener("click", openCatsModal);
-    document.getElementById("qa-cats").addEventListener("click", () => {
+    document.getElementById("qa-cats")?.addEventListener("click", () => {
       closeFabMenu();
       openCatsModal();
     });
@@ -9479,7 +9820,9 @@
         document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         selectedPeriod = btn.getAttribute("data-period");
+        window.__stDonutSelIdx = 0;
         renderAnalytics();
+        if (typeof renderDetailedStatistics === "function") renderDetailedStatistics();
       });
     });
 
@@ -11015,6 +11358,13 @@
       saveJSON(KEY_DUAL_CARDS, dualCards);
       saveJSON(KEY_TRANSFERS, cardTransfers);
       saveJSON(KEY_BUDGET, monthlyBudget);
+      if (typeof debtsList !== "undefined") { debtsList = []; saveJSON(KEY_DEBTS, debtsList); }
+      if (typeof goalsList !== "undefined") { goalsList = []; saveJSON(KEY_GOALS, goalsList); }
+      if (typeof recurringList !== "undefined") { recurringList = []; saveJSON(KEY_RECURRING, recurringList); }
+      localStorage.removeItem("my_app_journal_v1");
+      if (typeof renderDebtsList === "function") renderDebtsList();
+      if (typeof renderGoalsList === "function") renderGoalsList();
+      if (typeof updateHubCounts === "function") updateHubCounts();
       lbl.textContent = "تم المسح ✓";
       renderCategoryControls();
       renderAll();
@@ -11799,9 +12149,13 @@
         renderPinDots();
         if (enteredPin.length === targetPin.length) {
           if (enteredPin === targetPin) {
+            window.__talkanchtUnlockedPin = enteredPin;
             setPinUnlocked(true);
             pinOverlay.classList.add("hidden");
             enteredPin = "";
+            if (typeof window.talkanchtTryAutoUnlockJournal === "function") {
+              window.talkanchtTryAutoUnlockJournal(window.__talkanchtUnlockedPin);
+            }
           } else {
             pinErrEl.textContent = "الرمز السري غير صحيح";
             pinDotsWrap.classList.remove("shake");
@@ -12907,32 +13261,83 @@
       return "normal";
     }
 
-    function buildDonutSvg(entries, total, colors) {
-      const size = 128, r = 46, cx = 64, cy = 64, strokeW = 16;
+    function buildDonutSvg(entries, total, colors, selectedIdx) {
+      const size = 132, r = 46, cx = 66, cy = 66, strokeW = 16;
       const circ = 2 * Math.PI * r;
       if (!entries.length || total <= 0) {
-        return `<svg viewBox="0 0 ${size} ${size}" style="width:128px; height:128px;">
+        return `<svg viewBox="0 0 ${size} ${size}" style="width:132px; height:132px;">
           <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${strokeW}"/>
-        </svg>`;
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">0%</text>
+        </svg>
+        <div style="margin-top:6px; font-size:0.68rem; color:var(--muted); font-weight:600; text-align:center;">لا توجد معاملات في هذه الفترة</div>`;
       }
+      const selIdx = Math.min(Math.max(0, Number(selectedIdx) || 0), entries.length - 1);
       let offset = 0;
       const segs = entries.map(([, val], idx) => {
         const frac = val / total;
         const dash = frac * circ;
-        const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[idx % colors.length]}" stroke-width="${strokeW}" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+        const isSel = idx === selIdx;
+        const sw = isSel ? strokeW + 3 : strokeW;
+        const op = isSel ? 1 : 0.82;
+        const seg = `<circle data-donut-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[idx % colors.length]}" stroke-width="${sw}" stroke-opacity="${op}" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" style="cursor:pointer; transition:stroke-width 0.16s, stroke-opacity 0.16s;"/>`;
         offset += dash;
         return seg;
       }).join("");
-      const topPct = Math.round((entries[0][1] / total) * 100);
-      return `<svg viewBox="0 0 ${size} ${size}" style="width:128px; height:128px;">
+
+      const [selName, selVal] = entries[selIdx];
+      const selColor = colors[selIdx % colors.length];
+      const selPct = Math.round((selVal / total) * 100);
+      const curLabel = (typeof currency !== "undefined" && currency) ? currency : "MAD";
+
+      const legendDots = entries.slice(0, 6).map(([name, val], idx) => {
+        const pct = Math.round((val / total) * 100);
+        const col = colors[idx % colors.length];
+        const isSel = idx === selIdx;
+        return `<button type="button" data-donut-idx="${idx}" style="border:1px solid ${isSel ? col : "var(--border)"}; background:${isSel ? "rgba(15,23,42,0.04)" : "var(--surface)"}; color:var(--text); border-radius:999px; padding:3px 8px; font-size:0.64rem; font-weight:${isSel ? 700 : 600}; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+          <span style="width:7px; height:7px; border-radius:50%; background:${col}; display:inline-block;"></span>
+          <span>${name} ${pct}%</span>
+        </button>`;
+      }).join("");
+
+      return `<svg viewBox="0 0 ${size} ${size}" style="width:132px; height:132px;">
         ${segs}
-        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="var(--text)">${topPct}%</text>
-      </svg>`;
+        <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">${selPct}%</text>
+        <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--muted)">${String(selName).slice(0, 10)}</text>
+      </svg>
+      <div id="st-donut-active-pill" style="margin-top:6px; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--surface-soft, #f3f6f4); font-size:0.68rem; font-weight:700; color:var(--text);">
+        <span style="width:8px; height:8px; border-radius:50%; background:${selColor}; display:inline-block;"></span>
+        <span>${selName}:</span>
+        <span style="direction:ltr;">${selVal.toFixed(2)} ${curLabel}</span>
+        <span style="color:var(--muted);">(${selPct}%)</span>
+      </div>
+      <div style="margin-top:7px; display:flex; flex-wrap:wrap; justify-content:center; gap:5px;">${legendDots}</div>`;
+    }
+
+    function filterTxBySelectedPeriod(list) {
+      const p = (typeof selectedPeriod !== "undefined" && selectedPeriod) ? selectedPeriod : "month";
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const todayStr = iso(now);
+      const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const yestStr = iso(yest);
+      const weekAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+      const weekStart = iso(weekAgo);
+      const monthPrefix = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+
+      return list.filter((t) => {
+        const dStr = String(t.date || "").slice(0, 10);
+        if (p === "today") return dStr === todayStr;
+        if (p === "yesterday") return dStr === yestStr;
+        if (p === "week") return dStr >= weekStart && dStr <= todayStr;
+        return dStr.startsWith(monthPrefix);
+      });
     }
 
     function renderDetailedStatistics() {
       if (!document.getElementById("st-card-summary")) return;
-      const allTx = Array.isArray(transactions) ? transactions : [];
+      const rawTx = Array.isArray(transactions) ? transactions : [];
+      const allTx = filterTxBySelectedPeriod(rawTx);
       const sumExp = allTx.filter((t) => t.type === "expense").reduce((s, t) => s + (Number(t.amount) || 0), 0);
       const sumInc = allTx.filter((t) => t.type === "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
       const net = sumInc - sumExp;
@@ -12979,7 +13384,16 @@
         ? ["#059669", "#10b981", "#34d399", "#0d9488", "#047857"]
         : ["#f59e0b", "#e11d48", "#059669", "#3b82f6", "#8b5cf6", "#ec4899"];
       const donutWrap = document.getElementById("st-summary-donut");
-      if (donutWrap) donutWrap.innerHTML = buildDonutSvg(dEntries, dTotal, palette);
+      if (donutWrap) {
+        donutWrap.innerHTML = buildDonutSvg(dEntries, dTotal, palette, window.__stDonutSelIdx || 0);
+        donutWrap.querySelectorAll("[data-donut-idx]").forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            window.__stDonutSelIdx = Number(el.getAttribute("data-donut-idx")) || 0;
+            renderDetailedStatistics();
+          });
+        });
+      }
 
       // الأولويات
       setTxt("st-prio-essential", prioTotals.essential.toFixed(2));
@@ -13600,6 +14014,55 @@
             }
             const rLabel = rep === "daily" ? "يومي" : rep === "weekly" ? "أسبوعي" : "مرة واحدة";
             details.push(`✅ ${tText} (${rLabel})`);
+          } else if (act.type === "add_journal" && (act.content || act.text || act.title)) {
+            if (typeof window.talkanchtJournalAddFromAI === "function") {
+              const jTitle = String(act.title || "").trim() || "يومية جديدة";
+              const jUnlocked = typeof window.talkanchtJournalIsUnlocked === "function" && window.talkanchtJournalIsUnlocked();
+              window.talkanchtJournalAddFromAI({
+                title: jTitle,
+                content: String(act.content || act.text || "").trim(),
+                mood: String(act.mood || "neutral"),
+                date: /^\d{4}-\d{2}-\d{2}$/.test(String(act.date || "")) ? String(act.date) : undefined
+              });
+              details.push(jUnlocked
+                ? `📓 تم حفظ اليومية المشفرة: ${jTitle}`
+                : `🔐 اليوميات مقفولة — افتحها بكلمة السر باش تتحفظ مشفرة`
+              );
+            }
+          } else if (act.type === "add_debt" && act.person && Number(act.amount) > 0) {
+            const person = String(act.person).trim();
+            const amount = Number(act.amount);
+            const kind = act.kind === "i_owe" ? "i_owe" : "owed_to_me";
+            if (typeof debtsList !== "undefined" && Array.isArray(debtsList)) {
+              debtsList.unshift({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                person,
+                amount,
+                phone: String(act.phone || "").trim(),
+                kind,
+                settled: false
+              });
+              saveJSON(KEY_DEBTS, debtsList);
+              if (typeof renderDebtsList === "function") renderDebtsList();
+              if (typeof updateHubCounts === "function") updateHubCounts();
+              details.push(`🤝 دين ${kind === "i_owe" ? "عليّ" : "لي عند"} ${person}: ${amount}`);
+            }
+          } else if (act.type === "add_goal" && act.title && Number(act.target) > 0) {
+            const title = String(act.title).trim();
+            const target = Number(act.target);
+            const saved = Math.max(0, Number(act.saved) || 0);
+            if (typeof goalsList !== "undefined" && Array.isArray(goalsList)) {
+              goalsList.unshift({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                title,
+                target,
+                saved
+              });
+              saveJSON(KEY_GOALS, goalsList);
+              if (typeof renderGoalsList === "function") renderGoalsList();
+              if (typeof updateHubCounts === "function") updateHubCounts();
+              details.push(`🎯 هدف جديد: ${title} (${target})`);
+            }
           }
         }
 
@@ -13624,9 +14087,15 @@
           chatList.scrollTop = chatList.scrollHeight;
 
           try {
+            const syncTok = localStorage.getItem("my_app_d1_sync_token_v1") || "";
+            if (!syncTok) {
+              typing.remove();
+              appendMsg("يرجى ربط رمز المزامنة السري (SYNC_TOKEN) من الحساب ← قاعدة البيانات أولاً.", "bot");
+              return;
+            }
             const resp = await fetch(AI_PROXY_URL, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", "X-Sync-Token": syncTok },
               body: JSON.stringify({
                 message: msg,
                 context: buildAIContext(),
@@ -13899,9 +14368,10 @@
       async function syncSubscriptionToWorker(sub, enabled = true) {
         const reminderTime = (timeEl && timeEl.value) || (typeof appPrefs !== "undefined" && appPrefs.reminderTime) || "23:30";
         const tzOffsetMinutes = new Date().getTimezoneOffset();
+        const syncTok = localStorage.getItem("my_app_d1_sync_token_v1") || "";
         const res = await fetch(`${PUSH_BASE_URL}/push/subscribe`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "X-Sync-Token": syncTok },
           body: JSON.stringify({
             subscription: sub.toJSON(),
             reminderTime,
@@ -13979,9 +14449,10 @@
             setStatus("ضغط الأول على «تفعيل إشعارات الهاتف» باش توصلك التجربة.");
             return;
           }
+          const syncTok = localStorage.getItem("my_app_d1_sync_token_v1") || "";
           const res = await fetch(`${PUSH_BASE_URL}/push/test`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-Sync-Token": syncTok },
             body: JSON.stringify({ subscription: sub.toJSON() })
           });
           const data = await res.json().catch(() => ({}));
@@ -14315,7 +14786,9 @@
         "my_app_goals_v1",
         "my_app_debts_v1",
         "my_app_notifications_v1",
-        "my_app_ai_learned_v1"
+        "my_app_ai_learned_v1",
+        "my_app_journal_v1",
+        "my_app_income_sources_v1"
       ];
 
       const openBtn = document.getElementById("account-cloud-sync-btn");
@@ -14388,6 +14861,7 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+          if (data.updatedAt) origSetItem.call(localStorage, "my_app_d1_last_ts_v1", String(data.updatedAt));
           if (!silent) {
             setStatus(`تم رفع ${data.saved || 0} أقسام بنجاح إلى D1 (الساعة ${fmtTime(data.updatedAt)}).`);
           }
@@ -14423,6 +14897,7 @@
               origSetItem.call(localStorage, k, data.data[k]);
             }
           }
+          if (data.updatedAt) origSetItem.call(localStorage, "my_app_d1_last_ts_v1", String(data.updatedAt));
           setStatus(`تم جلب ${keys.length} أقسام بنجاح! سيتم تحديث التطبيق...`);
           setTimeout(() => location.reload(), 650);
         } catch (err) {
@@ -14495,6 +14970,701 @@
       });
 
       updateBadge();
+      // Smart Auto-Pull on app open if cloud has newer data
+      (async function autoPullIfNewer() {
+        const tok = getToken();
+        if (!tok || !isAutoOn()) return;
+        try {
+          const info = await pingDb(tok);
+          const localTs = Number(localStorage.getItem("my_app_d1_last_ts_v1") || 0);
+          if (info.updatedAt && info.updatedAt > localTs + 2000) {
+            const res = await fetch(`${API_BASE}/db/pull`, {
+              method: "GET",
+              headers: { "X-Sync-Token": tok }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok && data.data) {
+              const keys = Object.keys(data.data);
+              for (const k of keys) {
+                if (SYNC_KEYS.includes(k) && typeof data.data[k] === "string") {
+                  origSetItem.call(localStorage, k, data.data[k]);
+                }
+              }
+              if (data.updatedAt) origSetItem.call(localStorage, "my_app_d1_last_ts_v1", String(data.updatedAt));
+              if (keys.length > 0 && !sessionStorage.getItem("talkancht_autopulled_once")) {
+                sessionStorage.setItem("talkancht_autopulled_once", "1");
+                location.reload();
+              }
+            }
+          }
+        } catch {}
+      })();
+    })();
+  </script>
+
+
+  <!-- ==================== نافذة كتابة يومية مشفّرة ==================== -->
+  <div class="modal-backdrop hidden" id="journal-modal" style="z-index:270;" role="dialog" aria-modal="true" aria-label="يومية جديدة">
+    <div class="modal-sheet" style="max-width:440px; border-radius:24px;">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <h3 id="journal-modal-title">يومية جديدة</h3>
+        <button type="button" class="close-pill" id="close-journal-modal">إغلاق</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <div style="display:grid; grid-template-columns:1fr 126px; gap:8px;">
+          <input type="text" id="journal-entry-title-input" placeholder="عنوان اليومية (اختياري)"
+                 style="width:100%; border:1px solid var(--border); border-radius:12px; padding:9px 11px; font-size:0.72rem; font-weight:600; background:var(--surface); color:var(--text);" />
+          <input type="date" id="journal-entry-date-input"
+                 style="width:100%; border:1px solid var(--border); border-radius:12px; padding:8px 8px; font-size:0.68rem; font-weight:600; background:var(--surface); color:var(--text); direction:ltr;" />
+        </div>
+
+        <div class="journal-mood-row" id="journal-mood-row">
+          <button type="button" class="journal-mood-btn active" data-mood="happy">😊 سعيد</button>
+          <button type="button" class="journal-mood-btn" data-mood="calm">😌 هادئ</button>
+          <button type="button" class="journal-mood-btn" data-mood="neutral">😐 عادي</button>
+          <button type="button" class="journal-mood-btn" data-mood="tired">😓 متعب</button>
+          <button type="button" class="journal-mood-btn" data-mood="sad">😔 حزين</button>
+        </div>
+
+        <textarea id="journal-entry-body-input" rows="5" placeholder="اكتب يوميتك أو اضغط زر الميكروفون للتسجيل بالصوت..."
+                  style="width:100%; border:1px solid var(--border); border-radius:14px; padding:10px 12px; font-family:inherit; font-size:0.74rem; font-weight:500; line-height:1.6; background:var(--surface); color:var(--text); resize:vertical;"></textarea>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" id="journal-voice-btn" style="display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:12px; padding:8px 12px; font-family:inherit; font-size:0.70rem; font-weight:700; cursor:pointer;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            <span id="journal-voice-label">كتابة بالصوت</span>
+          </button>
+
+          <button type="button" id="journal-save-btn" class="btn-primary" style="flex:1; border:none; border-radius:14px; padding:10px 14px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer; background:var(--emerald-600, #059669); color:#fff;">
+            حفظ اليومية مشفّرة
+          </button>
+        </div>
+        <div id="journal-modal-msg" style="font-size:0.65rem; font-weight:600; color:var(--muted); min-height:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============ Encrypted Daily Journal (AES-GCM 256-bit + Voice + AI) ============ */
+    (function initTalkanchtJournal() {
+      const JOURNAL_KEY = "my_app_journal_v1";
+      const MOOD_MAP = {
+        happy: "😊 سعيد",
+        calm: "😌 هادئ",
+        neutral: "😐 عادي",
+        tired: "😓 متعب",
+        sad: "😔 حزين"
+      };
+
+      const tabTasksBtn = document.getElementById("myday-tab-tasks");
+      const tabJournalBtn = document.getElementById("myday-tab-journal");
+      const tasksPane = document.getElementById("tasks-pane");
+      const journalPane = document.getElementById("journal-pane");
+
+      const lockCard = document.getElementById("journal-lock-card");
+      const lockTitle = document.getElementById("journal-lock-title");
+      const lockSub = document.getElementById("journal-lock-sub");
+      const passInput = document.getElementById("journal-pass-input");
+      const lockMsg = document.getElementById("journal-lock-msg");
+      const unlockBtn = document.getElementById("journal-unlock-btn");
+      const pendingNote = document.getElementById("journal-pending-ai-note");
+
+      const unlockedWrap = document.getElementById("journal-unlocked-wrap");
+      const countPill = document.getElementById("journal-count-pill");
+      const lockBtn = document.getElementById("journal-lock-btn");
+      const newBtn = document.getElementById("journal-new-btn");
+      const searchInput = document.getElementById("journal-search-input");
+      const listEl = document.getElementById("journal-entries-list");
+
+      const modal = document.getElementById("journal-modal");
+      const modalTitle = document.getElementById("journal-modal-title");
+      const closeModalBtn = document.getElementById("close-journal-modal");
+      const titleInput = document.getElementById("journal-entry-title-input");
+      const dateInput = document.getElementById("journal-entry-date-input");
+      const bodyInput = document.getElementById("journal-entry-body-input");
+      const moodRow = document.getElementById("journal-mood-row");
+      const voiceBtn = document.getElementById("journal-voice-btn");
+      const voiceLabel = document.getElementById("journal-voice-label");
+      const saveBtn = document.getElementById("journal-save-btn");
+      const modalMsg = document.getElementById("journal-modal-msg");
+      const qaJournalBtn = document.getElementById("qa-journal");
+
+      if (!tabTasksBtn || !tabJournalBtn || !modal) return;
+
+      let sessionKey = null;
+      let sessionSalt = null;
+      let entries = [];
+      let editingId = null;
+      let selectedMood = "happy";
+      let openEditorAfterUnlock = false;
+      let pendingAiEntries = [];
+      let recognition = null;
+      let isRecording = false;
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function b64(bytes) {
+        let s = "";
+        const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]);
+        return btoa(s);
+      }
+
+      function unb64(str) {
+        const bin = atob(str);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      async function deriveAesKey(password, saltBytes) {
+        const enc = new TextEncoder();
+        const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: saltBytes, iterations: 100000, hash: "SHA-256" },
+          keyMat,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptEntries(aesKey, saltBytes, dataArr) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const plaintext = new TextEncoder().encode(JSON.stringify(dataArr));
+        const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, plaintext);
+        return JSON.stringify({
+          v: 1,
+          s: b64(saltBytes),
+          iv: b64(iv),
+          ct: b64(new Uint8Array(cipher))
+        });
+      }
+
+      async function decryptEntries(password, rawStr) {
+        const obj = JSON.parse(rawStr);
+        const saltBytes = unb64(obj.s);
+        const iv = unb64(obj.iv);
+        const ct = unb64(obj.ct);
+        const aesKey = await deriveAesKey(password, saltBytes);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+        const arr = JSON.parse(new TextDecoder().decode(plainBuf));
+        return { aesKey, saltBytes, arr: Array.isArray(arr) ? arr : [] };
+      }
+
+      async function persistEncrypted() {
+        if (!sessionKey || !sessionSalt) return;
+        const packed = await encryptEntries(sessionKey, sessionSalt, entries);
+        localStorage.setItem(JOURNAL_KEY, packed);
+      }
+
+      function switchSubTab(which) {
+        const isJournal = which === "journal";
+        tabTasksBtn.classList.toggle("active", !isJournal);
+        tabTasksBtn.setAttribute("aria-selected", String(!isJournal));
+        tabJournalBtn.classList.toggle("active", isJournal);
+        tabJournalBtn.setAttribute("aria-selected", String(isJournal));
+        tasksPane?.classList.toggle("hidden", isJournal);
+        journalPane?.classList.toggle("hidden", !isJournal);
+        if (isJournal) refreshLockState();
+      }
+
+      function refreshLockState() {
+        const hasExisting = !!localStorage.getItem(JOURNAL_KEY);
+        if (sessionKey) {
+          lockCard?.classList.add("hidden");
+          unlockedWrap?.classList.remove("hidden");
+          renderEntries();
+        } else {
+          lockCard?.classList.remove("hidden");
+          unlockedWrap?.classList.add("hidden");
+          if (lockTitle) lockTitle.textContent = hasExisting ? "يومياتك مقفولة" : "إنشاء كلمة سر اليوميات";
+          if (lockSub) lockSub.textContent = hasExisting
+            ? "أدخل كلمة السر لفك تشفير يومياتك داخل الهاتف."
+            : "اختر كلمة سر قوية. تُشفَّر يومياتك بتقنية AES-256 قبل حفظها أو رفعها لـ D1.";
+          if (unlockBtn) unlockBtn.textContent = hasExisting ? "فتح اليوميات" : "تأكيد وإنشاء";
+          if (pendingNote) {
+            if (pendingAiEntries.length > 0) {
+              pendingNote.textContent = `عندك ${pendingAiEntries.length} يومية من المساعد الذكي كتسناك تدخل كلمة السر باش تتحفظ مشفّرة.`;
+              pendingNote.classList.remove("hidden");
+            } else {
+              pendingNote.classList.add("hidden");
+            }
+          }
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function renderEntries() {
+        if (!listEl) return;
+        const q = String(searchInput?.value || "").trim().toLowerCase();
+        const filtered = entries
+          .slice()
+          .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || Number(b.createdAt || 0) - Number(a.createdAt || 0))
+          .filter((e) => !q || String(e.title || "").toLowerCase().includes(q) || String(e.content || "").toLowerCase().includes(q));
+
+        if (countPill) countPill.textContent = String(entries.length);
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; padding:18px 8px; font-size:0.70rem; color:var(--muted);">
+            ${q ? "ما كايناش يومية مطابقة للبحث." : "مازال ما كتبتيش حتى يومية — اضغط «+ يومية» أو قول للمساعد الذكي يكتبها ليك."}
+          </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((e) => `
+          <article class="journal-entry-card">
+            <div class="journal-entry-head">
+              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                <span style="font-size:0.78rem;">${(MOOD_MAP[e.mood] || "😊").split(" ")[0]}</span>
+                <span class="journal-entry-title">${escapeHtml(e.title || "يومية بدون عنوان")}</span>
+              </div>
+              <span class="journal-entry-date">${escapeHtml(e.date || "")}</span>
+            </div>
+            <div class="journal-entry-body">${escapeHtml(e.content || "")}</div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:2px;">
+              <button type="button" data-jedit="${e.id}" style="border:none; background:rgba(15,118,110,0.08); color:#0f766e; border-radius:8px; padding:4px 9px; font-size:0.64rem; font-weight:700; cursor:pointer;">تعديل</button>
+              <button type="button" data-jdel="${e.id}" style="border:none; background:var(--danger-soft, #fee2e2); color:var(--danger, #dc2626); border-radius:8px; padding:4px 9px; font-size:0.64rem; font-weight:700; cursor:pointer;">حذف</button>
+            </div>
+          </article>
+        `).join("");
+
+        listEl.querySelectorAll("[data-jedit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = entries.find((x) => String(x.id) === btn.getAttribute("data-jedit"));
+            if (item) openEditor(item);
+          });
+        });
+        listEl.querySelectorAll("[data-jdel]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-jdel");
+            entries = entries.filter((x) => String(x.id) !== id);
+            await persistEncrypted();
+            renderEntries();
+          });
+        });
+      }
+
+      function setMoodUI(mood) {
+        selectedMood = MOOD_MAP[mood] ? mood : "happy";
+        moodRow?.querySelectorAll(".journal-mood-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-mood") === selectedMood);
+        });
+      }
+
+      function openEditor(entry = null) {
+        if (!sessionKey) {
+          openEditorAfterUnlock = true;
+          if (typeof switchTab === "function") switchTab("tasks");
+          switchSubTab("journal");
+          passInput?.focus();
+          return;
+        }
+        editingId = entry ? entry.id : null;
+        if (modalTitle) modalTitle.textContent = entry ? "تعديل اليومية" : "يومية جديدة";
+        if (titleInput) titleInput.value = entry ? (entry.title || "") : "";
+        if (dateInput) dateInput.value = entry ? (entry.date || todayISO()) : todayISO();
+        if (bodyInput) bodyInput.value = entry ? (entry.content || "") : "";
+        setMoodUI(entry ? entry.mood : "happy");
+        if (modalMsg) modalMsg.textContent = "";
+        modal.classList.remove("hidden");
+      }
+
+      function stopVoice() {
+        if (recognition && isRecording) {
+          try { recognition.stop(); } catch {}
+        }
+        isRecording = false;
+        voiceBtn?.classList.remove("recording");
+        if (voiceLabel) voiceLabel.textContent = "كتابة بالصوت";
+      }
+
+      voiceBtn?.addEventListener("click", () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          if (modalMsg) modalMsg.textContent = "المتصفح ما كيدعمش الإملاء الصوتي هنا.";
+          return;
+        }
+        if (isRecording) {
+          stopVoice();
+          return;
+        }
+        recognition = new SR();
+        recognition.lang = "ar-MA";
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.onresult = (event) => {
+          let chunk = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) chunk += event.results[i][0].transcript + " ";
+          }
+          if (chunk.trim() && bodyInput) {
+            bodyInput.value = (bodyInput.value ? bodyInput.value.trimEnd() + " " : "") + chunk.trim();
+          }
+        };
+        recognition.onerror = () => stopVoice();
+        recognition.onend = () => stopVoice();
+        try {
+          recognition.start();
+          isRecording = true;
+          voiceBtn.classList.add("recording");
+          if (voiceLabel) voiceLabel.textContent = "جاري التسجيل... (اضغط للإيقاف)";
+          if (modalMsg) modalMsg.textContent = "";
+        } catch {
+          stopVoice();
+        }
+      });
+
+      unlockBtn?.addEventListener("click", async () => {
+        const pw = String(passInput?.value || "");
+        if (pw.length < 4) {
+          if (lockMsg) lockMsg.textContent = "اختر كلمة سر فيها 4 حروف أو أكثر.";
+          return;
+        }
+        if (lockMsg) lockMsg.textContent = "";
+        const raw = localStorage.getItem(JOURNAL_KEY);
+        try {
+          if (!raw) {
+            sessionSalt = crypto.getRandomValues(new Uint8Array(16));
+            sessionKey = await deriveAesKey(pw, sessionSalt);
+            entries = [];
+            await persistEncrypted();
+          } else {
+            const dec = await decryptEntries(pw, raw);
+            sessionKey = dec.aesKey;
+            sessionSalt = dec.saltBytes;
+            entries = dec.arr;
+          }
+          if (passInput) passInput.value = "";
+          if (pendingAiEntries.length > 0) {
+            entries.push(...pendingAiEntries);
+            pendingAiEntries = [];
+            await persistEncrypted();
+          }
+          refreshLockState();
+          if (openEditorAfterUnlock) {
+            openEditorAfterUnlock = false;
+            openEditor(null);
+          }
+        } catch {
+          sessionKey = null;
+          if (lockMsg) lockMsg.textContent = "كلمة السر غير صحيحة — حاول مرة أخرى.";
+        }
+      });
+
+      passInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") unlockBtn?.click();
+      });
+
+      lockBtn?.addEventListener("click", () => {
+        sessionKey = null;
+        sessionSalt = null;
+        entries = [];
+        stopVoice();
+        refreshLockState();
+      });
+
+      saveBtn?.addEventListener("click", async () => {
+        const content = String(bodyInput?.value || "").trim();
+        const title = String(titleInput?.value || "").trim();
+        const date = dateInput?.value || todayISO();
+        if (!content && !title) {
+          if (modalMsg) modalMsg.textContent = "اكتب عنواناً أو نصاً لليومية أولاً.";
+          return;
+        }
+        stopVoice();
+        if (editingId) {
+          const idx = entries.findIndex((x) => String(x.id) === String(editingId));
+          if (idx !== -1) entries[idx] = { ...entries[idx], title, content, date, mood: selectedMood };
+        } else {
+          entries.push({ id: Date.now() + Math.floor(Math.random() * 1000), title, content, date, mood: selectedMood, createdAt: Date.now() });
+        }
+        await persistEncrypted();
+        modal.classList.add("hidden");
+        renderEntries();
+      });
+
+      moodRow?.querySelectorAll(".journal-mood-btn").forEach((b) => {
+        b.addEventListener("click", () => setMoodUI(b.getAttribute("data-mood")));
+      });
+
+      tabTasksBtn.addEventListener("click", () => switchSubTab("tasks"));
+      tabJournalBtn.addEventListener("click", () => switchSubTab("journal"));
+      newBtn?.addEventListener("click", () => openEditor(null));
+      searchInput?.addEventListener("input", renderEntries);
+      closeModalBtn?.addEventListener("click", () => { stopVoice(); modal.classList.add("hidden"); });
+      modal.addEventListener("click", (e) => { if (e.target === modal) { stopVoice(); modal.classList.add("hidden"); } });
+
+      qaJournalBtn?.addEventListener("click", () => {
+        if (typeof closeFabMenu === "function") closeFabMenu();
+        openEditor(null);
+      });
+
+      // Global hook for Personal AI Assistant ("add_journal")
+      window.talkanchtJournalIsUnlocked = function() { return !!sessionKey; };
+      window.talkanchtTryAutoUnlockJournal = async function(pinStr) {
+        if (sessionKey || !pinStr || String(pinStr).length < 4) return false;
+        const raw = localStorage.getItem(JOURNAL_KEY);
+        try {
+          if (!raw) {
+            sessionSalt = crypto.getRandomValues(new Uint8Array(16));
+            sessionKey = await deriveAesKey(String(pinStr), sessionSalt);
+            entries = [];
+            await persistEncrypted();
+          } else {
+            const dec = await decryptEntries(String(pinStr), raw);
+            sessionKey = dec.aesKey;
+            sessionSalt = dec.saltBytes;
+            entries = dec.arr;
+          }
+          refreshLockState();
+          return true;
+        } catch {
+          return false;
+        }
+      };
+      window.talkanchtJournalAddFromAI = async function(act) {
+        const entry = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          title: String(act.title || "").trim() || "يومية من المساعد",
+          content: String(act.content || "").trim(),
+          mood: MOOD_MAP[act.mood] ? act.mood : "neutral",
+          date: act.date || todayISO(),
+          createdAt: Date.now()
+        };
+        if (sessionKey) {
+          entries.push(entry);
+          await persistEncrypted();
+          if (typeof renderEntries === "function") renderEntries();
+          return { saved: true, title: entry.title };
+        } else {
+          pendingAiEntries.push(entry);
+          if (typeof switchTab === "function") switchTab("tasks");
+          switchSubTab("journal");
+          return { saved: false, title: entry.title };
+        }
+      };
+
+      refreshLockState();
+      if (window.__talkanchtUnlockedPin) window.talkanchtTryAutoUnlockJournal(window.__talkanchtUnlockedPin);
+    })();
+  </script>
+
+
+  <!-- ==================== تقويم عربي مخصص (بديل تقويم Android الأزرق) ==================== -->
+  <div class="modal-backdrop hidden" id="tk-datepicker-modal" style="z-index:320;" role="dialog" aria-modal="true" aria-label="اختر التاريخ">
+    <div class="modal-sheet">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <h3>اختر التاريخ</h3>
+        <button type="button" class="close-pill" id="tk-dp-close">إغلاق</button>
+      </div>
+      <div class="tk-dp-quick">
+        <button type="button" class="tk-dp-qbtn" id="tk-dp-today">اليوم</button>
+        <button type="button" class="tk-dp-qbtn" id="tk-dp-yesterday">أمس</button>
+      </div>
+      <div class="tk-dp-nav">
+        <button type="button" class="tk-dp-arrow" id="tk-dp-prev" aria-label="الشهر السابق">‹</button>
+        <span class="tk-dp-month-lbl" id="tk-dp-month-lbl">—</span>
+        <button type="button" class="tk-dp-arrow" id="tk-dp-next" aria-label="الشهر التالي">›</button>
+      </div>
+      <div class="tk-dp-weekdays">
+        <span class="tk-dp-wd">أح</span>
+        <span class="tk-dp-wd">إث</span>
+        <span class="tk-dp-wd">ثل</span>
+        <span class="tk-dp-wd">أر</span>
+        <span class="tk-dp-wd">خم</span>
+        <span class="tk-dp-wd">جم</span>
+        <span class="tk-dp-wd">سب</span>
+      </div>
+      <div class="tk-dp-grid" id="tk-dp-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============ 1. Custom Minimalist RTL Date Picker for ALL date inputs ============ */
+    (function initTalkanchtDatePicker() {
+      const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+      const modal = document.getElementById("tk-datepicker-modal");
+      const closeBtn = document.getElementById("tk-dp-close");
+      const todayBtn = document.getElementById("tk-dp-today");
+      const yestBtn = document.getElementById("tk-dp-yesterday");
+      const prevBtn = document.getElementById("tk-dp-prev");
+      const nextBtn = document.getElementById("tk-dp-next");
+      const monthLbl = document.getElementById("tk-dp-month-lbl");
+      const gridEl = document.getElementById("tk-dp-grid");
+      if (!modal || !gridEl) return;
+
+      let activeInput = null;
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth();
+
+      function iso(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+      function todayISO() {
+        const n = new Date();
+        return iso(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+      function yestISO() {
+        const n = new Date();
+        n.setDate(n.getDate() - 1);
+        return iso(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+
+      function applyDate(val) {
+        if (!activeInput) return;
+        activeInput.value = val;
+        activeInput.dispatchEvent(new Event("input", { bubbles: true }));
+        activeInput.dispatchEvent(new Event("change", { bubbles: true }));
+        modal.classList.add("hidden");
+      }
+
+      function renderCalendar() {
+        const sel = activeInput?.value || "";
+        const tod = todayISO();
+        if (monthLbl) monthLbl.textContent = `${MONTHS_AR[viewMonth]} ${viewYear}`;
+        if (todayBtn) todayBtn.classList.toggle("active", sel === tod);
+        if (yestBtn) yestBtn.classList.toggle("active", sel === yestISO());
+
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay(); // 0 = Sun
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        let html = "";
+        for (let i = 0; i < firstDay; i++) {
+          html += `<span class="tk-dp-day is-empty"></span>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const val = iso(viewYear, viewMonth, d);
+          const cls = ["tk-dp-day"];
+          if (val === tod) cls.push("is-today");
+          if (val === sel) cls.push("is-selected");
+          html += `<button type="button" class="${cls.join(" ")}" data-dp-val="${val}">${d}</button>`;
+        }
+        gridEl.innerHTML = html;
+        gridEl.querySelectorAll("[data-dp-val]").forEach((btn) => {
+          btn.addEventListener("click", () => applyDate(btn.getAttribute("data-dp-val")));
+        });
+      }
+
+      function openForInput(inp) {
+        activeInput = inp;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(inp.value || "");
+        if (m) {
+          viewYear = Number(m[1]);
+          viewMonth = Number(m[2]) - 1;
+        } else {
+          const n = new Date();
+          viewYear = n.getFullYear();
+          viewMonth = n.getMonth();
+        }
+        renderCalendar();
+        modal.classList.remove("hidden");
+      }
+
+      document.querySelectorAll('input[type="date"]').forEach((inp) => {
+        inp.addEventListener("click", (e) => {
+          e.preventDefault();
+          openForInput(inp);
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openForInput(inp);
+          }
+        });
+      });
+
+      prevBtn?.addEventListener("click", () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+        renderCalendar();
+      });
+      nextBtn?.addEventListener("click", () => {
+        viewMonth += 1;
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+        renderCalendar();
+      });
+      todayBtn?.addEventListener("click", () => applyDate(todayISO()));
+      yestBtn?.addEventListener("click", () => applyDate(yestISO()));
+      closeBtn?.addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+    })();
+
+    /* ============ 2. Custom Income Sources (Add / Save / Sync with D1) ============ */
+    (function initCustomIncomeSources() {
+      const KEY_INC_SRC = "my_app_income_sources_v1";
+      const grid = document.getElementById("m-inc-src-grid");
+      const toggleBtn = document.getElementById("m-inc-add-toggle");
+      const formWrap = document.getElementById("m-inc-add-form");
+      const nameInput = document.getElementById("m-inc-new-name");
+      const saveBtn = document.getElementById("m-inc-save-new");
+      if (!grid || !toggleBtn || !formWrap) return;
+
+      function loadCustom() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(KEY_INC_SRC) || "[]");
+          return Array.isArray(arr) ? arr.filter((x) => typeof x === "string" && x.trim()) : [];
+        } catch {
+          return [];
+        }
+      }
+      function saveCustom(arr) {
+        localStorage.setItem(KEY_INC_SRC, JSON.stringify(arr));
+      }
+
+      function renderCustomPills(selectName = "") {
+        grid.querySelectorAll("[data-inc-custom='1']").forEach((el) => el.remove());
+        const custom = loadCustom();
+        custom.forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inc-src-pill";
+          btn.setAttribute("data-inc-src", name);
+          btn.setAttribute("data-inc-custom", "1");
+          btn.textContent = "💵 " + name;
+          if (selectName && selectName === name) {
+            grid.querySelectorAll(".inc-src-pill").forEach((p) => p.classList.remove("is-active"));
+            btn.classList.add("is-active");
+          }
+          grid.appendChild(btn);
+        });
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = formWrap.classList.contains("hidden");
+        formWrap.classList.toggle("hidden", !isHidden);
+        if (isHidden) nameInput?.focus();
+      });
+
+      saveBtn?.addEventListener("click", () => {
+        const name = String(nameInput?.value || "").trim();
+        if (!name) return;
+        const custom = loadCustom();
+        if (!custom.includes(name)) {
+          custom.push(name);
+          saveCustom(custom);
+        }
+        renderCustomPills(name);
+        if (nameInput) nameInput.value = "";
+        formWrap.classList.add("hidden");
+      });
+
+      nameInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); saveBtn?.click(); }
+      });
+
+      renderCustomPills();
     })();
   </script>
 

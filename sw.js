@@ -1,11 +1,12 @@
-const CACHE_NAME = "talkancht-cache-v47";
+const CACHE_NAME = "talkancht-cache-v55";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable-512.png"
+  "./icon-maskable-512.png",
+  "./badge-96.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -103,7 +104,7 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(title, {
       body,
       icon: "./icon-192.png",
-      badge: "./icon-192.png",
+      badge: "./badge-96.png",
       dir: "rtl",
       lang: "ar",
       tag: "talkancht-reminder-" + Date.now(),
