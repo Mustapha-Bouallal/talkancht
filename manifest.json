@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "talkancht",
-  "short_name": "talkancht",
+  "name": "تلكنشت",
+  "short_name": "تلكنشت",
   "description": "تطبيق إدارة المهام والمصاريف الشخصية",
   "start_url": "./index.html",
   "scope": "./",
@@ -33,6 +33,44 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "إضافة مصروف",
+      "short_name": "مصروف",
+      "url": "./index.html?action=add-expense",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "إضافة مدخول",
+      "short_name": "مدخول",
+      "url": "./index.html?action=add-income",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "مهمة جديدة",
+      "short_name": "مهمة",
+      "url": "./index.html?action=add-task",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

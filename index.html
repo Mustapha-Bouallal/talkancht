@@ -9355,5 +9355,26 @@ body.dark-mode #all-tx-modal .atx-ico{background:#1e3a2f}
     };
   })();
   </script>
+
+  <script>
+  (function handlePwaShortcuts() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const act = params.get("action");
+      if (!act) return;
+      const run = () => {
+        if (act === "add-expense" && typeof openAddModal === "function") openAddModal("expense");
+        else if (act === "add-income" && typeof openAddModal === "function") openAddModal("income");
+        else if (act === "add-task" && typeof openAddModal === "function") openAddModal("task");
+        try { window.history.replaceState({}, "", window.location.pathname); } catch (_) {}
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(run, 180), { once: true });
+      } else {
+        setTimeout(run, 180);
+      }
+    } catch (_) {}
+  })();
+  </script>
 </body>
 </html>
