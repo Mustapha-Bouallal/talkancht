@@ -71,6 +71,18 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "كتابة يومية",
+      "short_name": "يومية",
+      "url": "./index.html?action=add-journal",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
