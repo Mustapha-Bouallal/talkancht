@@ -86,6 +86,76 @@ body.dark-mode #home-tx-container .tx-icon,body.dark-mode #home-tx-container .tx
 body.dark-mode #view-analytics .card,body.dark-mode #view-budget .card,body.dark-mode #view-cards #transfers-history-card,body.dark-mode #view-account .card{background:#11231c !important;box-shadow:0 6px 20px rgba(0,0,0,0.28) !important}
 #view-analytics .mom-box,#view-analytics .stat-box{border:none !important;border-radius:18px !important;background:#f4f8f6 !important}
 body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box{background:#162d24 !important}
+
+/* === v92 Hide remaining .cats-topbar titles + Borderless Calm Style inside #cats-modal === */
+.modal-backdrop .cats-topbar{display:none !important;height:0 !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:none !important}
+#cats-modal .cats-sheet{padding:16px !important;border-radius:22px !important;max-width:340px !important}
+#cats-modal .cats-body{padding:0 !important;gap:10px !important;display:flex !important;flex-direction:column !important}
+#cats-modal #unified-cat-form{display:flex !important;flex-direction:column !important;gap:10px !important;margin:0 !important}
+#cats-modal .cat-form-row{border:none !important;border-radius:16px !important;background:#f4f8f6 !important;padding:10px 12px !important;margin:0 !important;box-shadow:none !important}
+body.dark-mode #cats-modal .cat-form-row{background:#162d24 !important}
+#cats-modal #cat-icon-btn{border:none !important;border-radius:13px !important;background:#e5f5ee !important;box-shadow:none !important}
+body.dark-mode #cats-modal #cat-icon-btn{background:rgba(16,185,129,0.18) !important}
+#cats-modal .cat-underline-input{border:none !important;background:transparent !important;box-shadow:none !important;border-radius:10px !important;padding:6px 4px !important}
+#cats-modal .priority-group{gap:8px !important}
+#cats-modal .prio-card{border:none !important;border-radius:14px !important;background:#ffffff !important;box-shadow:0 2px 8px rgba(15,23,42,0.045) !important;padding:10px 6px !important}
+body.dark-mode #cats-modal .prio-card{background:#10221b !important}
+#cats-modal .prio-card.active-essential,#cats-modal .prio-card.active-normal,#cats-modal .prio-card.active-fun{background:#075841 !important;color:#ffffff !important;box-shadow:0 4px 12px rgba(7,88,65,0.24) !important}
+#cats-modal .prio-card.active-essential svg,#cats-modal .prio-card.active-normal svg,#cats-modal .prio-card.active-fun svg{stroke:#ffffff !important}
+#cats-modal #cat-error:empty{display:none !important;height:0 !important;margin:0 !important;padding:0 !important}
+#cats-modal .cats-submit-btn{border:none !important;border-radius:14px !important;background:linear-gradient(135deg,#0d825d,#075841) !important;box-shadow:0 5px 14px rgba(7,88,65,0.24) !important;margin:0 !important}
+#cats-modal .cats-saved-toggle,#cats-modal .saved-cats-toggle,#cats-modal .cats-accordion-btn{border:none !important;border-radius:16px !important;background:#f4f8f6 !important;box-shadow:none !important}
+body.dark-mode #cats-modal .cats-saved-toggle,body.dark-mode #cats-modal .saved-cats-toggle,body.dark-mode #cats-modal .cats-accordion-btn{background:#162d24 !important}
+
+/* === v93 Ultra-Compact #cats-modal Matching Tasks Modal Proportions === */
+#cats-modal .tk87-modal-wrap,#cats-modal .cats-sheet{max-width:320px !important}
+#cats-modal .cats-sheet{padding:14px !important;border-radius:20px !important}
+#cats-modal .cats-body{gap:8px !important}
+#cats-modal #unified-cat-form{gap:8px !important}
+#cats-modal .cat-form-row{padding:7px 10px !important;border-radius:13px !important;min-height:0 !important;gap:8px !important}
+#cats-modal .cat-row-label{font-size:0.76rem !important;font-weight:700 !important}
+#cats-modal .switch{transform:scale(0.82) !important;transform-origin:center left !important}
+#cats-modal .cat-parent-circle{width:30px !important;height:30px !important;min-width:30px !important;font-size:0.95rem !important;border-radius:10px !important}
+#cats-modal .cat-parent-select{font-size:0.78rem !important;padding:4px 2px !important;min-height:0 !important}
+#cats-modal #cat-icon-btn{width:34px !important;height:34px !important;min-width:34px !important;font-size:1rem !important;border-radius:10px !important}
+#cats-modal .cat-underline-input{font-size:0.78rem !important;padding:4px 2px !important;min-height:0 !important;height:30px !important}
+#cats-modal .priority-group{display:grid !important;grid-template-columns:1fr 1fr 1fr !important;gap:6px !important;width:100% !important}
+#cats-modal .prio-card{flex-direction:row !important;align-items:center !important;justify-content:center !important;gap:4px !important;padding:7px 6px !important;min-height:0 !important;height:34px !important;border-radius:11px !important;font-size:0.71rem !important}
+#cats-modal .prio-card span{font-size:0.71rem !important;font-weight:700 !important}
+#cats-modal .prio-card svg{width:14px !important;height:14px !important;flex-shrink:0 !important}
+#cats-modal .cats-submit-btn{height:36px !important;min-height:36px !important;padding:0 14px !important;font-size:0.80rem !important;font-weight:800 !important;border-radius:12px !important}
+#cats-modal .cats-saved-toggle,#cats-modal .saved-cats-toggle,#cats-modal .cats-accordion-btn{padding:7px 10px !important;font-size:0.74rem !important;border-radius:13px !important;min-height:0 !important}
+
+/* === v94 Tight Transaction Spacing + All Transactions Modal === */
+#home-tx-container .day-group-card{border:none !important;border-radius:20px !important;padding:12px !important;margin-bottom:10px !important;background:var(--card) !important;box-shadow:0 4px 16px rgba(15,23,42,0.045) !important}
+#home-tx-container .day-group-head{margin-bottom:8px !important;padding:0 2px !important}
+#home-tx-container .tx-list{display:flex !important;flex-direction:column !important;gap:6px !important;margin:0 !important;padding:0 !important}
+#home-tx-container .tx-item,#all-tx-modal .tx-item{background:#f7faf8 !important;border:none !important;border-radius:14px !important;padding:9px 11px !important;margin:0 !important;box-shadow:none !important}
+body.dark-mode #home-tx-container .tx-item,body.dark-mode #all-tx-modal .tx-item{background:#162d24 !important}
+#all-tx-modal .tk87-modal-wrap,#all-tx-modal .modal-sheet{max-width:350px !important}
+#all-tx-modal .modal-sheet{padding:14px !important;border-radius:22px !important;display:flex !important;flex-direction:column !important;gap:10px !important;max-height:82dvh !important}
+#all-tx-modal .atx-search{width:100%;border:none;border-radius:14px;background:#f3f7f5;padding:9px 12px;font-size:0.80rem;font-weight:600;color:var(--text);outline:none;box-sizing:border-box}
+body.dark-mode #all-tx-modal .atx-search{background:#162d24;color:#e6f5ee}
+#all-tx-modal .atx-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#all-tx-modal .atx-pill{border:none;border-radius:999px;background:#f3f7f5;color:var(--muted);font-size:0.72rem;font-weight:700;padding:7px 4px;cursor:pointer}
+#all-tx-modal .atx-pill.active{background:#075841;color:#ffffff;box-shadow:0 3px 10px rgba(7,88,65,0.22)}
+body.dark-mode #all-tx-modal .atx-pill{background:#162d24;color:#a7c4b8}
+body.dark-mode #all-tx-modal .atx-pill.active{background:#10b981;color:#052e22}
+#all-tx-modal .atx-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:54dvh;padding:2px 0;scrollbar-width:none}
+#all-tx-modal .atx-list::-webkit-scrollbar{display:none}
+#all-tx-modal .atx-date-hdr{font-size:0.68rem;font-weight:800;color:var(--muted);padding:6px 4px 2px;display:flex;justify-content:space-between}
+#all-tx-modal .atx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7faf8;border-radius:14px;padding:9px 11px}
+body.dark-mode #all-tx-modal .atx-row{background:#162d24}
+#all-tx-modal .atx-ico{width:34px;height:34px;border-radius:11px;background:#eaf5f0;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+body.dark-mode #all-tx-modal .atx-ico{background:#1e3a2f}
+#all-tx-modal .atx-info{flex:1;min-width:0}
+#all-tx-modal .atx-cat{font-size:0.80rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#all-tx-modal .atx-sub{font-size:0.66rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#all-tx-modal .atx-amt{font-size:0.80rem;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#all-tx-modal .atx-amt.is-in{color:#059669}
+#all-tx-modal .atx-amt.is-out{color:#dc2626}
+#all-tx-modal .atx-del{border:none;background:transparent;color:var(--muted);font-size:0.64rem;font-weight:700;cursor:pointer;padding:2px 0 0;display:block;margin-inline-start:auto}
+#all-tx-modal .atx-empty{text-align:center;color:var(--muted);font-size:0.78rem;font-weight:700;padding:24px 8px}
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2036,7 +2106,7 @@ body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box
     ["ep-today-btn", "ep-yest-btn", "ep-thisweek-btn", "ep-lastweek-btn", "ep-thismonth-btn", "ep-lastmonth-btn"].forEach((id) => {
       document.getElementById(id).addEventListener("click", () => switchTab("analytics"));
     });
-    document.getElementById("see-all-tx").addEventListener("click", () => switchTab("analytics"));
+    document.getElementById("see-all-tx").addEventListener("click", () => { if (typeof window.tkOpenAllTxModal === "function") window.tkOpenAllTxModal(); });
     document.getElementById("close-add-modal").addEventListener("click", () => addModal.classList.add("hidden"));
     addModal.addEventListener("click", (e) => {
       if (e.target === addModal) addModal.classList.add("hidden");
@@ -3730,29 +3800,6 @@ body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box
         });
       });
 
-      timeToggle?.addEventListener("click", () => {
-        timeEnabled = !timeEnabled;
-        syncTimeUI();
-      });
-      document.getElementById("tk67-hr-up")?.addEventListener("click", () => {
-        selH = (selH + 1) % 24; timeEnabled = true; syncTimeUI();
-      });
-      document.getElementById("tk67-hr-dn")?.addEventListener("click", () => {
-        selH = (selH + 23) % 24; timeEnabled = true; syncTimeUI();
-      });
-      document.getElementById("tk67-min-up")?.addEventListener("click", () => {
-        selM = (selM + 5) % 60; timeEnabled = true; syncTimeUI();
-      });
-      document.getElementById("tk67-min-dn")?.addEventListener("click", () => {
-        selM = (selM + 55) % 60; timeEnabled = true; syncTimeUI();
-      });
-      modal.querySelectorAll(".tk67-qt").forEach((qb) => {
-        qb.addEventListener("click", () => {
-          const [h, mn] = qb.getAttribute("data-qt").split(":").map(Number);
-          selH = h; selM = mn; timeEnabled = true; syncTimeUI();
-        });
-      });
-
       modal.querySelectorAll("[data-q]").forEach((qb) => {
         qb.addEventListener("click", () => {
           const q = qb.getAttribute("data-q");
@@ -3783,8 +3830,6 @@ body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box
           }
         });
       });
-
-
 
       clearBtn?.addEventListener("click", () => {
         tempDate = "";
@@ -9130,14 +9175,28 @@ body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box
     })();
   </script>
 
-  <script>
+  
+<div class="modal-backdrop hidden" id="all-tx-modal" style="z-index:260;" role="dialog" aria-modal="true" aria-label="جميع المعاملات">
+  <div class="modal-sheet">
+    <button type="button" class="tk76-x-btn tk85-float-x" id="close-all-tx-modal" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <input type="text" id="atx-search-inp" class="atx-search" placeholder="ابحث في المعاملات..." autocomplete="off" />
+    <div class="atx-pills" role="tablist">
+      <button type="button" class="atx-pill active" data-atx="all">الكل</button>
+      <button type="button" class="atx-pill" data-atx="today">اليوم</button>
+      <button type="button" class="atx-pill" data-atx="income">مدخول</button>
+      <button type="button" class="atx-pill" data-atx="expense">مصروف</button>
+    </div>
+    <div id="atx-list-wrap" class="atx-list"></div>
+  </div>
+</div>
+<script>
   (function initV87UnifiedModals() {
     const CLOSE_IDS = [
       "close-add-modal","close-cats-modal","close-icons-modal","close-cat-picker-modal",
       "close-report-modal","close-recurring-modal","close-goals-modal","close-debts-modal",
       "close-calc-modal","close-insight-modal","close-crop-modal","close-card-actions-modal",
       "close-inbox-modal","close-notif-modal","close-cselect-modal","close-cloud-sync-modal",
-      "close-journal-modal","tk68-ico-close","tk65-dt-close","tk-dp-close"
+      "close-journal-modal","close-all-tx-modal","tk68-ico-close","tk65-dt-close","tk-dp-close"
     ];
     const X_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
@@ -9187,6 +9246,113 @@ body.dark-mode #view-analytics .mom-box,body.dark-mode #view-analytics .stat-box
     } else {
       applyUnifiedModals();
     }
+  })();
+  </script>
+
+  <script>
+  (function initAllTxModal() {
+    const modal = document.getElementById("all-tx-modal");
+    const closeBtn = document.getElementById("close-all-tx-modal");
+    const searchInp = document.getElementById("atx-search-inp");
+    const listWrap = document.getElementById("atx-list-wrap");
+    if (!modal || !listWrap) return;
+
+    let filter = "all";
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function render() {
+      const all = (typeof transactions !== "undefined" && Array.isArray(transactions)) ? transactions : [];
+      const q = (searchInp?.value || "").trim().toLowerCase();
+      const tod = todayKey();
+      const cur = (typeof selectedCurrency !== "undefined") ? selectedCurrency : "MAD";
+
+      let items = all.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (Number(b.id || 0) - Number(a.id || 0)));
+      if (filter === "today") items = items.filter((t) => String(t.date || "").slice(0, 10) === tod);
+      else if (filter === "income") items = items.filter((t) => t.type === "income");
+      else if (filter === "expense") items = items.filter((t) => t.type !== "income");
+
+      if (q) {
+        items = items.filter((t) => {
+          const hay = [t.category, t.subcategory, t.title, t.note, t.date, t.amount].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (!items.length) {
+        listWrap.innerHTML = '<div class="atx-empty">لا توجد معاملات مطابقة</div>';
+        return;
+      }
+
+      const groups = {};
+      items.forEach((t) => {
+        const dk = String(t.date || tod).slice(0, 10);
+        if (!groups[dk]) groups[dk] = [];
+        groups[dk].push(t);
+      });
+
+      listWrap.innerHTML = "";
+      Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach((dk) => {
+        const hdr = document.createElement("div");
+        hdr.className = "atx-date-hdr";
+        hdr.innerHTML = `<span>${dk === tod ? "اليوم" : dk}</span><span>${groups[dk].length}</span>`;
+        listWrap.appendChild(hdr);
+
+        groups[dk].forEach((t) => {
+          const isIn = t.type === "income";
+          const row = document.createElement("div");
+          row.className = "atx-row";
+          const ico = t.icon || (isIn ? "💵" : "💸");
+          const cat = t.category || t.title || (isIn ? "مدخول" : "مصروف");
+          const sub = t.subcategory || t.note || "";
+          const amtStr = (isIn ? "+" : "-") + Number(t.amount || 0).toFixed(2) + " " + cur;
+          row.innerHTML = `
+            <div class="atx-ico">${ico}</div>
+            <div class="atx-info">
+              <div class="atx-cat">${cat}</div>
+              ${sub ? `<div class="atx-sub">${sub}</div>` : ""}
+            </div>
+            <div>
+              <div class="atx-amt ${isIn ? "is-in" : "is-out"}">${amtStr}</div>
+              <button type="button" class="atx-del">حذف</button>
+            </div>
+          `;
+          row.querySelector(".atx-del")?.addEventListener("click", () => {
+            if (typeof transactions === "undefined") return;
+            const idx = transactions.findIndex((x) => x.id === t.id);
+            if (idx !== -1) {
+              transactions.splice(idx, 1);
+              if (typeof saveJSON === "function" && typeof KEY_TX !== "undefined") saveJSON(KEY_TX, transactions);
+              if (typeof renderAll === "function") renderAll();
+              render();
+            }
+          });
+          listWrap.appendChild(row);
+        });
+      });
+    }
+
+    modal.querySelectorAll(".atx-pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        filter = p.getAttribute("data-atx") || "all";
+        modal.querySelectorAll(".atx-pill").forEach((x) => x.classList.toggle("active", x === p));
+        render();
+      });
+    });
+    searchInp?.addEventListener("input", render);
+    closeBtn?.addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+    window.tkOpenAllTxModal = () => {
+      filter = "all";
+      modal.querySelectorAll(".atx-pill").forEach((x) => x.classList.toggle("active", x.getAttribute("data-atx") === "all"));
+      if (searchInp) searchInp.value = "";
+      render();
+      modal.classList.remove("hidden");
+    };
   })();
   </script>
 </body>
