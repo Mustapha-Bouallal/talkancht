@@ -639,7 +639,7 @@ body.dark-mode #all-tx-modal .atx-ico{background:#1e3a2f}
           <div class="field">
             <label for="profile-pin-input">الرقم السري (اختياري)</label>
             <div style="position:relative; display:flex; align-items:center;">
-              <input type="password" id="profile-pin-input" placeholder="••••" dir="ltr" style="text-align:right; padding-left:42px; width:100%;" autocomplete="new-password" />
+              <input type="text" id="profile-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" dir="ltr" style="text-align:right; padding-left:42px; width:100%; -webkit-text-security:disc;" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" />
               <button type="button" id="toggle-pin-eye" aria-label="إظهار أو إخفاء الرقم السري" title="إظهار أو إخفاء الرقم السري" style="position:absolute; left:8px; width:32px; height:32px; border:none; background:transparent; color:var(--muted); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
                 <svg id="pin-eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -5603,6 +5603,16 @@ body.dark-mode #all-tx-modal .atx-ico{background:#1e3a2f}
     }
 
     function checkPinLockOnLoad() {
+      const _rawPin = String(userProfile.pin || "");
+      if (_rawPin && (/\D/.test(_rawPin) || _rawPin.length > 8)) {
+        userProfile.pin = "";
+        appPrefs.pinLockEnabled = false;
+        try { saveJSON(KEY_PROFILE, userProfile); } catch (_) {}
+        try { saveJSON(KEY_PREFS, appPrefs); } catch (_) {}
+        setPinUnlocked(true);
+        pinOverlay.classList.add("hidden");
+        return;
+      }
       if (appPrefs.pinLockEnabled && userProfile.pin && !isPinUnlocked()) {
         enteredPin = "";
         pinErrEl.textContent = "";
@@ -5613,6 +5623,10 @@ body.dark-mode #all-tx-modal .atx-ico{background:#1e3a2f}
       }
     }
 
+    document.getElementById("profile-pin-input")?.addEventListener("input", function () {
+      const clean = this.value.replace(/\D/g, "").slice(0, 8);
+      if (this.value !== clean) this.value = clean;
+    });
     if (accPinToggle) {
       accPinToggle.addEventListener("change", () => {
         if (accPinToggle.checked && !String(userProfile.pin || "").trim()) {
